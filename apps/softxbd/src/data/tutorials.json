@@ -1,0 +1,34 @@
+[
+  {
+    "id": "storefront-walkthrough",
+    "title": "Complete E-Commerce Storefront Walkthrough",
+    "category": "Storefront",
+    "duration": "04:30",
+    "description": "See how customers browse categories, collections, Bento galleries, add to cart, apply coupons, and complete fast Cash on Delivery checkout.",
+    "youtubeUrl": ""
+  },
+  {
+    "id": "admin-dashboard-orders",
+    "title": "Admin Panel, Orders & Courier (Steadfast / Pathao) Setup",
+    "category": "Admin ERP",
+    "duration": "06:15",
+    "description": "Learn how to manage incoming orders, print invoices, sync parcels with Steadfast & Pathao, and monitor live dashboard KPIs.",
+    "youtubeUrl": ""
+  },
+  {
+    "id": "products-landing-pages",
+    "title": "Product Upload, Inventory & High-Converting Landing Pages",
+    "category": "Catalog & CMS",
+    "duration": "05:20",
+    "description": "Step-by-step guide to adding products with variants, managing stock, and launching dedicated single-product landing pages in seconds.",
+    "youtubeUrl": ""
+  },
+  {
+    "id": "accounting-analytics",
+    "title": "Accounting, Profit & Loss, Meta Pixel & GA4 Analytics",
+    "category": "Finance & Ads",
+    "duration": "04:50",
+    "description": "Track revenue, COGS, courier settlements, head-wise expenses, and configure Facebook Pixel CAPI & Google Analytics without coding.",
+    "youtubeUrl": ""
+  }
+]

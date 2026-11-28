@@ -19,6 +19,7 @@ import {
   MapPin,
 } from "lucide-react";
 import SoftXNavbar from "@/components/SoftX/Navbar";
+import VideoTutorialsSection from "@/components/SoftX/VideoTutorialsSection";
 import demosCatalog from "@/data/demosCatalog.json";
 
 export default function SoftXHomePage() {
@@ -416,6 +417,9 @@ export default function SoftXHomePage() {
           </div>
         </div>
       </section>
+
+      {/* YOUTUBE VIDEO TUTORIALS */}
+      <VideoTutorialsSection />
 
       {/* PLATFORM FEATURES */}
       <section id="features" className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/70">

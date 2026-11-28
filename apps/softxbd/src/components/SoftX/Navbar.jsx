@@ -9,6 +9,7 @@ export default function SoftXNavbar() {
 
   const navLinks = [
     { label: "Live Demos", href: "#demos" },
+    { label: "Video Tutorials", href: "#tutorials" },
     { label: "Platform Features", href: "#features" },
     { label: "Pricing", href: "#pricing" },
     { label: "Contact", href: "#contact" },
