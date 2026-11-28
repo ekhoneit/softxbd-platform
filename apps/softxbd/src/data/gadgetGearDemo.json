@@ -1,0 +1,570 @@
+{
+  "slug": "gadget-gear",
+  "storeSettings": {
+    "siteTitle": "VoltGear BD",
+    "tagline": "Premium Gadgets, Audio & Pro Desk Gear",
+    "primaryColor": "#2563EB",
+    "secondaryColor": "#0F172A",
+    "phone": "+880 1700-998877",
+    "email": "support@voltgear.softx.bd",
+    "address": "House 42, Road 11, Banani, Dhaka 1213",
+    "insideDhakaCharge": 70,
+    "outsideDhakaCharge": 130
+  },
+  "categories": [
+    {
+      "id": 1,
+      "name": "Audio & Headphones",
+      "slug": "audio-headphones",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+      "status": true,
+      "priority": 1
+    },
+    {
+      "id": 2,
+      "name": "Smartwatches",
+      "slug": "smartwatches",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp",
+      "status": true,
+      "priority": 2
+    },
+    {
+      "id": 3,
+      "name": "Laptops & Workstations",
+      "slug": "laptops-workstations",
+      "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+      "status": true,
+      "priority": 3
+    },
+    {
+      "id": 4,
+      "name": "Charging & Power",
+      "slug": "charging-power",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp",
+      "status": true,
+      "priority": 4
+    },
+    {
+      "id": 5,
+      "name": "Smartphones & Creator",
+      "slug": "smartphones-creator",
+      "image": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp",
+      "status": true,
+      "priority": 5
+    }
+  ],
+  "products": [
+    {
+      "id": 101,
+      "slug": "apple-airpods-max-silver",
+      "sku": "VG-AUD-101",
+      "productName": "AirPods Max Over-Ear Studio Headphones — Silver",
+      "categoryId": 1,
+      "categoryName": "Audio & Headphones",
+      "brand": "Apple",
+      "price": 62500,
+      "regularPrice": 68900,
+      "costPrice": 54000,
+      "quantity": 18,
+      "status": true,
+      "isNewArrival": true,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp"
+      ],
+      "description": "High-fidelity spatial audio with Active Noise Cancellation, custom acoustic design, and breathable knit mesh canopy for all-day studio comfort."
+    },
+    {
+      "id": 102,
+      "slug": "apple-airpods-wireless-anc",
+      "sku": "VG-AUD-102",
+      "productName": "AirPods Pro Wireless Earbuds with MagSafe Case",
+      "categoryId": 1,
+      "categoryName": "Audio & Headphones",
+      "brand": "Apple",
+      "price": 26900,
+      "regularPrice": 29500,
+      "costPrice": 22500,
+      "quantity": 35,
+      "status": true,
+      "isNewArrival": true,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/thumbnail.webp"
+      ],
+      "description": "Adaptive Transparency, personalized Spatial Audio, and up to 30 hours of listening time with the precision MagSafe charging case."
+    },
+    {
+      "id": 103,
+      "slug": "homepod-mini-cosmic-grey",
+      "sku": "VG-AUD-103",
+      "productName": "HomePod Mini 360° Smart Studio Speaker",
+      "categoryId": 1,
+      "categoryName": "Audio & Headphones",
+      "brand": "Apple",
+      "price": 12400,
+      "regularPrice": 14200,
+      "costPrice": 9800,
+      "quantity": 24,
+      "status": true,
+      "isNewArrival": false,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/thumbnail.webp"
+      ],
+      "description": "Room-filling 360-degree computational audio wrapped in seamless acoustic mesh fabric with built-in smart home hub."
+    },
+    {
+      "id": 104,
+      "slug": "beats-flex-wireless-neckband",
+      "sku": "VG-AUD-104",
+      "productName": "Beats Flex All-Day Wireless Sport Earphones",
+      "categoryId": 1,
+      "categoryName": "Audio & Headphones",
+      "brand": "Beats",
+      "price": 7450,
+      "regularPrice": 8900,
+      "costPrice": 5600,
+      "quantity": 40,
+      "status": true,
+      "isNewArrival": false,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/beats-flex-wireless-earphones/thumbnail.webp"
+      ],
+      "description": "Magnetic auto-play/pause earbuds with 12-hour battery life, USB-C fast fuel charging, and Class 1 Bluetooth stability."
+    },
+    {
+      "id": 105,
+      "slug": "amazon-echo-plus-smart-hub",
+      "sku": "VG-AUD-105",
+      "productName": "Echo Plus Dolby Smart Speaker & Zigbee Hub",
+      "categoryId": 1,
+      "categoryName": "Audio & Headphones",
+      "brand": "Amazon",
+      "price": 11800,
+      "regularPrice": 13500,
+      "costPrice": 9100,
+      "quantity": 16,
+      "status": true,
+      "isNewArrival": false,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/thumbnail.webp"
+      ],
+      "description": "Premium neodymium woofer with crisp 360° vocals and integrated Zigbee hub for instant smart lighting control."
+    },
+    {
+      "id": 106,
+      "slug": "apple-watch-gold-milanese",
+      "sku": "VG-WTC-106",
+      "productName": "Watch Series Gold Stainless Edition (44mm)",
+      "categoryId": 2,
+      "categoryName": "Smartwatches",
+      "brand": "Apple",
+      "price": 42900,
+      "regularPrice": 47500,
+      "costPrice": 36000,
+      "quantity": 14,
+      "status": true,
+      "isNewArrival": true,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp"
+      ],
+      "description": "Precision ECG & heart-rate monitoring smartwatch crafted in gold stainless steel with Always-On OLED Retina display."
+    },
+    {
+      "id": 107,
+      "slug": "macbook-pro-14-space-grey",
+      "sku": "VG-LAP-107",
+      "productName": "MacBook Pro 14\" Liquid Retina XDR Workstation",
+      "categoryId": 3,
+      "categoryName": "Laptops & Workstations",
+      "brand": "Apple",
+      "price": 189500,
+      "regularPrice": 205000,
+      "costPrice": 168000,
+      "quantity": 8,
+      "status": true,
+      "isNewArrival": true,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp"
+      ],
+      "description": "Pro-grade silicon performance with 120Hz ProMotion XDR display, MagSafe 3 fast charging, and 18-hour battery endurance."
+    },
+    {
+      "id": 108,
+      "slug": "asus-zenbook-pro-dual-screen",
+      "sku": "VG-LAP-108",
+      "productName": "Zenbook Pro Duo Dual-Display Creator Laptop",
+      "categoryId": 3,
+      "categoryName": "Laptops & Workstations",
+      "brand": "ASUS",
+      "price": 164000,
+      "regularPrice": 178000,
+      "costPrice": 145000,
+      "quantity": 6,
+      "status": true,
+      "isNewArrival": false,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/thumbnail.webp"
+      ],
+      "description": "Tilted secondary ScreenPad Plus 4K touch display engineered for video editors, UI designers, and multitaskers."
+    },
+    {
+      "id": 109,
+      "slug": "dell-xps-13-ultrabook",
+      "sku": "VG-LAP-109",
+      "productName": "XPS 13 InfinityEdge CNC Aluminum Ultrabook",
+      "categoryId": 3,
+      "categoryName": "Laptops & Workstations",
+      "brand": "Dell",
+      "price": 138000,
+      "regularPrice": 149000,
+      "costPrice": 122000,
+      "quantity": 11,
+      "status": true,
+      "isNewArrival": false,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/thumbnail.webp"
+      ],
+      "description": "Ultra-thin machined aluminum chassis with 4-sided InfinityEdge display and Thunderbolt 4 connectivity."
+    },
+    {
+      "id": 110,
+      "slug": "magsafe-magnetic-battery-pack",
+      "sku": "VG-PWR-110",
+      "productName": "MagSafe Snap-On Magnetic Wireless Power Bank",
+      "categoryId": 4,
+      "categoryName": "Charging & Power",
+      "brand": "Apple",
+      "price": 9800,
+      "regularPrice": 11500,
+      "costPrice": 7500,
+      "quantity": 45,
+      "status": true,
+      "isNewArrival": true,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp"
+      ],
+      "description": "Compact snap-and-go magnetic wireless power bank with intelligent heat management and pass-through 15W fast charging."
+    },
+    {
+      "id": 111,
+      "slug": "airpower-multi-device-charging-pad",
+      "sku": "VG-PWR-111",
+      "productName": "Tri-Coil Wireless Fast Charging Desk Pad",
+      "categoryId": 4,
+      "categoryName": "Charging & Power",
+      "brand": "VoltGear",
+      "price": 6450,
+      "regularPrice": 7800,
+      "costPrice": 4600,
+      "quantity": 29,
+      "status": true,
+      "isNewArrival": false,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/thumbnail.webp"
+      ],
+      "description": "Simultaneously charge your phone, smartwatch, and earbuds on one ultra-slim braided aluminum Qi2 desk mat."
+    },
+    {
+      "id": 112,
+      "slug": "iphone-13-pro-flagship",
+      "sku": "VG-PHN-112",
+      "productName": "iPhone 13 Pro — ProMotion 120Hz (256GB)",
+      "categoryId": 5,
+      "categoryName": "Smartphones & Creator",
+      "brand": "Apple",
+      "price": 96500,
+      "regularPrice": 105000,
+      "costPrice": 86000,
+      "quantity": 10,
+      "status": true,
+      "isNewArrival": true,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp"
+      ],
+      "description": "Pro camera system with 3x optical telephoto, Macro photography, ProRes video capture, and surgical-grade stainless steel frame."
+    }
+  ],
+  "collections": [
+    {
+      "id": 1,
+      "name": "Flagship Audio Edit",
+      "slug": "flagship-audio-edit",
+      "status": true,
+      "priority": 1,
+      "productIds": [101, 102, 103, 104]
+    },
+    {
+      "id": 2,
+      "name": "Pro Workstation Setup",
+      "slug": "pro-workstation-setup",
+      "status": true,
+      "priority": 2,
+      "productIds": [107, 108, 109, 111]
+    },
+    {
+      "id": 3,
+      "name": "Everyday Smart Essentials",
+      "slug": "everyday-smart-essentials",
+      "status": true,
+      "priority": 3,
+      "productIds": [106, 110, 112, 105]
+    }
+  ],
+  "heroSliders": [
+    {
+      "id": 1,
+      "badge": "FLAGSHIP AUDIO DROP",
+      "title": "Pure Studio Silence, Reimagined",
+      "sub_title": "Experience AirPods Max, Pro ANC Earbuds & smart desk gear with official warranty and express nationwide delivery.",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+      "link": "/product/apple-airpods-max-silver",
+      "categoryLink": "/collections/flagship-audio-edit",
+      "price": 62500,
+      "priority": 1
+    },
+    {
+      "id": 2,
+      "badge": "PRO WORKSTATION SERIES",
+      "title": "Power Through Every Workflow",
+      "sub_title": "M-series MacBook Pro, Zenbook Duo & Qi2 wireless charging pads engineered for creators and developers.",
+      "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+      "link": "/product/macbook-pro-14-space-grey",
+      "categoryLink": "/collections/pro-workstation-setup",
+      "price": 189500,
+      "priority": 2
+    }
+  ],
+  "bentoCards": [
+    {
+      "id": 1,
+      "title": "Studio ANC Headphones & Earbuds",
+      "sub_title": "Lossless spatial audio engineered for focus and travel",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+      "link": "/collections/flagship-audio-edit",
+      "category": "AUDIO STUDIO",
+      "priority": 1
+    },
+    {
+      "id": 2,
+      "title": "Pro Creator Workstations",
+      "sub_title": "Retina XDR & dual-screen laptops built for heavy workloads",
+      "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+      "link": "/product?category=Laptops%20%26%20Workstations",
+      "category": "WORKSTATIONS",
+      "priority": 2
+    },
+    {
+      "id": 3,
+      "title": "Smart Wearables",
+      "sub_title": "Precision health & fitness tracking on your wrist",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp",
+      "link": "/product?category=Smartwatches",
+      "category": "WEARABLES",
+      "priority": 3
+    },
+    {
+      "id": 4,
+      "title": "MagSafe & Fast Power",
+      "sub_title": "Snap-on wireless battery packs and multi-coil pads",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp",
+      "link": "/product?category=Charging%20%26%20Power",
+      "category": "FAST POWER",
+      "priority": 4
+    },
+    {
+      "id": 5,
+      "title": "Flagship Smartphones",
+      "sub_title": "ProMotion displays and cinema-grade camera systems",
+      "image": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp",
+      "link": "/product?category=Smartphones%20%26%20Creator",
+      "category": "MOBILE PRO",
+      "priority": 5
+    }
+  ],
+  "midBanners": [
+    {
+      "id": 1,
+      "category": "CURATED WORKSPACE",
+      "title": "Upgrade Your Daily Tech Setup",
+      "sub_title": "Pair your laptop with tri-coil wireless charging and studio audio — save up to 15% on curated essentials.",
+      "image": "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/thumbnail.webp",
+      "link": "/collections/pro-workstation-setup"
+    },
+    {
+      "id": 2,
+      "category": "WIRELESS FREEDOM",
+      "title": "Zero Cables. Instant MagSafe Power.",
+      "sub_title": "Discover sleek magnetic battery packs, Qi2 pads, and ultra-portable smart speakers.",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/thumbnail.webp",
+      "link": "/product?category=Charging%20%26%20Power"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "orderNumber": "VG-1001",
+      "customerName": "Tanvir Hasan",
+      "phone": "01711223344",
+      "email": "tanvir@example.com",
+      "address": "House 14, Road 6, Dhanmondi, Dhaka",
+      "area": "Inside Dhaka",
+      "paymentMethod": "COD",
+      "status": "Delivered",
+      "subtotal": 26900,
+      "shippingCost": 70,
+      "grandTotal": 26970,
+      "createdAt": "2026-11-26T10:15:00.000Z",
+      "items": [
+        {
+          "productId": 102,
+          "productName": "AirPods Pro Wireless Earbuds with MagSafe Case",
+          "sku": "VG-AUD-102",
+          "price": 26900,
+          "quantity": 1,
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/thumbnail.webp"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "orderNumber": "VG-1002",
+      "customerName": "Nusrat Jahan",
+      "phone": "01819445566",
+      "email": "nusrat@example.com",
+      "address": "Sector 7, Uttara, Dhaka",
+      "area": "Inside Dhaka",
+      "paymentMethod": "OnlinePayment",
+      "status": "Confirmed",
+      "subtotal": 16250,
+      "shippingCost": 70,
+      "grandTotal": 16320,
+      "createdAt": "2026-11-27T14:30:00.000Z",
+      "items": [
+        {
+          "productId": 110,
+          "productName": "MagSafe Snap-On Magnetic Wireless Power Bank",
+          "sku": "VG-PWR-110",
+          "price": 9800,
+          "quantity": 1,
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp"
+        },
+        {
+          "productId": 111,
+          "productName": "Tri-Coil Wireless Fast Charging Desk Pad",
+          "sku": "VG-PWR-111",
+          "price": 6450,
+          "quantity": 1,
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/thumbnail.webp"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "orderNumber": "VG-1003",
+      "customerName": "Rafiqul Islam",
+      "phone": "01911887766",
+      "email": "rafiq@example.com",
+      "address": "Agrabad C/A, Chattogram",
+      "area": "Outside Dhaka",
+      "paymentMethod": "COD",
+      "status": "Pending",
+      "subtotal": 42900,
+      "shippingCost": 130,
+      "grandTotal": 43030,
+      "createdAt": "2026-11-28T08:45:00.000Z",
+      "items": [
+        {
+          "productId": 106,
+          "productName": "Watch Series Gold Stainless Edition (44mm)",
+          "sku": "VG-WTC-106",
+          "price": 42900,
+          "quantity": 1,
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp"
+        }
+      ]
+    }
+  ],
+  "mainCategories": [
+    { "id": 1, "code": "ELEC", "name": "Consumer Electronics", "status": true },
+    { "id": 2, "code": "WORK", "name": "Workspace & Computing", "status": true }
+  ],
+  "subCategories": [
+    { "id": 1, "code": "ANC_HP", "name": "ANC Headphones", "categoryId": 1, "categoryName": "Audio & Headphones", "status": true },
+    { "id": 2, "code": "TWS", "name": "True Wireless Earbuds", "categoryId": 1, "categoryName": "Audio & Headphones", "status": true },
+    { "id": 3, "code": "PRO_LAP", "name": "Creator Laptops", "categoryId": 3, "categoryName": "Laptops & Workstations", "status": true },
+    { "id": 4, "code": "MAG_PWR", "name": "MagSafe & Wireless Power", "categoryId": 4, "categoryName": "Charging & Power", "status": true }
+  ],
+  "brands": [
+    { "id": 1, "name": "Apple", "productsCount": 6 },
+    { "id": 2, "name": "ASUS", "productsCount": 1 },
+    { "id": 3, "name": "Dell", "productsCount": 1 },
+    { "id": 4, "name": "Beats", "productsCount": 1 },
+    { "id": 5, "name": "VoltGear", "productsCount": 2 }
+  ],
+  "units": [
+    { "id": 1, "name": "Piece", "shortName": "pc" },
+    { "id": 2, "name": "Box", "shortName": "box" },
+    { "id": 3, "name": "Set", "shortName": "set" }
+  ],
+  "variantAttributes": [
+    { "id": 1, "variant": "Color", "values": ["Space Grey", "Silver", "Midnight", "Starlight Gold"] },
+    { "id": 2, "variant": "Storage", "values": ["128GB", "256GB", "512GB", "1TB"] }
+  ],
+  "warranties": [
+    { "id": 1, "name": "1 Year Official Brand Warranty", "duration": 12, "period": "Months", "status": true },
+    { "id": 2, "name": "6 Months Replacement Warranty", "duration": 6, "period": "Months", "status": true }
+  ],
+  "accountHeads": [
+    { "id": 1, "code": "AH-INC-001", "title": "Direct Product Sales", "type": "INCOME", "status": true },
+    { "id": 2, "code": "AH-INC-002", "title": "Shipping Charges Collected", "type": "INCOME", "status": true },
+    { "id": 3, "code": "AH-EXP-001", "title": "Facebook & Meta Ads", "type": "EXPENSE", "status": true },
+    { "id": 4, "code": "AH-EXP-002", "title": "Courier Delivery Fees", "type": "EXPENSE", "status": true }
+  ],
+  "transactions": [
+    { "id": 1, "voucherNo": "VCH-101", "type": "INCOME", "headTitle": "Direct Product Sales", "amount": 86320, "method": "Cash / COD", "date": "2026-11-27", "note": "Online order settlements" },
+    { "id": 2, "voucherNo": "VCH-102", "type": "EXPENSE", "headTitle": "Facebook & Meta Ads", "amount": 12500, "method": "Card", "date": "2026-11-27", "note": "Gadget launch campaign" },
+    { "id": 3, "voucherNo": "VCH-103", "type": "EXPENSE", "headTitle": "Courier Delivery Fees", "amount": 1400, "method": "BankTransfer", "date": "2026-11-28", "note": "Steadfast weekly bill" }
+  ],
+  "discounts": [
+    { "id": 1, "name": "Winter Tech Flash Deal", "code": "TECH10", "type": "Percentage", "value": 10, "active": true },
+    { "id": 2, "name": "Workstation Combo Offer", "code": "PRO1500", "type": "Fixed", "value": 1500, "active": true }
+  ],
+  "landingPages": [
+    { "id": 1, "title": "AirPods Max Spatial Audio Launch", "slug": "airpods-max-launch", "offerPrice": 62500, "views": 1840, "published": true },
+    { "id": 2, "title": "MagSafe Power Bank Flash Offer", "slug": "magsafe-flash-deal", "offerPrice": 9800, "views": 960, "published": true }
+  ],
+  "customers": [
+    { "id": 1, "code": "CUST-001", "name": "Tanvir Hasan", "phone": "01711223344", "email": "tanvir@example.com", "city": "Dhaka", "orders": 2, "spent": 43220 },
+    { "id": 2, "code": "CUST-002", "name": "Nusrat Jahan", "phone": "01819445566", "email": "nusrat@example.com", "city": "Dhaka", "orders": 1, "spent": 16320 },
+    { "id": 3, "code": "CUST-003", "name": "Rafiqul Islam", "phone": "01911887766", "email": "rafiq@example.com", "city": "Chattogram", "orders": 1, "spent": 43030 }
+  ],
+  "testimonials": [
+    { "id": 1, "name": "Farhan Rahman", "rating": 5, "comment": "Original AirPods Max delivered in 6 hours inside Dhaka!" },
+    { "id": 2, "name": "Sadia Islam", "rating": 5, "comment": "Smooth checkout and sealed official warranty card." }
+  ],
+  "ourStores": [
+    { "id": 1, "title": "VoltGear Banani Flagship", "address": "House 42, Road 11, Banani, Dhaka", "phone": "+880 1700-998877", "openTime": "10:00 AM - 9:00 PM" }
+  ],
+  "enquiries": [
+    { "id": 1, "name": "Mahmudul Hasan", "email": "mahmud@corp.bd", "mobile": "01755667788", "subject": "Corporate Bulk Order (15 Laptops)", "status": "Open" }
+  ],
+  "adminRoles": [
+    { "id": 1, "name": "system_admin", "permissions": 108, "users": 1 },
+    { "id": 2, "name": "order_manager", "permissions": 34, "users": 2 }
+  ],
+  "adminUsers": [
+    { "id": 1, "name": "SoftXBD Demo Admin", "email": "admin@softx.bd", "role": "system_admin", "status": "Active" }
+  ],
+  "courierConfig": {
+    "steadfast": { "apiKey": "DEMO-SF-KEY-9821", "secretKey": "DEMO-SF-SECRET", "enabled": true },
+    "pathao": { "clientId": "DEMO-PT-4410", "storeId": "VG-DHAKA-01", "enabled": true }
+  },
+  "analytics": {
+    "gaMeasurementId": "G-SOFTXBD990",
+    "metaPixelId": "1479601514236892"
+  },
+  "duplicateOrderSettings": {
+    "enabled": true,
+    "windowHours": 24,
+    "message": "You recently placed an order. Our team is processing it."
+  }
+}

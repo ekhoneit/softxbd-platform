@@ -1,0 +1,70 @@
+{
+  "company": {
+    "name": "SoftXBD",
+    "domain": "softx.bd",
+    "tagline": "Enterprise E-Commerce Platforms Built for Scale",
+    "email": "hello@softx.bd",
+    "phone": "+880 1700-000000",
+    "location": "Banani, Dhaka, Bangladesh"
+  },
+  "demos": [
+    {
+      "id": 1,
+      "slug": "gadget-gear",
+      "name": "Gadget & Gear E-Commerce",
+      "brandName": "VoltGear BD",
+      "category": "Electronics & Tech",
+      "description": "High-converting tech & electronics storefront with live inventory, curated collections, Bento gallery, cart & checkout, plus full Admin ERP.",
+      "locked": false,
+      "badge": "LIVE INTERACTIVE DEMO",
+      "accent": "blue",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+      "highlights": [
+        "LocalStorage Real-Time Sync",
+        "Frontend + Admin Panel",
+        "Bento Gallery & Collections",
+        "Instant Order & Invoice Flow"
+      ],
+      "demoCredentials": {
+        "email": "admin@softx.bd",
+        "password": "softx1234"
+      }
+    },
+    {
+      "id": 2,
+      "slug": "food-organic",
+      "name": "Food & Organic E-Commerce",
+      "brandName": "HarvestTable BD",
+      "category": "Grocery, Organic & Gourmet",
+      "description": "Fresh organic food & grocery storefront with weight-based variants, batch expiry tracking, and express delivery slot scheduling.",
+      "locked": true,
+      "badge": "COMING SOON",
+      "accent": "slate",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/thumbnail.webp",
+      "highlights": [
+        "Weight & Pack Variants",
+        "Express Slot Delivery",
+        "Subscription Reorder",
+        "Cold-Chain Courier Ready"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "fashion-lifestyle",
+      "name": "Fashion & Lifestyle E-Commerce",
+      "brandName": "Veloce Atelier",
+      "category": "Apparel, Footwear & Luxury",
+      "description": "Editorial lookbook storefront with size/color swatch matrix, look-based bundles, and seamless return & exchange portal.",
+      "locked": true,
+      "badge": "COMING SOON",
+      "accent": "slate",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp",
+      "highlights": [
+        "Size & Color Swatch Matrix",
+        "Editorial Lookbook Grid",
+        "Automated Exchange Portal",
+        "VIP Loyalty Tiers"
+      ]
+    }
+  ]
+}

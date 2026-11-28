@@ -1,0 +1,5602 @@
+{
+  "products": [
+    {
+      "id": 25,
+      "slug": "iphone-13-pro-flagship",
+      "sku": "VG-PHN-001",
+      "productName": "Apple iPhone 13 Pro 256GB (Sierra Blue / Graphite)",
+      "sellingType": "Retail",
+      "subCategoryId": 11,
+      "brandId": 2,
+      "unitId": 1,
+      "store": null,
+      "warehouse": null,
+      "warrantyId": 2,
+      "price": "94500",
+      "regularPrice": "102000",
+      "quantity": 10,
+      "stockStatus": "IN_STOCK",
+      "trackQuantity": false,
+      "preOrderMessage": null,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp"
+      ],
+      "description": "<p>ProMotion 120Hz Super Retina XDR display, triple 12MP Pro camera system with Cinematic mode, and surgical-grade stainless steel frame.</p>",
+      "taxType": "VAT",
+      "tax": 0,
+      "discountType": null,
+      "discountValue": 0,
+      "quantityAlert": null,
+      "manufacturer": null,
+      "manufacturerData": null,
+      "expireOn": null,
+      "variantAttributesId": 2,
+      "visibility": "public",
+      "status": true,
+      "isArchived": false,
+      "deletedAt": null,
+      "createdAt": "2026-11-28T13:21:12.965Z",
+      "updatedAt": "2026-11-28T13:21:12.965Z",
+      "productType": "single",
+      "insideDhakaDeliveryCharge": "80",
+      "outsideDhakaDeliveryCharge": "150",
+      "costPrice": "84000",
+      "orderBumpProductId": null,
+      "orderBumpTitle": null,
+      "orderBumpSubtitle": null,
+      "orderBumpDiscount": "0",
+      "orderBumpPrice": null,
+      "subCategory": {
+        "id": 11,
+        "code": "SMART_WATCHES",
+        "name": "Flagship Smartwatches",
+        "categoryId": 7,
+        "status": true,
+        "priority": 1,
+        "createdAt": "2026-11-28T13:20:43.362Z",
+        "updatedAt": "2026-11-28T13:20:43.362Z",
+        "category": {
+          "id": 7,
+          "code": "SMARTWATCH",
+          "name": "Smartwatches & Bands",
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp",
+          "mainCategoryId": 3,
+          "status": true,
+          "priority": 2,
+          "createdAt": "2026-11-28T13:20:36.689Z",
+          "updatedAt": "2026-11-28T13:20:36.689Z",
+          "mainCategory": {
+            "id": 3,
+            "code": "AUDIO_WEARABLES",
+            "name": "Audio & Wearables",
+            "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+            "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+            "status": true,
+            "priority": 1,
+            "createdAt": "2026-11-28T13:20:33.449Z",
+            "updatedAt": "2026-11-28T13:20:33.449Z"
+          }
+        }
+      },
+      "brand": {
+        "id": 2,
+        "name": "Apple",
+        "image": "/voltgear-logo.svg",
+        "createdAt": "2026-11-28T13:20:49.806Z",
+        "updatedAt": "2026-11-28T13:20:49.806Z"
+      },
+      "unit": {
+        "id": 1,
+        "name": "Piece",
+        "shortName": "pc",
+        "createdAt": "2026-11-28T13:14:12.803Z",
+        "updatedAt": "2026-11-28T13:14:12.803Z"
+      },
+      "warranty": {
+        "id": 2,
+        "name": "1 Year Official Brand Warranty",
+        "duration": 12,
+        "period": "Months",
+        "description": "Covers official hardware defects and replacements for 12 months",
+        "status": true
+      },
+      "VariantAttributes": {
+        "id": 2,
+        "variant": "Color",
+        "values": [
+          "Space Grey",
+          "Silver",
+          "Midnight Black"
+        ],
+        "createdAt": "2026-11-28T13:20:57.523Z",
+        "updatedAt": "2026-11-28T13:20:57.523Z"
+      },
+      "productVariants": [],
+      "orderBumpProduct": null,
+      "collections": [
+        {
+          "id": 22,
+          "productId": 25,
+          "collectionId": 5,
+          "createdAt": "2026-11-28T13:21:24.822Z",
+          "collection": {
+            "id": 5,
+            "name": "Pro Computing Setup",
+            "slug": "pro-computing-setup",
+            "status": true,
+            "priority": 2,
+            "createdAt": "2026-11-28T13:21:20.520Z",
+            "updatedAt": "2026-11-28T13:21:20.520Z"
+          }
+        }
+      ],
+      "comboItems": []
+    },
+    {
+      "id": 24,
+      "slug": "apple-airpower-wireless-charger",
+      "sku": "VG-PWR-002",
+      "productName": "Dual-Device Fast Wireless Charging Pad",
+      "sellingType": "Retail",
+      "subCategoryId": 16,
+      "brandId": 2,
+      "unitId": 1,
+      "store": null,
+      "warehouse": null,
+      "warrantyId": 2,
+      "price": "7450",
+      "regularPrice": "8900",
+      "quantity": 40,
+      "stockStatus": "IN_STOCK",
+      "trackQuantity": false,
+      "preOrderMessage": null,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/thumbnail.webp"
+      ],
+      "description": "<p>Sleek multi-coil Qi wireless charging mat capable of powering your smartphone, earbuds, and smartwatch simultaneously on your desk.</p>",
+      "taxType": "VAT",
+      "tax": 0,
+      "discountType": null,
+      "discountValue": 0,
+      "quantityAlert": null,
+      "manufacturer": null,
+      "manufacturerData": null,
+      "expireOn": null,
+      "variantAttributesId": 2,
+      "visibility": "public",
+      "status": true,
+      "isArchived": false,
+      "deletedAt": null,
+      "createdAt": "2026-11-28T13:21:11.883Z",
+      "updatedAt": "2026-11-28T13:21:11.883Z",
+      "productType": "single",
+      "insideDhakaDeliveryCharge": "80",
+      "outsideDhakaDeliveryCharge": "150",
+      "costPrice": "5900",
+      "orderBumpProductId": null,
+      "orderBumpTitle": null,
+      "orderBumpSubtitle": null,
+      "orderBumpDiscount": "0",
+      "orderBumpPrice": null,
+      "subCategory": {
+        "id": 16,
+        "code": "WIRELESS_CHARGERS",
+        "name": "Wireless Charging Pads",
+        "categoryId": 10,
+        "status": true,
+        "priority": 2,
+        "createdAt": "2026-11-28T13:20:48.731Z",
+        "updatedAt": "2026-11-28T13:20:48.731Z",
+        "category": {
+          "id": 10,
+          "code": "CHARGING",
+          "name": "Chargers & Power",
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp",
+          "mainCategoryId": 4,
+          "status": true,
+          "priority": 5,
+          "createdAt": "2026-11-28T13:20:39.925Z",
+          "updatedAt": "2026-11-28T13:20:39.925Z",
+          "mainCategory": {
+            "id": 4,
+            "code": "COMPUTING_POWER",
+            "name": "Computing & Power",
+            "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+            "description": "Pro laptops, ultrabooks, MagSafe power banks & fast wireless chargers",
+            "status": true,
+            "priority": 2,
+            "createdAt": "2026-11-28T13:20:34.523Z",
+            "updatedAt": "2026-11-28T13:20:34.523Z"
+          }
+        }
+      },
+      "brand": {
+        "id": 2,
+        "name": "Apple",
+        "image": "/voltgear-logo.svg",
+        "createdAt": "2026-11-28T13:20:49.806Z",
+        "updatedAt": "2026-11-28T13:20:49.806Z"
+      },
+      "unit": {
+        "id": 1,
+        "name": "Piece",
+        "shortName": "pc",
+        "createdAt": "2026-11-28T13:14:12.803Z",
+        "updatedAt": "2026-11-28T13:14:12.803Z"
+      },
+      "warranty": {
+        "id": 2,
+        "name": "1 Year Official Brand Warranty",
+        "duration": 12,
+        "period": "Months",
+        "description": "Covers official hardware defects and replacements for 12 months",
+        "status": true
+      },
+      "VariantAttributes": {
+        "id": 2,
+        "variant": "Color",
+        "values": [
+          "Space Grey",
+          "Silver",
+          "Midnight Black"
+        ],
+        "createdAt": "2026-11-28T13:20:57.523Z",
+        "updatedAt": "2026-11-28T13:20:57.523Z"
+      },
+      "productVariants": [],
+      "orderBumpProduct": null,
+      "collections": [
+        {
+          "id": 25,
+          "productId": 24,
+          "collectionId": 6,
+          "createdAt": "2026-11-28T13:21:29.641Z",
+          "collection": {
+            "id": 6,
+            "name": "Everyday Power & Gear",
+            "slug": "everyday-power-gear",
+            "status": true,
+            "priority": 3,
+            "createdAt": "2026-11-28T13:21:25.907Z",
+            "updatedAt": "2026-11-28T13:21:25.907Z"
+          }
+        }
+      ],
+      "comboItems": []
+    },
+    {
+      "id": 23,
+      "slug": "apple-magsafe-battery-pack",
+      "sku": "VG-PWR-001",
+      "productName": "Apple MagSafe Magnetic Wireless Battery Pack",
+      "sellingType": "Retail",
+      "subCategoryId": 15,
+      "brandId": 2,
+      "unitId": 1,
+      "store": null,
+      "warehouse": null,
+      "warrantyId": 2,
+      "price": "10900",
+      "regularPrice": "12500",
+      "quantity": 34,
+      "stockStatus": "IN_STOCK",
+      "trackQuantity": false,
+      "preOrderMessage": null,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp"
+      ],
+      "description": "<p>Snap-on magnetic wireless charging pack engineered for iPhone with automatic pass-through 15W fast charging on the go.</p>",
+      "taxType": "VAT",
+      "tax": 0,
+      "discountType": null,
+      "discountValue": 0,
+      "quantityAlert": null,
+      "manufacturer": null,
+      "manufacturerData": null,
+      "expireOn": null,
+      "variantAttributesId": 2,
+      "visibility": "public",
+      "status": true,
+      "isArchived": false,
+      "deletedAt": null,
+      "createdAt": "2026-11-28T13:21:10.588Z",
+      "updatedAt": "2026-11-28T13:21:10.588Z",
+      "productType": "single",
+      "insideDhakaDeliveryCharge": "80",
+      "outsideDhakaDeliveryCharge": "150",
+      "costPrice": "8800",
+      "orderBumpProductId": null,
+      "orderBumpTitle": null,
+      "orderBumpSubtitle": null,
+      "orderBumpDiscount": "0",
+      "orderBumpPrice": null,
+      "subCategory": {
+        "id": 15,
+        "code": "MAGSAFE_POWER",
+        "name": "MagSafe Power Banks",
+        "categoryId": 10,
+        "status": true,
+        "priority": 1,
+        "createdAt": "2026-11-28T13:20:47.657Z",
+        "updatedAt": "2026-11-28T13:20:47.657Z",
+        "category": {
+          "id": 10,
+          "code": "CHARGING",
+          "name": "Chargers & Power",
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp",
+          "mainCategoryId": 4,
+          "status": true,
+          "priority": 5,
+          "createdAt": "2026-11-28T13:20:39.925Z",
+          "updatedAt": "2026-11-28T13:20:39.925Z",
+          "mainCategory": {
+            "id": 4,
+            "code": "COMPUTING_POWER",
+            "name": "Computing & Power",
+            "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+            "description": "Pro laptops, ultrabooks, MagSafe power banks & fast wireless chargers",
+            "status": true,
+            "priority": 2,
+            "createdAt": "2026-11-28T13:20:34.523Z",
+            "updatedAt": "2026-11-28T13:20:34.523Z"
+          }
+        }
+      },
+      "brand": {
+        "id": 2,
+        "name": "Apple",
+        "image": "/voltgear-logo.svg",
+        "createdAt": "2026-11-28T13:20:49.806Z",
+        "updatedAt": "2026-11-28T13:20:49.806Z"
+      },
+      "unit": {
+        "id": 1,
+        "name": "Piece",
+        "shortName": "pc",
+        "createdAt": "2026-11-28T13:14:12.803Z",
+        "updatedAt": "2026-11-28T13:14:12.803Z"
+      },
+      "warranty": {
+        "id": 2,
+        "name": "1 Year Official Brand Warranty",
+        "duration": 12,
+        "period": "Months",
+        "description": "Covers official hardware defects and replacements for 12 months",
+        "status": true
+      },
+      "VariantAttributes": {
+        "id": 2,
+        "variant": "Color",
+        "values": [
+          "Space Grey",
+          "Silver",
+          "Midnight Black"
+        ],
+        "createdAt": "2026-11-28T13:20:57.523Z",
+        "updatedAt": "2026-11-28T13:20:57.523Z"
+      },
+      "productVariants": [],
+      "orderBumpProduct": null,
+      "collections": [
+        {
+          "id": 24,
+          "productId": 23,
+          "collectionId": 6,
+          "createdAt": "2026-11-28T13:21:28.263Z",
+          "collection": {
+            "id": 6,
+            "name": "Everyday Power & Gear",
+            "slug": "everyday-power-gear",
+            "status": true,
+            "priority": 3,
+            "createdAt": "2026-11-28T13:21:25.907Z",
+            "updatedAt": "2026-11-28T13:21:25.907Z"
+          }
+        }
+      ],
+      "comboItems": []
+    },
+    {
+      "id": 22,
+      "slug": "dell-xps-13-ultrabook",
+      "sku": "VG-LPT-003",
+      "productName": "Dell XPS 13 InfinityEdge Ultrabook",
+      "sellingType": "Retail",
+      "subCategoryId": 14,
+      "brandId": 6,
+      "unitId": 1,
+      "store": null,
+      "warehouse": null,
+      "warrantyId": 2,
+      "price": "138500",
+      "regularPrice": "149000",
+      "quantity": 11,
+      "stockStatus": "IN_STOCK",
+      "trackQuantity": false,
+      "preOrderMessage": null,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/thumbnail.webp"
+      ],
+      "description": "<p>CNC-machined aluminum chassis with virtually borderless 13.4-inch 16:10 display, ultra-lightweight portability, and Thunderbolt performance.</p>",
+      "taxType": "VAT",
+      "tax": 0,
+      "discountType": null,
+      "discountValue": 0,
+      "quantityAlert": null,
+      "manufacturer": null,
+      "manufacturerData": null,
+      "expireOn": null,
+      "variantAttributesId": 2,
+      "visibility": "public",
+      "status": true,
+      "isArchived": false,
+      "deletedAt": null,
+      "createdAt": "2026-11-28T13:21:09.513Z",
+      "updatedAt": "2026-11-28T13:21:09.513Z",
+      "productType": "single",
+      "insideDhakaDeliveryCharge": "80",
+      "outsideDhakaDeliveryCharge": "150",
+      "costPrice": "121000",
+      "orderBumpProductId": null,
+      "orderBumpTitle": null,
+      "orderBumpSubtitle": null,
+      "orderBumpDiscount": "0",
+      "orderBumpPrice": null,
+      "subCategory": {
+        "id": 14,
+        "code": "ULTRABOOKS",
+        "name": "Slim Ultrabooks",
+        "categoryId": 9,
+        "status": true,
+        "priority": 2,
+        "createdAt": "2026-11-28T13:20:46.586Z",
+        "updatedAt": "2026-11-28T13:20:46.586Z",
+        "category": {
+          "id": 9,
+          "code": "LAPTOPS",
+          "name": "Laptops & Ultrabooks",
+          "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+          "mainCategoryId": 4,
+          "status": true,
+          "priority": 4,
+          "createdAt": "2026-11-28T13:20:38.840Z",
+          "updatedAt": "2026-11-28T13:20:38.840Z",
+          "mainCategory": {
+            "id": 4,
+            "code": "COMPUTING_POWER",
+            "name": "Computing & Power",
+            "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+            "description": "Pro laptops, ultrabooks, MagSafe power banks & fast wireless chargers",
+            "status": true,
+            "priority": 2,
+            "createdAt": "2026-11-28T13:20:34.523Z",
+            "updatedAt": "2026-11-28T13:20:34.523Z"
+          }
+        }
+      },
+      "brand": {
+        "id": 6,
+        "name": "Dell",
+        "image": "/voltgear-logo.svg",
+        "createdAt": "2026-11-28T13:20:54.097Z",
+        "updatedAt": "2026-11-28T13:20:54.097Z"
+      },
+      "unit": {
+        "id": 1,
+        "name": "Piece",
+        "shortName": "pc",
+        "createdAt": "2026-11-28T13:14:12.803Z",
+        "updatedAt": "2026-11-28T13:14:12.803Z"
+      },
+      "warranty": {
+        "id": 2,
+        "name": "1 Year Official Brand Warranty",
+        "duration": 12,
+        "period": "Months",
+        "description": "Covers official hardware defects and replacements for 12 months",
+        "status": true
+      },
+      "VariantAttributes": {
+        "id": 2,
+        "variant": "Color",
+        "values": [
+          "Space Grey",
+          "Silver",
+          "Midnight Black"
+        ],
+        "createdAt": "2026-11-28T13:20:57.523Z",
+        "updatedAt": "2026-11-28T13:20:57.523Z"
+      },
+      "productVariants": [],
+      "orderBumpProduct": null,
+      "collections": [
+        {
+          "id": 21,
+          "productId": 22,
+          "collectionId": 5,
+          "createdAt": "2026-11-28T13:21:23.744Z",
+          "collection": {
+            "id": 5,
+            "name": "Pro Computing Setup",
+            "slug": "pro-computing-setup",
+            "status": true,
+            "priority": 2,
+            "createdAt": "2026-11-28T13:21:20.520Z",
+            "updatedAt": "2026-11-28T13:21:20.520Z"
+          }
+        }
+      ],
+      "comboItems": []
+    },
+    {
+      "id": 21,
+      "slug": "asus-zenbook-pro-dual-screen",
+      "sku": "VG-LPT-002",
+      "productName": "ASUS ZenBook Pro Duo Dual-Screen Creator Laptop",
+      "sellingType": "Retail",
+      "subCategoryId": 13,
+      "brandId": 5,
+      "unitId": 1,
+      "store": null,
+      "warehouse": null,
+      "warrantyId": 2,
+      "price": "168000",
+      "regularPrice": "182000",
+      "quantity": 7,
+      "stockStatus": "IN_STOCK",
+      "trackQuantity": false,
+      "preOrderMessage": null,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/thumbnail.webp"
+      ],
+      "description": "<p>4K OLED Pantone-validated main display paired with a tilting ScreenPad Plus secondary touchscreen for multitasking and video editing.</p>",
+      "taxType": "VAT",
+      "tax": 0,
+      "discountType": null,
+      "discountValue": 0,
+      "quantityAlert": null,
+      "manufacturer": null,
+      "manufacturerData": null,
+      "expireOn": null,
+      "variantAttributesId": 2,
+      "visibility": "public",
+      "status": true,
+      "isArchived": false,
+      "deletedAt": null,
+      "createdAt": "2026-11-28T13:21:08.431Z",
+      "updatedAt": "2026-11-28T13:21:08.431Z",
+      "productType": "single",
+      "insideDhakaDeliveryCharge": "80",
+      "outsideDhakaDeliveryCharge": "150",
+      "costPrice": "149000",
+      "orderBumpProductId": null,
+      "orderBumpTitle": null,
+      "orderBumpSubtitle": null,
+      "orderBumpDiscount": "0",
+      "orderBumpPrice": null,
+      "subCategory": {
+        "id": 13,
+        "code": "PRO_LAPTOPS",
+        "name": "Creator & Pro Laptops",
+        "categoryId": 9,
+        "status": true,
+        "priority": 1,
+        "createdAt": "2026-11-28T13:20:45.506Z",
+        "updatedAt": "2026-11-28T13:20:45.506Z",
+        "category": {
+          "id": 9,
+          "code": "LAPTOPS",
+          "name": "Laptops & Ultrabooks",
+          "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+          "mainCategoryId": 4,
+          "status": true,
+          "priority": 4,
+          "createdAt": "2026-11-28T13:20:38.840Z",
+          "updatedAt": "2026-11-28T13:20:38.840Z",
+          "mainCategory": {
+            "id": 4,
+            "code": "COMPUTING_POWER",
+            "name": "Computing & Power",
+            "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+            "description": "Pro laptops, ultrabooks, MagSafe power banks & fast wireless chargers",
+            "status": true,
+            "priority": 2,
+            "createdAt": "2026-11-28T13:20:34.523Z",
+            "updatedAt": "2026-11-28T13:20:34.523Z"
+          }
+        }
+      },
+      "brand": {
+        "id": 5,
+        "name": "ASUS",
+        "image": "/voltgear-logo.svg",
+        "createdAt": "2026-11-28T13:20:53.026Z",
+        "updatedAt": "2026-11-28T13:20:53.026Z"
+      },
+      "unit": {
+        "id": 1,
+        "name": "Piece",
+        "shortName": "pc",
+        "createdAt": "2026-11-28T13:14:12.803Z",
+        "updatedAt": "2026-11-28T13:14:12.803Z"
+      },
+      "warranty": {
+        "id": 2,
+        "name": "1 Year Official Brand Warranty",
+        "duration": 12,
+        "period": "Months",
+        "description": "Covers official hardware defects and replacements for 12 months",
+        "status": true
+      },
+      "VariantAttributes": {
+        "id": 2,
+        "variant": "Color",
+        "values": [
+          "Space Grey",
+          "Silver",
+          "Midnight Black"
+        ],
+        "createdAt": "2026-11-28T13:20:57.523Z",
+        "updatedAt": "2026-11-28T13:20:57.523Z"
+      },
+      "productVariants": [],
+      "orderBumpProduct": null,
+      "collections": [
+        {
+          "id": 20,
+          "productId": 21,
+          "collectionId": 5,
+          "createdAt": "2026-11-28T13:21:22.667Z",
+          "collection": {
+            "id": 5,
+            "name": "Pro Computing Setup",
+            "slug": "pro-computing-setup",
+            "status": true,
+            "priority": 2,
+            "createdAt": "2026-11-28T13:21:20.520Z",
+            "updatedAt": "2026-11-28T13:21:20.520Z"
+          }
+        }
+      ],
+      "comboItems": []
+    },
+    {
+      "id": 20,
+      "slug": "apple-macbook-pro-14-space-grey",
+      "sku": "VG-LPT-001",
+      "productName": "Apple MacBook Pro 14-inch Liquid Retina XDR (Space Grey)",
+      "sellingType": "Retail",
+      "subCategoryId": 13,
+      "brandId": 2,
+      "unitId": 1,
+      "store": null,
+      "warehouse": null,
+      "warrantyId": 2,
+      "price": "198500",
+      "regularPrice": "212000",
+      "quantity": 8,
+      "stockStatus": "IN_STOCK",
+      "trackQuantity": false,
+      "preOrderMessage": null,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp"
+      ],
+      "description": "<p>Pro-grade Apple Silicon performance, 120Hz ProMotion Liquid Retina XDR display, studio-quality mics, and all-day battery life for creators.</p>",
+      "taxType": "VAT",
+      "tax": 0,
+      "discountType": null,
+      "discountValue": 0,
+      "quantityAlert": null,
+      "manufacturer": null,
+      "manufacturerData": null,
+      "expireOn": null,
+      "variantAttributesId": 2,
+      "visibility": "public",
+      "status": true,
+      "isArchived": false,
+      "deletedAt": null,
+      "createdAt": "2026-11-28T13:21:07.337Z",
+      "updatedAt": "2026-11-28T13:21:07.337Z",
+      "productType": "single",
+      "insideDhakaDeliveryCharge": "80",
+      "outsideDhakaDeliveryCharge": "150",
+      "costPrice": "178000",
+      "orderBumpProductId": null,
+      "orderBumpTitle": null,
+      "orderBumpSubtitle": null,
+      "orderBumpDiscount": "0",
+      "orderBumpPrice": null,
+      "subCategory": {
+        "id": 13,
+        "code": "PRO_LAPTOPS",
+        "name": "Creator & Pro Laptops",
+        "categoryId": 9,
+        "status": true,
+        "priority": 1,
+        "createdAt": "2026-11-28T13:20:45.506Z",
+        "updatedAt": "2026-11-28T13:20:45.506Z",
+        "category": {
+          "id": 9,
+          "code": "LAPTOPS",
+          "name": "Laptops & Ultrabooks",
+          "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+          "mainCategoryId": 4,
+          "status": true,
+          "priority": 4,
+          "createdAt": "2026-11-28T13:20:38.840Z",
+          "updatedAt": "2026-11-28T13:20:38.840Z",
+          "mainCategory": {
+            "id": 4,
+            "code": "COMPUTING_POWER",
+            "name": "Computing & Power",
+            "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+            "description": "Pro laptops, ultrabooks, MagSafe power banks & fast wireless chargers",
+            "status": true,
+            "priority": 2,
+            "createdAt": "2026-11-28T13:20:34.523Z",
+            "updatedAt": "2026-11-28T13:20:34.523Z"
+          }
+        }
+      },
+      "brand": {
+        "id": 2,
+        "name": "Apple",
+        "image": "/voltgear-logo.svg",
+        "createdAt": "2026-11-28T13:20:49.806Z",
+        "updatedAt": "2026-11-28T13:20:49.806Z"
+      },
+      "unit": {
+        "id": 1,
+        "name": "Piece",
+        "shortName": "pc",
+        "createdAt": "2026-11-28T13:14:12.803Z",
+        "updatedAt": "2026-11-28T13:14:12.803Z"
+      },
+      "warranty": {
+        "id": 2,
+        "name": "1 Year Official Brand Warranty",
+        "duration": 12,
+        "period": "Months",
+        "description": "Covers official hardware defects and replacements for 12 months",
+        "status": true
+      },
+      "VariantAttributes": {
+        "id": 2,
+        "variant": "Color",
+        "values": [
+          "Space Grey",
+          "Silver",
+          "Midnight Black"
+        ],
+        "createdAt": "2026-11-28T13:20:57.523Z",
+        "updatedAt": "2026-11-28T13:20:57.523Z"
+      },
+      "productVariants": [],
+      "orderBumpProduct": null,
+      "collections": [
+        {
+          "id": 19,
+          "productId": 20,
+          "collectionId": 5,
+          "createdAt": "2026-11-28T13:21:21.593Z",
+          "collection": {
+            "id": 5,
+            "name": "Pro Computing Setup",
+            "slug": "pro-computing-setup",
+            "status": true,
+            "priority": 2,
+            "createdAt": "2026-11-28T13:21:20.520Z",
+            "updatedAt": "2026-11-28T13:21:20.520Z"
+          }
+        }
+      ],
+      "comboItems": []
+    },
+    {
+      "id": 19,
+      "slug": "apple-watch-series-gold",
+      "sku": "VG-WTC-001",
+      "productName": "Apple Watch Series Gold Aluminum GPS Smartwatch",
+      "sellingType": "Retail",
+      "subCategoryId": 11,
+      "brandId": 2,
+      "unitId": 1,
+      "store": null,
+      "warehouse": null,
+      "warrantyId": 2,
+      "price": "34500",
+      "regularPrice": "38900",
+      "quantity": 19,
+      "stockStatus": "IN_STOCK",
+      "trackQuantity": false,
+      "preOrderMessage": null,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp"
+      ],
+      "description": "<p>Edge-to-edge Retina display, ECG & heart-rate monitoring, workout detection, and 50m water resistance in a sleek Gold finish.</p>",
+      "taxType": "VAT",
+      "tax": 0,
+      "discountType": null,
+      "discountValue": 0,
+      "quantityAlert": null,
+      "manufacturer": null,
+      "manufacturerData": null,
+      "expireOn": null,
+      "variantAttributesId": 2,
+      "visibility": "public",
+      "status": true,
+      "isArchived": false,
+      "deletedAt": null,
+      "createdAt": "2026-11-28T13:21:06.259Z",
+      "updatedAt": "2026-11-28T13:21:06.259Z",
+      "productType": "single",
+      "insideDhakaDeliveryCharge": "80",
+      "outsideDhakaDeliveryCharge": "150",
+      "costPrice": "29500",
+      "orderBumpProductId": null,
+      "orderBumpTitle": null,
+      "orderBumpSubtitle": null,
+      "orderBumpDiscount": "0",
+      "orderBumpPrice": null,
+      "subCategory": {
+        "id": 11,
+        "code": "SMART_WATCHES",
+        "name": "Flagship Smartwatches",
+        "categoryId": 7,
+        "status": true,
+        "priority": 1,
+        "createdAt": "2026-11-28T13:20:43.362Z",
+        "updatedAt": "2026-11-28T13:20:43.362Z",
+        "category": {
+          "id": 7,
+          "code": "SMARTWATCH",
+          "name": "Smartwatches & Bands",
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp",
+          "mainCategoryId": 3,
+          "status": true,
+          "priority": 2,
+          "createdAt": "2026-11-28T13:20:36.689Z",
+          "updatedAt": "2026-11-28T13:20:36.689Z",
+          "mainCategory": {
+            "id": 3,
+            "code": "AUDIO_WEARABLES",
+            "name": "Audio & Wearables",
+            "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+            "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+            "status": true,
+            "priority": 1,
+            "createdAt": "2026-11-28T13:20:33.449Z",
+            "updatedAt": "2026-11-28T13:20:33.449Z"
+          }
+        }
+      },
+      "brand": {
+        "id": 2,
+        "name": "Apple",
+        "image": "/voltgear-logo.svg",
+        "createdAt": "2026-11-28T13:20:49.806Z",
+        "updatedAt": "2026-11-28T13:20:49.806Z"
+      },
+      "unit": {
+        "id": 1,
+        "name": "Piece",
+        "shortName": "pc",
+        "createdAt": "2026-11-28T13:14:12.803Z",
+        "updatedAt": "2026-11-28T13:14:12.803Z"
+      },
+      "warranty": {
+        "id": 2,
+        "name": "1 Year Official Brand Warranty",
+        "duration": 12,
+        "period": "Months",
+        "description": "Covers official hardware defects and replacements for 12 months",
+        "status": true
+      },
+      "VariantAttributes": {
+        "id": 2,
+        "variant": "Color",
+        "values": [
+          "Space Grey",
+          "Silver",
+          "Midnight Black"
+        ],
+        "createdAt": "2026-11-28T13:20:57.523Z",
+        "updatedAt": "2026-11-28T13:20:57.523Z"
+      },
+      "productVariants": [],
+      "orderBumpProduct": null,
+      "collections": [
+        {
+          "id": 23,
+          "productId": 19,
+          "collectionId": 6,
+          "createdAt": "2026-11-28T13:21:27.191Z",
+          "collection": {
+            "id": 6,
+            "name": "Everyday Power & Gear",
+            "slug": "everyday-power-gear",
+            "status": true,
+            "priority": 3,
+            "createdAt": "2026-11-28T13:21:25.907Z",
+            "updatedAt": "2026-11-28T13:21:25.907Z"
+          }
+        }
+      ],
+      "comboItems": []
+    },
+    {
+      "id": 18,
+      "slug": "amazon-echo-plus-smart-speaker",
+      "sku": "VG-SPK-002",
+      "productName": "Amazon Echo Plus Smart Hub Speaker",
+      "sellingType": "Retail",
+      "subCategoryId": 12,
+      "brandId": 4,
+      "unitId": 1,
+      "store": null,
+      "warehouse": null,
+      "warrantyId": 2,
+      "price": "11500",
+      "regularPrice": "13200",
+      "quantity": 22,
+      "stockStatus": "IN_STOCK",
+      "trackQuantity": false,
+      "preOrderMessage": null,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/thumbnail.webp"
+      ],
+      "description": "<p>Dolby-powered 360° audio with built-in Zigbee smart home hub and far-field Alexa voice control for effortless desk and living room automation.</p>",
+      "taxType": "VAT",
+      "tax": 0,
+      "discountType": null,
+      "discountValue": 0,
+      "quantityAlert": null,
+      "manufacturer": null,
+      "manufacturerData": null,
+      "expireOn": null,
+      "variantAttributesId": 2,
+      "visibility": "public",
+      "status": true,
+      "isArchived": false,
+      "deletedAt": null,
+      "createdAt": "2026-11-28T13:21:05.175Z",
+      "updatedAt": "2026-11-28T13:21:05.175Z",
+      "productType": "single",
+      "insideDhakaDeliveryCharge": "80",
+      "outsideDhakaDeliveryCharge": "150",
+      "costPrice": "9200",
+      "orderBumpProductId": null,
+      "orderBumpTitle": null,
+      "orderBumpSubtitle": null,
+      "orderBumpDiscount": "0",
+      "orderBumpPrice": null,
+      "subCategory": {
+        "id": 12,
+        "code": "SMART_SPEAKERS",
+        "name": "Voice & Home Speakers",
+        "categoryId": 8,
+        "status": true,
+        "priority": 1,
+        "createdAt": "2026-11-28T13:20:44.435Z",
+        "updatedAt": "2026-11-28T13:20:44.435Z",
+        "category": {
+          "id": 8,
+          "code": "SPEAKERS",
+          "name": "Smart Speakers",
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/thumbnail.webp",
+          "mainCategoryId": 3,
+          "status": true,
+          "priority": 3,
+          "createdAt": "2026-11-28T13:20:37.763Z",
+          "updatedAt": "2026-11-28T13:20:37.763Z",
+          "mainCategory": {
+            "id": 3,
+            "code": "AUDIO_WEARABLES",
+            "name": "Audio & Wearables",
+            "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+            "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+            "status": true,
+            "priority": 1,
+            "createdAt": "2026-11-28T13:20:33.449Z",
+            "updatedAt": "2026-11-28T13:20:33.449Z"
+          }
+        }
+      },
+      "brand": {
+        "id": 4,
+        "name": "Amazon",
+        "image": "/voltgear-logo.svg",
+        "createdAt": "2026-11-28T13:20:51.949Z",
+        "updatedAt": "2026-11-28T13:20:51.949Z"
+      },
+      "unit": {
+        "id": 1,
+        "name": "Piece",
+        "shortName": "pc",
+        "createdAt": "2026-11-28T13:14:12.803Z",
+        "updatedAt": "2026-11-28T13:14:12.803Z"
+      },
+      "warranty": {
+        "id": 2,
+        "name": "1 Year Official Brand Warranty",
+        "duration": 12,
+        "period": "Months",
+        "description": "Covers official hardware defects and replacements for 12 months",
+        "status": true
+      },
+      "VariantAttributes": {
+        "id": 2,
+        "variant": "Color",
+        "values": [
+          "Space Grey",
+          "Silver",
+          "Midnight Black"
+        ],
+        "createdAt": "2026-11-28T13:20:57.523Z",
+        "updatedAt": "2026-11-28T13:20:57.523Z"
+      },
+      "productVariants": [],
+      "orderBumpProduct": null,
+      "collections": [
+        {
+          "id": 18,
+          "productId": 18,
+          "collectionId": 4,
+          "createdAt": "2026-11-28T13:21:19.434Z",
+          "collection": {
+            "id": 4,
+            "name": "Flagship Audio Edit",
+            "slug": "flagship-audio-edit",
+            "status": true,
+            "priority": 1,
+            "createdAt": "2026-11-28T13:21:14.052Z",
+            "updatedAt": "2026-11-28T13:21:14.052Z"
+          }
+        }
+      ],
+      "comboItems": []
+    },
+    {
+      "id": 17,
+      "slug": "apple-homepod-mini-cosmic-grey",
+      "sku": "VG-SPK-001",
+      "productName": "Apple HomePod Mini Smart Speaker (Space Grey)",
+      "sellingType": "Retail",
+      "subCategoryId": 12,
+      "brandId": 2,
+      "unitId": 1,
+      "store": null,
+      "warehouse": null,
+      "warrantyId": 2,
+      "price": "12900",
+      "regularPrice": "14500",
+      "quantity": 26,
+      "stockStatus": "IN_STOCK",
+      "trackQuantity": false,
+      "preOrderMessage": null,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/thumbnail.webp"
+      ],
+      "description": "<p>Room-filling 360-degree computational audio with Siri smart home hub integration and seamless multi-room stereo pairing.</p>",
+      "taxType": "VAT",
+      "tax": 0,
+      "discountType": null,
+      "discountValue": 0,
+      "quantityAlert": null,
+      "manufacturer": null,
+      "manufacturerData": null,
+      "expireOn": null,
+      "variantAttributesId": 2,
+      "visibility": "public",
+      "status": true,
+      "isArchived": false,
+      "deletedAt": null,
+      "createdAt": "2026-11-28T13:21:04.095Z",
+      "updatedAt": "2026-11-28T13:21:04.095Z",
+      "productType": "single",
+      "insideDhakaDeliveryCharge": "80",
+      "outsideDhakaDeliveryCharge": "150",
+      "costPrice": "10500",
+      "orderBumpProductId": null,
+      "orderBumpTitle": null,
+      "orderBumpSubtitle": null,
+      "orderBumpDiscount": "0",
+      "orderBumpPrice": null,
+      "subCategory": {
+        "id": 12,
+        "code": "SMART_SPEAKERS",
+        "name": "Voice & Home Speakers",
+        "categoryId": 8,
+        "status": true,
+        "priority": 1,
+        "createdAt": "2026-11-28T13:20:44.435Z",
+        "updatedAt": "2026-11-28T13:20:44.435Z",
+        "category": {
+          "id": 8,
+          "code": "SPEAKERS",
+          "name": "Smart Speakers",
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/thumbnail.webp",
+          "mainCategoryId": 3,
+          "status": true,
+          "priority": 3,
+          "createdAt": "2026-11-28T13:20:37.763Z",
+          "updatedAt": "2026-11-28T13:20:37.763Z",
+          "mainCategory": {
+            "id": 3,
+            "code": "AUDIO_WEARABLES",
+            "name": "Audio & Wearables",
+            "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+            "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+            "status": true,
+            "priority": 1,
+            "createdAt": "2026-11-28T13:20:33.449Z",
+            "updatedAt": "2026-11-28T13:20:33.449Z"
+          }
+        }
+      },
+      "brand": {
+        "id": 2,
+        "name": "Apple",
+        "image": "/voltgear-logo.svg",
+        "createdAt": "2026-11-28T13:20:49.806Z",
+        "updatedAt": "2026-11-28T13:20:49.806Z"
+      },
+      "unit": {
+        "id": 1,
+        "name": "Piece",
+        "shortName": "pc",
+        "createdAt": "2026-11-28T13:14:12.803Z",
+        "updatedAt": "2026-11-28T13:14:12.803Z"
+      },
+      "warranty": {
+        "id": 2,
+        "name": "1 Year Official Brand Warranty",
+        "duration": 12,
+        "period": "Months",
+        "description": "Covers official hardware defects and replacements for 12 months",
+        "status": true
+      },
+      "VariantAttributes": {
+        "id": 2,
+        "variant": "Color",
+        "values": [
+          "Space Grey",
+          "Silver",
+          "Midnight Black"
+        ],
+        "createdAt": "2026-11-28T13:20:57.523Z",
+        "updatedAt": "2026-11-28T13:20:57.523Z"
+      },
+      "productVariants": [],
+      "orderBumpProduct": null,
+      "collections": [
+        {
+          "id": 17,
+          "productId": 17,
+          "collectionId": 4,
+          "createdAt": "2026-11-28T13:21:18.358Z",
+          "collection": {
+            "id": 4,
+            "name": "Flagship Audio Edit",
+            "slug": "flagship-audio-edit",
+            "status": true,
+            "priority": 1,
+            "createdAt": "2026-11-28T13:21:14.052Z",
+            "updatedAt": "2026-11-28T13:21:14.052Z"
+          }
+        }
+      ],
+      "comboItems": []
+    },
+    {
+      "id": 16,
+      "slug": "beats-flex-wireless-earphones",
+      "sku": "VG-AUD-003",
+      "productName": "Beats Flex All-Day Wireless Neckband Earphones",
+      "sellingType": "Retail",
+      "subCategoryId": 10,
+      "brandId": 3,
+      "unitId": 1,
+      "store": null,
+      "warehouse": null,
+      "warrantyId": 2,
+      "price": "6850",
+      "regularPrice": "7900",
+      "quantity": 45,
+      "stockStatus": "IN_STOCK",
+      "trackQuantity": false,
+      "preOrderMessage": null,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/beats-flex-wireless-earphones/thumbnail.webp"
+      ],
+      "description": "<p>Magnetic earbuds with auto-play/pause, 12-hour battery life, and Fast Fuel USB-C charging built for workouts and commutes.</p>",
+      "taxType": "VAT",
+      "tax": 0,
+      "discountType": null,
+      "discountValue": 0,
+      "quantityAlert": null,
+      "manufacturer": null,
+      "manufacturerData": null,
+      "expireOn": null,
+      "variantAttributesId": 2,
+      "visibility": "public",
+      "status": true,
+      "isArchived": false,
+      "deletedAt": null,
+      "createdAt": "2026-11-28T13:21:02.998Z",
+      "updatedAt": "2026-11-28T13:21:02.998Z",
+      "productType": "single",
+      "insideDhakaDeliveryCharge": "80",
+      "outsideDhakaDeliveryCharge": "150",
+      "costPrice": "5400",
+      "orderBumpProductId": null,
+      "orderBumpTitle": null,
+      "orderBumpSubtitle": null,
+      "orderBumpDiscount": "0",
+      "orderBumpPrice": null,
+      "subCategory": {
+        "id": 10,
+        "code": "TWS_EARBUDS",
+        "name": "True Wireless Earbuds",
+        "categoryId": 6,
+        "status": true,
+        "priority": 2,
+        "createdAt": "2026-11-28T13:20:42.291Z",
+        "updatedAt": "2026-11-28T13:20:42.291Z",
+        "category": {
+          "id": 6,
+          "code": "EARBUDS",
+          "name": "Earbuds & Headphones",
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+          "mainCategoryId": 3,
+          "status": true,
+          "priority": 1,
+          "createdAt": "2026-11-28T13:20:35.593Z",
+          "updatedAt": "2026-11-28T13:20:35.593Z",
+          "mainCategory": {
+            "id": 3,
+            "code": "AUDIO_WEARABLES",
+            "name": "Audio & Wearables",
+            "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+            "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+            "status": true,
+            "priority": 1,
+            "createdAt": "2026-11-28T13:20:33.449Z",
+            "updatedAt": "2026-11-28T13:20:33.449Z"
+          }
+        }
+      },
+      "brand": {
+        "id": 3,
+        "name": "Beats",
+        "image": "/voltgear-logo.svg",
+        "createdAt": "2026-11-28T13:20:50.877Z",
+        "updatedAt": "2026-11-28T13:20:50.877Z"
+      },
+      "unit": {
+        "id": 1,
+        "name": "Piece",
+        "shortName": "pc",
+        "createdAt": "2026-11-28T13:14:12.803Z",
+        "updatedAt": "2026-11-28T13:14:12.803Z"
+      },
+      "warranty": {
+        "id": 2,
+        "name": "1 Year Official Brand Warranty",
+        "duration": 12,
+        "period": "Months",
+        "description": "Covers official hardware defects and replacements for 12 months",
+        "status": true
+      },
+      "VariantAttributes": {
+        "id": 2,
+        "variant": "Color",
+        "values": [
+          "Space Grey",
+          "Silver",
+          "Midnight Black"
+        ],
+        "createdAt": "2026-11-28T13:20:57.523Z",
+        "updatedAt": "2026-11-28T13:20:57.523Z"
+      },
+      "productVariants": [],
+      "orderBumpProduct": null,
+      "collections": [
+        {
+          "id": 16,
+          "productId": 16,
+          "collectionId": 4,
+          "createdAt": "2026-11-28T13:21:17.279Z",
+          "collection": {
+            "id": 4,
+            "name": "Flagship Audio Edit",
+            "slug": "flagship-audio-edit",
+            "status": true,
+            "priority": 1,
+            "createdAt": "2026-11-28T13:21:14.052Z",
+            "updatedAt": "2026-11-28T13:21:14.052Z"
+          }
+        }
+      ],
+      "comboItems": []
+    },
+    {
+      "id": 15,
+      "slug": "apple-airpods-pro-wireless",
+      "sku": "VG-AUD-002",
+      "productName": "Apple AirPods Wireless Earbuds with Charging Case",
+      "sellingType": "Retail",
+      "subCategoryId": 10,
+      "brandId": 2,
+      "unitId": 1,
+      "store": null,
+      "warehouse": null,
+      "warrantyId": 2,
+      "price": "16500",
+      "regularPrice": "18900",
+      "quantity": 38,
+      "stockStatus": "IN_STOCK",
+      "trackQuantity": false,
+      "preOrderMessage": null,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/thumbnail.webp"
+      ],
+      "description": "<p>Seamless instant pairing, crisp H1/H2 chip audio, and 24+ hours of combined listening time with the compact wireless charging case.</p>",
+      "taxType": "VAT",
+      "tax": 0,
+      "discountType": null,
+      "discountValue": 0,
+      "quantityAlert": null,
+      "manufacturer": null,
+      "manufacturerData": null,
+      "expireOn": null,
+      "variantAttributesId": 2,
+      "visibility": "public",
+      "status": true,
+      "isArchived": false,
+      "deletedAt": null,
+      "createdAt": "2026-11-28T13:21:01.920Z",
+      "updatedAt": "2026-11-28T13:21:01.920Z",
+      "productType": "single",
+      "insideDhakaDeliveryCharge": "80",
+      "outsideDhakaDeliveryCharge": "150",
+      "costPrice": "13800",
+      "orderBumpProductId": null,
+      "orderBumpTitle": null,
+      "orderBumpSubtitle": null,
+      "orderBumpDiscount": "0",
+      "orderBumpPrice": null,
+      "subCategory": {
+        "id": 10,
+        "code": "TWS_EARBUDS",
+        "name": "True Wireless Earbuds",
+        "categoryId": 6,
+        "status": true,
+        "priority": 2,
+        "createdAt": "2026-11-28T13:20:42.291Z",
+        "updatedAt": "2026-11-28T13:20:42.291Z",
+        "category": {
+          "id": 6,
+          "code": "EARBUDS",
+          "name": "Earbuds & Headphones",
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+          "mainCategoryId": 3,
+          "status": true,
+          "priority": 1,
+          "createdAt": "2026-11-28T13:20:35.593Z",
+          "updatedAt": "2026-11-28T13:20:35.593Z",
+          "mainCategory": {
+            "id": 3,
+            "code": "AUDIO_WEARABLES",
+            "name": "Audio & Wearables",
+            "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+            "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+            "status": true,
+            "priority": 1,
+            "createdAt": "2026-11-28T13:20:33.449Z",
+            "updatedAt": "2026-11-28T13:20:33.449Z"
+          }
+        }
+      },
+      "brand": {
+        "id": 2,
+        "name": "Apple",
+        "image": "/voltgear-logo.svg",
+        "createdAt": "2026-11-28T13:20:49.806Z",
+        "updatedAt": "2026-11-28T13:20:49.806Z"
+      },
+      "unit": {
+        "id": 1,
+        "name": "Piece",
+        "shortName": "pc",
+        "createdAt": "2026-11-28T13:14:12.803Z",
+        "updatedAt": "2026-11-28T13:14:12.803Z"
+      },
+      "warranty": {
+        "id": 2,
+        "name": "1 Year Official Brand Warranty",
+        "duration": 12,
+        "period": "Months",
+        "description": "Covers official hardware defects and replacements for 12 months",
+        "status": true
+      },
+      "VariantAttributes": {
+        "id": 2,
+        "variant": "Color",
+        "values": [
+          "Space Grey",
+          "Silver",
+          "Midnight Black"
+        ],
+        "createdAt": "2026-11-28T13:20:57.523Z",
+        "updatedAt": "2026-11-28T13:20:57.523Z"
+      },
+      "productVariants": [],
+      "orderBumpProduct": null,
+      "collections": [
+        {
+          "id": 15,
+          "productId": 15,
+          "collectionId": 4,
+          "createdAt": "2026-11-28T13:21:16.204Z",
+          "collection": {
+            "id": 4,
+            "name": "Flagship Audio Edit",
+            "slug": "flagship-audio-edit",
+            "status": true,
+            "priority": 1,
+            "createdAt": "2026-11-28T13:21:14.052Z",
+            "updatedAt": "2026-11-28T13:21:14.052Z"
+          }
+        },
+        {
+          "id": 26,
+          "productId": 15,
+          "collectionId": 6,
+          "createdAt": "2026-11-28T13:21:30.712Z",
+          "collection": {
+            "id": 6,
+            "name": "Everyday Power & Gear",
+            "slug": "everyday-power-gear",
+            "status": true,
+            "priority": 3,
+            "createdAt": "2026-11-28T13:21:25.907Z",
+            "updatedAt": "2026-11-28T13:21:25.907Z"
+          }
+        }
+      ],
+      "comboItems": []
+    },
+    {
+      "id": 14,
+      "slug": "apple-airpods-max-silver",
+      "sku": "VG-AUD-001",
+      "productName": "Apple AirPods Max Wireless Over-Ear (Silver)",
+      "sellingType": "Retail",
+      "subCategoryId": 9,
+      "brandId": 2,
+      "unitId": 1,
+      "store": null,
+      "warehouse": null,
+      "warrantyId": 2,
+      "price": "58500",
+      "regularPrice": "63500",
+      "quantity": 14,
+      "stockStatus": "IN_STOCK",
+      "trackQuantity": false,
+      "preOrderMessage": null,
+      "images": [
+        "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp"
+      ],
+      "description": "<p>Studio-grade <strong>Active Noise Cancellation</strong>, spatial audio with dynamic head tracking, and anodized aluminum ear cups for unmatched acoustic clarity.</p>",
+      "taxType": "VAT",
+      "tax": 0,
+      "discountType": null,
+      "discountValue": 0,
+      "quantityAlert": null,
+      "manufacturer": null,
+      "manufacturerData": null,
+      "expireOn": null,
+      "variantAttributesId": 2,
+      "visibility": "public",
+      "status": true,
+      "isArchived": false,
+      "deletedAt": null,
+      "createdAt": "2026-11-28T13:21:00.816Z",
+      "updatedAt": "2026-11-28T13:21:00.816Z",
+      "productType": "single",
+      "insideDhakaDeliveryCharge": "80",
+      "outsideDhakaDeliveryCharge": "150",
+      "costPrice": "51000",
+      "orderBumpProductId": null,
+      "orderBumpTitle": null,
+      "orderBumpSubtitle": null,
+      "orderBumpDiscount": "0",
+      "orderBumpPrice": null,
+      "subCategory": {
+        "id": 9,
+        "code": "ANC_HEADPHONES",
+        "name": "ANC Over-Ear Headphones",
+        "categoryId": 6,
+        "status": true,
+        "priority": 1,
+        "createdAt": "2026-11-28T13:20:41.218Z",
+        "updatedAt": "2026-11-28T13:20:41.218Z",
+        "category": {
+          "id": 6,
+          "code": "EARBUDS",
+          "name": "Earbuds & Headphones",
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+          "mainCategoryId": 3,
+          "status": true,
+          "priority": 1,
+          "createdAt": "2026-11-28T13:20:35.593Z",
+          "updatedAt": "2026-11-28T13:20:35.593Z",
+          "mainCategory": {
+            "id": 3,
+            "code": "AUDIO_WEARABLES",
+            "name": "Audio & Wearables",
+            "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+            "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+            "status": true,
+            "priority": 1,
+            "createdAt": "2026-11-28T13:20:33.449Z",
+            "updatedAt": "2026-11-28T13:20:33.449Z"
+          }
+        }
+      },
+      "brand": {
+        "id": 2,
+        "name": "Apple",
+        "image": "/voltgear-logo.svg",
+        "createdAt": "2026-11-28T13:20:49.806Z",
+        "updatedAt": "2026-11-28T13:20:49.806Z"
+      },
+      "unit": {
+        "id": 1,
+        "name": "Piece",
+        "shortName": "pc",
+        "createdAt": "2026-11-28T13:14:12.803Z",
+        "updatedAt": "2026-11-28T13:14:12.803Z"
+      },
+      "warranty": {
+        "id": 2,
+        "name": "1 Year Official Brand Warranty",
+        "duration": 12,
+        "period": "Months",
+        "description": "Covers official hardware defects and replacements for 12 months",
+        "status": true
+      },
+      "VariantAttributes": {
+        "id": 2,
+        "variant": "Color",
+        "values": [
+          "Space Grey",
+          "Silver",
+          "Midnight Black"
+        ],
+        "createdAt": "2026-11-28T13:20:57.523Z",
+        "updatedAt": "2026-11-28T13:20:57.523Z"
+      },
+      "productVariants": [],
+      "orderBumpProduct": null,
+      "collections": [
+        {
+          "id": 14,
+          "productId": 14,
+          "collectionId": 4,
+          "createdAt": "2026-11-28T13:21:15.129Z",
+          "collection": {
+            "id": 4,
+            "name": "Flagship Audio Edit",
+            "slug": "flagship-audio-edit",
+            "status": true,
+            "priority": 1,
+            "createdAt": "2026-11-28T13:21:14.052Z",
+            "updatedAt": "2026-11-28T13:21:14.052Z"
+          }
+        }
+      ],
+      "comboItems": []
+    }
+  ],
+  "categories": [
+    {
+      "id": 6,
+      "code": "EARBUDS",
+      "name": "Earbuds & Headphones",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+      "mainCategoryId": 3,
+      "status": true,
+      "priority": 1,
+      "createdAt": "2026-11-28T13:20:35.593Z",
+      "updatedAt": "2026-11-28T13:20:35.593Z",
+      "mainCategory": {
+        "id": 3,
+        "code": "AUDIO_WEARABLES",
+        "name": "Audio & Wearables",
+        "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+        "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+        "status": true,
+        "priority": 1,
+        "createdAt": "2026-11-28T13:20:33.449Z",
+        "updatedAt": "2026-11-28T13:20:33.449Z"
+      },
+      "subCategories": [
+        {
+          "id": 9,
+          "code": "ANC_HEADPHONES",
+          "name": "ANC Over-Ear Headphones",
+          "categoryId": 6,
+          "status": true,
+          "priority": 1,
+          "createdAt": "2026-11-28T13:20:41.218Z",
+          "updatedAt": "2026-11-28T13:20:41.218Z"
+        },
+        {
+          "id": 10,
+          "code": "TWS_EARBUDS",
+          "name": "True Wireless Earbuds",
+          "categoryId": 6,
+          "status": true,
+          "priority": 2,
+          "createdAt": "2026-11-28T13:20:42.291Z",
+          "updatedAt": "2026-11-28T13:20:42.291Z"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "code": "SMARTWATCH",
+      "name": "Smartwatches & Bands",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp",
+      "mainCategoryId": 3,
+      "status": true,
+      "priority": 2,
+      "createdAt": "2026-11-28T13:20:36.689Z",
+      "updatedAt": "2026-11-28T13:20:36.689Z",
+      "mainCategory": {
+        "id": 3,
+        "code": "AUDIO_WEARABLES",
+        "name": "Audio & Wearables",
+        "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+        "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+        "status": true,
+        "priority": 1,
+        "createdAt": "2026-11-28T13:20:33.449Z",
+        "updatedAt": "2026-11-28T13:20:33.449Z"
+      },
+      "subCategories": [
+        {
+          "id": 11,
+          "code": "SMART_WATCHES",
+          "name": "Flagship Smartwatches",
+          "categoryId": 7,
+          "status": true,
+          "priority": 1,
+          "createdAt": "2026-11-28T13:20:43.362Z",
+          "updatedAt": "2026-11-28T13:20:43.362Z"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "code": "SPEAKERS",
+      "name": "Smart Speakers",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/thumbnail.webp",
+      "mainCategoryId": 3,
+      "status": true,
+      "priority": 3,
+      "createdAt": "2026-11-28T13:20:37.763Z",
+      "updatedAt": "2026-11-28T13:20:37.763Z",
+      "mainCategory": {
+        "id": 3,
+        "code": "AUDIO_WEARABLES",
+        "name": "Audio & Wearables",
+        "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+        "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+        "status": true,
+        "priority": 1,
+        "createdAt": "2026-11-28T13:20:33.449Z",
+        "updatedAt": "2026-11-28T13:20:33.449Z"
+      },
+      "subCategories": [
+        {
+          "id": 12,
+          "code": "SMART_SPEAKERS",
+          "name": "Voice & Home Speakers",
+          "categoryId": 8,
+          "status": true,
+          "priority": 1,
+          "createdAt": "2026-11-28T13:20:44.435Z",
+          "updatedAt": "2026-11-28T13:20:44.435Z"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "code": "LAPTOPS",
+      "name": "Laptops & Ultrabooks",
+      "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+      "mainCategoryId": 4,
+      "status": true,
+      "priority": 4,
+      "createdAt": "2026-11-28T13:20:38.840Z",
+      "updatedAt": "2026-11-28T13:20:38.840Z",
+      "mainCategory": {
+        "id": 4,
+        "code": "COMPUTING_POWER",
+        "name": "Computing & Power",
+        "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+        "description": "Pro laptops, ultrabooks, MagSafe power banks & fast wireless chargers",
+        "status": true,
+        "priority": 2,
+        "createdAt": "2026-11-28T13:20:34.523Z",
+        "updatedAt": "2026-11-28T13:20:34.523Z"
+      },
+      "subCategories": [
+        {
+          "id": 13,
+          "code": "PRO_LAPTOPS",
+          "name": "Creator & Pro Laptops",
+          "categoryId": 9,
+          "status": true,
+          "priority": 1,
+          "createdAt": "2026-11-28T13:20:45.506Z",
+          "updatedAt": "2026-11-28T13:20:45.506Z"
+        },
+        {
+          "id": 14,
+          "code": "ULTRABOOKS",
+          "name": "Slim Ultrabooks",
+          "categoryId": 9,
+          "status": true,
+          "priority": 2,
+          "createdAt": "2026-11-28T13:20:46.586Z",
+          "updatedAt": "2026-11-28T13:20:46.586Z"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "code": "CHARGING",
+      "name": "Chargers & Power",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp",
+      "mainCategoryId": 4,
+      "status": true,
+      "priority": 5,
+      "createdAt": "2026-11-28T13:20:39.925Z",
+      "updatedAt": "2026-11-28T13:20:39.925Z",
+      "mainCategory": {
+        "id": 4,
+        "code": "COMPUTING_POWER",
+        "name": "Computing & Power",
+        "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+        "description": "Pro laptops, ultrabooks, MagSafe power banks & fast wireless chargers",
+        "status": true,
+        "priority": 2,
+        "createdAt": "2026-11-28T13:20:34.523Z",
+        "updatedAt": "2026-11-28T13:20:34.523Z"
+      },
+      "subCategories": [
+        {
+          "id": 15,
+          "code": "MAGSAFE_POWER",
+          "name": "MagSafe Power Banks",
+          "categoryId": 10,
+          "status": true,
+          "priority": 1,
+          "createdAt": "2026-11-28T13:20:47.657Z",
+          "updatedAt": "2026-11-28T13:20:47.657Z"
+        },
+        {
+          "id": 16,
+          "code": "WIRELESS_CHARGERS",
+          "name": "Wireless Charging Pads",
+          "categoryId": 10,
+          "status": true,
+          "priority": 2,
+          "createdAt": "2026-11-28T13:20:48.731Z",
+          "updatedAt": "2026-11-28T13:20:48.731Z"
+        }
+      ]
+    }
+  ],
+  "mainCategories": [
+    {
+      "id": 3,
+      "code": "AUDIO_WEARABLES",
+      "name": "Audio & Wearables",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+      "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+      "status": true,
+      "priority": 1,
+      "createdAt": "2026-11-28T13:20:33.449Z",
+      "updatedAt": "2026-11-28T13:20:33.449Z",
+      "categories": [
+        {
+          "id": 6,
+          "code": "EARBUDS",
+          "name": "Earbuds & Headphones",
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+          "mainCategoryId": 3,
+          "status": true,
+          "priority": 1,
+          "createdAt": "2026-11-28T13:20:35.593Z",
+          "updatedAt": "2026-11-28T13:20:35.593Z",
+          "subCategories": [
+            {
+              "id": 9,
+              "code": "ANC_HEADPHONES",
+              "name": "ANC Over-Ear Headphones",
+              "categoryId": 6,
+              "status": true,
+              "priority": 1,
+              "createdAt": "2026-11-28T13:20:41.218Z",
+              "updatedAt": "2026-11-28T13:20:41.218Z"
+            },
+            {
+              "id": 10,
+              "code": "TWS_EARBUDS",
+              "name": "True Wireless Earbuds",
+              "categoryId": 6,
+              "status": true,
+              "priority": 2,
+              "createdAt": "2026-11-28T13:20:42.291Z",
+              "updatedAt": "2026-11-28T13:20:42.291Z"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "code": "SMARTWATCH",
+          "name": "Smartwatches & Bands",
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp",
+          "mainCategoryId": 3,
+          "status": true,
+          "priority": 2,
+          "createdAt": "2026-11-28T13:20:36.689Z",
+          "updatedAt": "2026-11-28T13:20:36.689Z",
+          "subCategories": [
+            {
+              "id": 11,
+              "code": "SMART_WATCHES",
+              "name": "Flagship Smartwatches",
+              "categoryId": 7,
+              "status": true,
+              "priority": 1,
+              "createdAt": "2026-11-28T13:20:43.362Z",
+              "updatedAt": "2026-11-28T13:20:43.362Z"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "code": "SPEAKERS",
+          "name": "Smart Speakers",
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/thumbnail.webp",
+          "mainCategoryId": 3,
+          "status": true,
+          "priority": 3,
+          "createdAt": "2026-11-28T13:20:37.763Z",
+          "updatedAt": "2026-11-28T13:20:37.763Z",
+          "subCategories": [
+            {
+              "id": 12,
+              "code": "SMART_SPEAKERS",
+              "name": "Voice & Home Speakers",
+              "categoryId": 8,
+              "status": true,
+              "priority": 1,
+              "createdAt": "2026-11-28T13:20:44.435Z",
+              "updatedAt": "2026-11-28T13:20:44.435Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "code": "COMPUTING_POWER",
+      "name": "Computing & Power",
+      "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+      "description": "Pro laptops, ultrabooks, MagSafe power banks & fast wireless chargers",
+      "status": true,
+      "priority": 2,
+      "createdAt": "2026-11-28T13:20:34.523Z",
+      "updatedAt": "2026-11-28T13:20:34.523Z",
+      "categories": [
+        {
+          "id": 9,
+          "code": "LAPTOPS",
+          "name": "Laptops & Ultrabooks",
+          "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+          "mainCategoryId": 4,
+          "status": true,
+          "priority": 4,
+          "createdAt": "2026-11-28T13:20:38.840Z",
+          "updatedAt": "2026-11-28T13:20:38.840Z",
+          "subCategories": [
+            {
+              "id": 13,
+              "code": "PRO_LAPTOPS",
+              "name": "Creator & Pro Laptops",
+              "categoryId": 9,
+              "status": true,
+              "priority": 1,
+              "createdAt": "2026-11-28T13:20:45.506Z",
+              "updatedAt": "2026-11-28T13:20:45.506Z"
+            },
+            {
+              "id": 14,
+              "code": "ULTRABOOKS",
+              "name": "Slim Ultrabooks",
+              "categoryId": 9,
+              "status": true,
+              "priority": 2,
+              "createdAt": "2026-11-28T13:20:46.586Z",
+              "updatedAt": "2026-11-28T13:20:46.586Z"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "code": "CHARGING",
+          "name": "Chargers & Power",
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp",
+          "mainCategoryId": 4,
+          "status": true,
+          "priority": 5,
+          "createdAt": "2026-11-28T13:20:39.925Z",
+          "updatedAt": "2026-11-28T13:20:39.925Z",
+          "subCategories": [
+            {
+              "id": 15,
+              "code": "MAGSAFE_POWER",
+              "name": "MagSafe Power Banks",
+              "categoryId": 10,
+              "status": true,
+              "priority": 1,
+              "createdAt": "2026-11-28T13:20:47.657Z",
+              "updatedAt": "2026-11-28T13:20:47.657Z"
+            },
+            {
+              "id": 16,
+              "code": "WIRELESS_CHARGERS",
+              "name": "Wireless Charging Pads",
+              "categoryId": 10,
+              "status": true,
+              "priority": 2,
+              "createdAt": "2026-11-28T13:20:48.731Z",
+              "updatedAt": "2026-11-28T13:20:48.731Z"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "subCategories": [
+    {
+      "id": 15,
+      "code": "MAGSAFE_POWER",
+      "name": "MagSafe Power Banks",
+      "categoryId": 10,
+      "status": true,
+      "priority": 1,
+      "createdAt": "2026-11-28T13:20:47.657Z",
+      "updatedAt": "2026-11-28T13:20:47.657Z",
+      "category": {
+        "id": 10,
+        "code": "CHARGING",
+        "name": "Chargers & Power",
+        "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp",
+        "mainCategoryId": 4,
+        "status": true,
+        "priority": 5,
+        "createdAt": "2026-11-28T13:20:39.925Z",
+        "updatedAt": "2026-11-28T13:20:39.925Z",
+        "mainCategory": {
+          "id": 4,
+          "code": "COMPUTING_POWER",
+          "name": "Computing & Power",
+          "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+          "description": "Pro laptops, ultrabooks, MagSafe power banks & fast wireless chargers",
+          "status": true,
+          "priority": 2,
+          "createdAt": "2026-11-28T13:20:34.523Z",
+          "updatedAt": "2026-11-28T13:20:34.523Z"
+        }
+      },
+      "_count": {
+        "Product": 1
+      }
+    },
+    {
+      "id": 13,
+      "code": "PRO_LAPTOPS",
+      "name": "Creator & Pro Laptops",
+      "categoryId": 9,
+      "status": true,
+      "priority": 1,
+      "createdAt": "2026-11-28T13:20:45.506Z",
+      "updatedAt": "2026-11-28T13:20:45.506Z",
+      "category": {
+        "id": 9,
+        "code": "LAPTOPS",
+        "name": "Laptops & Ultrabooks",
+        "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+        "mainCategoryId": 4,
+        "status": true,
+        "priority": 4,
+        "createdAt": "2026-11-28T13:20:38.840Z",
+        "updatedAt": "2026-11-28T13:20:38.840Z",
+        "mainCategory": {
+          "id": 4,
+          "code": "COMPUTING_POWER",
+          "name": "Computing & Power",
+          "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+          "description": "Pro laptops, ultrabooks, MagSafe power banks & fast wireless chargers",
+          "status": true,
+          "priority": 2,
+          "createdAt": "2026-11-28T13:20:34.523Z",
+          "updatedAt": "2026-11-28T13:20:34.523Z"
+        }
+      },
+      "_count": {
+        "Product": 2
+      }
+    },
+    {
+      "id": 12,
+      "code": "SMART_SPEAKERS",
+      "name": "Voice & Home Speakers",
+      "categoryId": 8,
+      "status": true,
+      "priority": 1,
+      "createdAt": "2026-11-28T13:20:44.435Z",
+      "updatedAt": "2026-11-28T13:20:44.435Z",
+      "category": {
+        "id": 8,
+        "code": "SPEAKERS",
+        "name": "Smart Speakers",
+        "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/thumbnail.webp",
+        "mainCategoryId": 3,
+        "status": true,
+        "priority": 3,
+        "createdAt": "2026-11-28T13:20:37.763Z",
+        "updatedAt": "2026-11-28T13:20:37.763Z",
+        "mainCategory": {
+          "id": 3,
+          "code": "AUDIO_WEARABLES",
+          "name": "Audio & Wearables",
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+          "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+          "status": true,
+          "priority": 1,
+          "createdAt": "2026-11-28T13:20:33.449Z",
+          "updatedAt": "2026-11-28T13:20:33.449Z"
+        }
+      },
+      "_count": {
+        "Product": 2
+      }
+    },
+    {
+      "id": 11,
+      "code": "SMART_WATCHES",
+      "name": "Flagship Smartwatches",
+      "categoryId": 7,
+      "status": true,
+      "priority": 1,
+      "createdAt": "2026-11-28T13:20:43.362Z",
+      "updatedAt": "2026-11-28T13:20:43.362Z",
+      "category": {
+        "id": 7,
+        "code": "SMARTWATCH",
+        "name": "Smartwatches & Bands",
+        "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp",
+        "mainCategoryId": 3,
+        "status": true,
+        "priority": 2,
+        "createdAt": "2026-11-28T13:20:36.689Z",
+        "updatedAt": "2026-11-28T13:20:36.689Z",
+        "mainCategory": {
+          "id": 3,
+          "code": "AUDIO_WEARABLES",
+          "name": "Audio & Wearables",
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+          "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+          "status": true,
+          "priority": 1,
+          "createdAt": "2026-11-28T13:20:33.449Z",
+          "updatedAt": "2026-11-28T13:20:33.449Z"
+        }
+      },
+      "_count": {
+        "Product": 2
+      }
+    },
+    {
+      "id": 9,
+      "code": "ANC_HEADPHONES",
+      "name": "ANC Over-Ear Headphones",
+      "categoryId": 6,
+      "status": true,
+      "priority": 1,
+      "createdAt": "2026-11-28T13:20:41.218Z",
+      "updatedAt": "2026-11-28T13:20:41.218Z",
+      "category": {
+        "id": 6,
+        "code": "EARBUDS",
+        "name": "Earbuds & Headphones",
+        "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+        "mainCategoryId": 3,
+        "status": true,
+        "priority": 1,
+        "createdAt": "2026-11-28T13:20:35.593Z",
+        "updatedAt": "2026-11-28T13:20:35.593Z",
+        "mainCategory": {
+          "id": 3,
+          "code": "AUDIO_WEARABLES",
+          "name": "Audio & Wearables",
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+          "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+          "status": true,
+          "priority": 1,
+          "createdAt": "2026-11-28T13:20:33.449Z",
+          "updatedAt": "2026-11-28T13:20:33.449Z"
+        }
+      },
+      "_count": {
+        "Product": 1
+      }
+    },
+    {
+      "id": 16,
+      "code": "WIRELESS_CHARGERS",
+      "name": "Wireless Charging Pads",
+      "categoryId": 10,
+      "status": true,
+      "priority": 2,
+      "createdAt": "2026-11-28T13:20:48.731Z",
+      "updatedAt": "2026-11-28T13:20:48.731Z",
+      "category": {
+        "id": 10,
+        "code": "CHARGING",
+        "name": "Chargers & Power",
+        "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp",
+        "mainCategoryId": 4,
+        "status": true,
+        "priority": 5,
+        "createdAt": "2026-11-28T13:20:39.925Z",
+        "updatedAt": "2026-11-28T13:20:39.925Z",
+        "mainCategory": {
+          "id": 4,
+          "code": "COMPUTING_POWER",
+          "name": "Computing & Power",
+          "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+          "description": "Pro laptops, ultrabooks, MagSafe power banks & fast wireless chargers",
+          "status": true,
+          "priority": 2,
+          "createdAt": "2026-11-28T13:20:34.523Z",
+          "updatedAt": "2026-11-28T13:20:34.523Z"
+        }
+      },
+      "_count": {
+        "Product": 1
+      }
+    },
+    {
+      "id": 14,
+      "code": "ULTRABOOKS",
+      "name": "Slim Ultrabooks",
+      "categoryId": 9,
+      "status": true,
+      "priority": 2,
+      "createdAt": "2026-11-28T13:20:46.586Z",
+      "updatedAt": "2026-11-28T13:20:46.586Z",
+      "category": {
+        "id": 9,
+        "code": "LAPTOPS",
+        "name": "Laptops & Ultrabooks",
+        "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+        "mainCategoryId": 4,
+        "status": true,
+        "priority": 4,
+        "createdAt": "2026-11-28T13:20:38.840Z",
+        "updatedAt": "2026-11-28T13:20:38.840Z",
+        "mainCategory": {
+          "id": 4,
+          "code": "COMPUTING_POWER",
+          "name": "Computing & Power",
+          "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+          "description": "Pro laptops, ultrabooks, MagSafe power banks & fast wireless chargers",
+          "status": true,
+          "priority": 2,
+          "createdAt": "2026-11-28T13:20:34.523Z",
+          "updatedAt": "2026-11-28T13:20:34.523Z"
+        }
+      },
+      "_count": {
+        "Product": 1
+      }
+    },
+    {
+      "id": 10,
+      "code": "TWS_EARBUDS",
+      "name": "True Wireless Earbuds",
+      "categoryId": 6,
+      "status": true,
+      "priority": 2,
+      "createdAt": "2026-11-28T13:20:42.291Z",
+      "updatedAt": "2026-11-28T13:20:42.291Z",
+      "category": {
+        "id": 6,
+        "code": "EARBUDS",
+        "name": "Earbuds & Headphones",
+        "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+        "mainCategoryId": 3,
+        "status": true,
+        "priority": 1,
+        "createdAt": "2026-11-28T13:20:35.593Z",
+        "updatedAt": "2026-11-28T13:20:35.593Z",
+        "mainCategory": {
+          "id": 3,
+          "code": "AUDIO_WEARABLES",
+          "name": "Audio & Wearables",
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+          "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+          "status": true,
+          "priority": 1,
+          "createdAt": "2026-11-28T13:20:33.449Z",
+          "updatedAt": "2026-11-28T13:20:33.449Z"
+        }
+      },
+      "_count": {
+        "Product": 2
+      }
+    }
+  ],
+  "brands": [
+    {
+      "id": 6,
+      "name": "Dell",
+      "image": "/voltgear-logo.svg",
+      "createdAt": "2026-11-28T13:20:54.097Z",
+      "updatedAt": "2026-11-28T13:20:54.097Z",
+      "_count": {
+        "products": 1
+      }
+    },
+    {
+      "id": 5,
+      "name": "ASUS",
+      "image": "/voltgear-logo.svg",
+      "createdAt": "2026-11-28T13:20:53.026Z",
+      "updatedAt": "2026-11-28T13:20:53.026Z",
+      "_count": {
+        "products": 1
+      }
+    },
+    {
+      "id": 4,
+      "name": "Amazon",
+      "image": "/voltgear-logo.svg",
+      "createdAt": "2026-11-28T13:20:51.949Z",
+      "updatedAt": "2026-11-28T13:20:51.949Z",
+      "_count": {
+        "products": 1
+      }
+    },
+    {
+      "id": 3,
+      "name": "Beats",
+      "image": "/voltgear-logo.svg",
+      "createdAt": "2026-11-28T13:20:50.877Z",
+      "updatedAt": "2026-11-28T13:20:50.877Z",
+      "_count": {
+        "products": 1
+      }
+    },
+    {
+      "id": 2,
+      "name": "Apple",
+      "image": "/voltgear-logo.svg",
+      "createdAt": "2026-11-28T13:20:49.806Z",
+      "updatedAt": "2026-11-28T13:20:49.806Z",
+      "_count": {
+        "products": 8
+      }
+    }
+  ],
+  "units": [
+    {
+      "id": 1,
+      "name": "Piece",
+      "shortName": "pc",
+      "createdAt": "2026-11-28T13:14:12.803Z",
+      "updatedAt": "2026-11-28T13:14:12.803Z",
+      "_count": {
+        "products": 12
+      }
+    }
+  ],
+  "variantAttributes": [
+    {
+      "id": 2,
+      "variant": "Color",
+      "values": [
+        "Space Grey",
+        "Silver",
+        "Midnight Black"
+      ],
+      "createdAt": "2026-11-28T13:20:57.523Z",
+      "updatedAt": "2026-11-28T13:20:57.523Z",
+      "_count": {
+        "products": 12
+      }
+    },
+    {
+      "id": 1,
+      "variant": "Finish",
+      "values": [
+        "24K Gold-Plated",
+        "Rose Gold",
+        "Sterling Silver"
+      ],
+      "createdAt": "2026-11-28T13:14:15.595Z",
+      "updatedAt": "2026-11-28T13:14:15.595Z",
+      "_count": {
+        "products": 0
+      }
+    }
+  ],
+  "warranties": [
+    {
+      "id": 2,
+      "name": "1 Year Official Brand Warranty",
+      "duration": 12,
+      "period": "Months",
+      "description": "Covers official hardware defects and replacements for 12 months",
+      "status": true,
+      "_count": {
+        "products": 12
+      }
+    },
+    {
+      "id": 1,
+      "name": "6 Months Polish & Tarnish Warranty",
+      "duration": 6,
+      "period": "Months",
+      "description": "Covers polish and tarnish protection for 6 months",
+      "status": true,
+      "_count": {
+        "products": 0
+      }
+    }
+  ],
+  "collections": [
+    {
+      "id": 4,
+      "name": "Flagship Audio Edit",
+      "slug": "flagship-audio-edit",
+      "status": true,
+      "priority": 1,
+      "createdAt": "2026-11-28T13:21:14.052Z",
+      "updatedAt": "2026-11-28T13:21:14.052Z",
+      "_count": {
+        "products": 5
+      },
+      "products": [
+        {
+          "id": 14,
+          "productId": 14,
+          "collectionId": 4,
+          "createdAt": "2026-11-28T13:21:15.129Z",
+          "product": {
+            "id": 14,
+            "slug": "apple-airpods-max-silver",
+            "sku": "VG-AUD-001",
+            "productName": "Apple AirPods Max Wireless Over-Ear (Silver)",
+            "sellingType": "Retail",
+            "subCategoryId": 9,
+            "brandId": 2,
+            "unitId": 1,
+            "store": null,
+            "warehouse": null,
+            "warrantyId": 2,
+            "price": "58500",
+            "regularPrice": "63500",
+            "quantity": 14,
+            "stockStatus": "IN_STOCK",
+            "trackQuantity": false,
+            "preOrderMessage": null,
+            "images": [
+              "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp"
+            ],
+            "description": "<p>Studio-grade <strong>Active Noise Cancellation</strong>, spatial audio with dynamic head tracking, and anodized aluminum ear cups for unmatched acoustic clarity.</p>",
+            "taxType": "VAT",
+            "tax": 0,
+            "discountType": null,
+            "discountValue": 0,
+            "quantityAlert": null,
+            "manufacturer": null,
+            "manufacturerData": null,
+            "expireOn": null,
+            "variantAttributesId": 2,
+            "visibility": "public",
+            "status": true,
+            "isArchived": false,
+            "deletedAt": null,
+            "createdAt": "2026-11-28T13:21:00.816Z",
+            "updatedAt": "2026-11-28T13:21:00.816Z",
+            "productType": "single",
+            "insideDhakaDeliveryCharge": "80",
+            "outsideDhakaDeliveryCharge": "150",
+            "costPrice": "51000",
+            "orderBumpProductId": null,
+            "orderBumpTitle": null,
+            "orderBumpSubtitle": null,
+            "orderBumpDiscount": "0",
+            "orderBumpPrice": null,
+            "brand": {
+              "id": 2,
+              "name": "Apple",
+              "image": "/voltgear-logo.svg",
+              "createdAt": "2026-11-28T13:20:49.806Z",
+              "updatedAt": "2026-11-28T13:20:49.806Z"
+            },
+            "productVariants": [],
+            "subCategory": {
+              "id": 9,
+              "code": "ANC_HEADPHONES",
+              "name": "ANC Over-Ear Headphones",
+              "categoryId": 6,
+              "status": true,
+              "priority": 1,
+              "createdAt": "2026-11-28T13:20:41.218Z",
+              "updatedAt": "2026-11-28T13:20:41.218Z",
+              "category": {
+                "id": 6,
+                "code": "EARBUDS",
+                "name": "Earbuds & Headphones",
+                "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+                "mainCategoryId": 3,
+                "status": true,
+                "priority": 1,
+                "createdAt": "2026-11-28T13:20:35.593Z",
+                "updatedAt": "2026-11-28T13:20:35.593Z",
+                "mainCategory": {
+                  "id": 3,
+                  "code": "AUDIO_WEARABLES",
+                  "name": "Audio & Wearables",
+                  "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+                  "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+                  "status": true,
+                  "priority": 1,
+                  "createdAt": "2026-11-28T13:20:33.449Z",
+                  "updatedAt": "2026-11-28T13:20:33.449Z"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 15,
+          "productId": 15,
+          "collectionId": 4,
+          "createdAt": "2026-11-28T13:21:16.204Z",
+          "product": {
+            "id": 15,
+            "slug": "apple-airpods-pro-wireless",
+            "sku": "VG-AUD-002",
+            "productName": "Apple AirPods Wireless Earbuds with Charging Case",
+            "sellingType": "Retail",
+            "subCategoryId": 10,
+            "brandId": 2,
+            "unitId": 1,
+            "store": null,
+            "warehouse": null,
+            "warrantyId": 2,
+            "price": "16500",
+            "regularPrice": "18900",
+            "quantity": 38,
+            "stockStatus": "IN_STOCK",
+            "trackQuantity": false,
+            "preOrderMessage": null,
+            "images": [
+              "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/thumbnail.webp"
+            ],
+            "description": "<p>Seamless instant pairing, crisp H1/H2 chip audio, and 24+ hours of combined listening time with the compact wireless charging case.</p>",
+            "taxType": "VAT",
+            "tax": 0,
+            "discountType": null,
+            "discountValue": 0,
+            "quantityAlert": null,
+            "manufacturer": null,
+            "manufacturerData": null,
+            "expireOn": null,
+            "variantAttributesId": 2,
+            "visibility": "public",
+            "status": true,
+            "isArchived": false,
+            "deletedAt": null,
+            "createdAt": "2026-11-28T13:21:01.920Z",
+            "updatedAt": "2026-11-28T13:21:01.920Z",
+            "productType": "single",
+            "insideDhakaDeliveryCharge": "80",
+            "outsideDhakaDeliveryCharge": "150",
+            "costPrice": "13800",
+            "orderBumpProductId": null,
+            "orderBumpTitle": null,
+            "orderBumpSubtitle": null,
+            "orderBumpDiscount": "0",
+            "orderBumpPrice": null,
+            "brand": {
+              "id": 2,
+              "name": "Apple",
+              "image": "/voltgear-logo.svg",
+              "createdAt": "2026-11-28T13:20:49.806Z",
+              "updatedAt": "2026-11-28T13:20:49.806Z"
+            },
+            "productVariants": [],
+            "subCategory": {
+              "id": 10,
+              "code": "TWS_EARBUDS",
+              "name": "True Wireless Earbuds",
+              "categoryId": 6,
+              "status": true,
+              "priority": 2,
+              "createdAt": "2026-11-28T13:20:42.291Z",
+              "updatedAt": "2026-11-28T13:20:42.291Z",
+              "category": {
+                "id": 6,
+                "code": "EARBUDS",
+                "name": "Earbuds & Headphones",
+                "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+                "mainCategoryId": 3,
+                "status": true,
+                "priority": 1,
+                "createdAt": "2026-11-28T13:20:35.593Z",
+                "updatedAt": "2026-11-28T13:20:35.593Z",
+                "mainCategory": {
+                  "id": 3,
+                  "code": "AUDIO_WEARABLES",
+                  "name": "Audio & Wearables",
+                  "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+                  "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+                  "status": true,
+                  "priority": 1,
+                  "createdAt": "2026-11-28T13:20:33.449Z",
+                  "updatedAt": "2026-11-28T13:20:33.449Z"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 16,
+          "productId": 16,
+          "collectionId": 4,
+          "createdAt": "2026-11-28T13:21:17.279Z",
+          "product": {
+            "id": 16,
+            "slug": "beats-flex-wireless-earphones",
+            "sku": "VG-AUD-003",
+            "productName": "Beats Flex All-Day Wireless Neckband Earphones",
+            "sellingType": "Retail",
+            "subCategoryId": 10,
+            "brandId": 3,
+            "unitId": 1,
+            "store": null,
+            "warehouse": null,
+            "warrantyId": 2,
+            "price": "6850",
+            "regularPrice": "7900",
+            "quantity": 45,
+            "stockStatus": "IN_STOCK",
+            "trackQuantity": false,
+            "preOrderMessage": null,
+            "images": [
+              "https://cdn.dummyjson.com/product-images/mobile-accessories/beats-flex-wireless-earphones/thumbnail.webp"
+            ],
+            "description": "<p>Magnetic earbuds with auto-play/pause, 12-hour battery life, and Fast Fuel USB-C charging built for workouts and commutes.</p>",
+            "taxType": "VAT",
+            "tax": 0,
+            "discountType": null,
+            "discountValue": 0,
+            "quantityAlert": null,
+            "manufacturer": null,
+            "manufacturerData": null,
+            "expireOn": null,
+            "variantAttributesId": 2,
+            "visibility": "public",
+            "status": true,
+            "isArchived": false,
+            "deletedAt": null,
+            "createdAt": "2026-11-28T13:21:02.998Z",
+            "updatedAt": "2026-11-28T13:21:02.998Z",
+            "productType": "single",
+            "insideDhakaDeliveryCharge": "80",
+            "outsideDhakaDeliveryCharge": "150",
+            "costPrice": "5400",
+            "orderBumpProductId": null,
+            "orderBumpTitle": null,
+            "orderBumpSubtitle": null,
+            "orderBumpDiscount": "0",
+            "orderBumpPrice": null,
+            "brand": {
+              "id": 3,
+              "name": "Beats",
+              "image": "/voltgear-logo.svg",
+              "createdAt": "2026-11-28T13:20:50.877Z",
+              "updatedAt": "2026-11-28T13:20:50.877Z"
+            },
+            "productVariants": [],
+            "subCategory": {
+              "id": 10,
+              "code": "TWS_EARBUDS",
+              "name": "True Wireless Earbuds",
+              "categoryId": 6,
+              "status": true,
+              "priority": 2,
+              "createdAt": "2026-11-28T13:20:42.291Z",
+              "updatedAt": "2026-11-28T13:20:42.291Z",
+              "category": {
+                "id": 6,
+                "code": "EARBUDS",
+                "name": "Earbuds & Headphones",
+                "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+                "mainCategoryId": 3,
+                "status": true,
+                "priority": 1,
+                "createdAt": "2026-11-28T13:20:35.593Z",
+                "updatedAt": "2026-11-28T13:20:35.593Z",
+                "mainCategory": {
+                  "id": 3,
+                  "code": "AUDIO_WEARABLES",
+                  "name": "Audio & Wearables",
+                  "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+                  "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+                  "status": true,
+                  "priority": 1,
+                  "createdAt": "2026-11-28T13:20:33.449Z",
+                  "updatedAt": "2026-11-28T13:20:33.449Z"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 17,
+          "productId": 17,
+          "collectionId": 4,
+          "createdAt": "2026-11-28T13:21:18.358Z",
+          "product": {
+            "id": 17,
+            "slug": "apple-homepod-mini-cosmic-grey",
+            "sku": "VG-SPK-001",
+            "productName": "Apple HomePod Mini Smart Speaker (Space Grey)",
+            "sellingType": "Retail",
+            "subCategoryId": 12,
+            "brandId": 2,
+            "unitId": 1,
+            "store": null,
+            "warehouse": null,
+            "warrantyId": 2,
+            "price": "12900",
+            "regularPrice": "14500",
+            "quantity": 26,
+            "stockStatus": "IN_STOCK",
+            "trackQuantity": false,
+            "preOrderMessage": null,
+            "images": [
+              "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/thumbnail.webp"
+            ],
+            "description": "<p>Room-filling 360-degree computational audio with Siri smart home hub integration and seamless multi-room stereo pairing.</p>",
+            "taxType": "VAT",
+            "tax": 0,
+            "discountType": null,
+            "discountValue": 0,
+            "quantityAlert": null,
+            "manufacturer": null,
+            "manufacturerData": null,
+            "expireOn": null,
+            "variantAttributesId": 2,
+            "visibility": "public",
+            "status": true,
+            "isArchived": false,
+            "deletedAt": null,
+            "createdAt": "2026-11-28T13:21:04.095Z",
+            "updatedAt": "2026-11-28T13:21:04.095Z",
+            "productType": "single",
+            "insideDhakaDeliveryCharge": "80",
+            "outsideDhakaDeliveryCharge": "150",
+            "costPrice": "10500",
+            "orderBumpProductId": null,
+            "orderBumpTitle": null,
+            "orderBumpSubtitle": null,
+            "orderBumpDiscount": "0",
+            "orderBumpPrice": null,
+            "brand": {
+              "id": 2,
+              "name": "Apple",
+              "image": "/voltgear-logo.svg",
+              "createdAt": "2026-11-28T13:20:49.806Z",
+              "updatedAt": "2026-11-28T13:20:49.806Z"
+            },
+            "productVariants": [],
+            "subCategory": {
+              "id": 12,
+              "code": "SMART_SPEAKERS",
+              "name": "Voice & Home Speakers",
+              "categoryId": 8,
+              "status": true,
+              "priority": 1,
+              "createdAt": "2026-11-28T13:20:44.435Z",
+              "updatedAt": "2026-11-28T13:20:44.435Z",
+              "category": {
+                "id": 8,
+                "code": "SPEAKERS",
+                "name": "Smart Speakers",
+                "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/thumbnail.webp",
+                "mainCategoryId": 3,
+                "status": true,
+                "priority": 3,
+                "createdAt": "2026-11-28T13:20:37.763Z",
+                "updatedAt": "2026-11-28T13:20:37.763Z",
+                "mainCategory": {
+                  "id": 3,
+                  "code": "AUDIO_WEARABLES",
+                  "name": "Audio & Wearables",
+                  "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+                  "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+                  "status": true,
+                  "priority": 1,
+                  "createdAt": "2026-11-28T13:20:33.449Z",
+                  "updatedAt": "2026-11-28T13:20:33.449Z"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 18,
+          "productId": 18,
+          "collectionId": 4,
+          "createdAt": "2026-11-28T13:21:19.434Z",
+          "product": {
+            "id": 18,
+            "slug": "amazon-echo-plus-smart-speaker",
+            "sku": "VG-SPK-002",
+            "productName": "Amazon Echo Plus Smart Hub Speaker",
+            "sellingType": "Retail",
+            "subCategoryId": 12,
+            "brandId": 4,
+            "unitId": 1,
+            "store": null,
+            "warehouse": null,
+            "warrantyId": 2,
+            "price": "11500",
+            "regularPrice": "13200",
+            "quantity": 22,
+            "stockStatus": "IN_STOCK",
+            "trackQuantity": false,
+            "preOrderMessage": null,
+            "images": [
+              "https://cdn.dummyjson.com/product-images/mobile-accessories/amazon-echo-plus/thumbnail.webp"
+            ],
+            "description": "<p>Dolby-powered 360° audio with built-in Zigbee smart home hub and far-field Alexa voice control for effortless desk and living room automation.</p>",
+            "taxType": "VAT",
+            "tax": 0,
+            "discountType": null,
+            "discountValue": 0,
+            "quantityAlert": null,
+            "manufacturer": null,
+            "manufacturerData": null,
+            "expireOn": null,
+            "variantAttributesId": 2,
+            "visibility": "public",
+            "status": true,
+            "isArchived": false,
+            "deletedAt": null,
+            "createdAt": "2026-11-28T13:21:05.175Z",
+            "updatedAt": "2026-11-28T13:21:05.175Z",
+            "productType": "single",
+            "insideDhakaDeliveryCharge": "80",
+            "outsideDhakaDeliveryCharge": "150",
+            "costPrice": "9200",
+            "orderBumpProductId": null,
+            "orderBumpTitle": null,
+            "orderBumpSubtitle": null,
+            "orderBumpDiscount": "0",
+            "orderBumpPrice": null,
+            "brand": {
+              "id": 4,
+              "name": "Amazon",
+              "image": "/voltgear-logo.svg",
+              "createdAt": "2026-11-28T13:20:51.949Z",
+              "updatedAt": "2026-11-28T13:20:51.949Z"
+            },
+            "productVariants": [],
+            "subCategory": {
+              "id": 12,
+              "code": "SMART_SPEAKERS",
+              "name": "Voice & Home Speakers",
+              "categoryId": 8,
+              "status": true,
+              "priority": 1,
+              "createdAt": "2026-11-28T13:20:44.435Z",
+              "updatedAt": "2026-11-28T13:20:44.435Z",
+              "category": {
+                "id": 8,
+                "code": "SPEAKERS",
+                "name": "Smart Speakers",
+                "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/thumbnail.webp",
+                "mainCategoryId": 3,
+                "status": true,
+                "priority": 3,
+                "createdAt": "2026-11-28T13:20:37.763Z",
+                "updatedAt": "2026-11-28T13:20:37.763Z",
+                "mainCategory": {
+                  "id": 3,
+                  "code": "AUDIO_WEARABLES",
+                  "name": "Audio & Wearables",
+                  "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+                  "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+                  "status": true,
+                  "priority": 1,
+                  "createdAt": "2026-11-28T13:20:33.449Z",
+                  "updatedAt": "2026-11-28T13:20:33.449Z"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "productCount": 5
+    },
+    {
+      "id": 5,
+      "name": "Pro Computing Setup",
+      "slug": "pro-computing-setup",
+      "status": true,
+      "priority": 2,
+      "createdAt": "2026-11-28T13:21:20.520Z",
+      "updatedAt": "2026-11-28T13:21:20.520Z",
+      "_count": {
+        "products": 4
+      },
+      "products": [
+        {
+          "id": 19,
+          "productId": 20,
+          "collectionId": 5,
+          "createdAt": "2026-11-28T13:21:21.593Z",
+          "product": {
+            "id": 20,
+            "slug": "apple-macbook-pro-14-space-grey",
+            "sku": "VG-LPT-001",
+            "productName": "Apple MacBook Pro 14-inch Liquid Retina XDR (Space Grey)",
+            "sellingType": "Retail",
+            "subCategoryId": 13,
+            "brandId": 2,
+            "unitId": 1,
+            "store": null,
+            "warehouse": null,
+            "warrantyId": 2,
+            "price": "198500",
+            "regularPrice": "212000",
+            "quantity": 8,
+            "stockStatus": "IN_STOCK",
+            "trackQuantity": false,
+            "preOrderMessage": null,
+            "images": [
+              "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp"
+            ],
+            "description": "<p>Pro-grade Apple Silicon performance, 120Hz ProMotion Liquid Retina XDR display, studio-quality mics, and all-day battery life for creators.</p>",
+            "taxType": "VAT",
+            "tax": 0,
+            "discountType": null,
+            "discountValue": 0,
+            "quantityAlert": null,
+            "manufacturer": null,
+            "manufacturerData": null,
+            "expireOn": null,
+            "variantAttributesId": 2,
+            "visibility": "public",
+            "status": true,
+            "isArchived": false,
+            "deletedAt": null,
+            "createdAt": "2026-11-28T13:21:07.337Z",
+            "updatedAt": "2026-11-28T13:21:07.337Z",
+            "productType": "single",
+            "insideDhakaDeliveryCharge": "80",
+            "outsideDhakaDeliveryCharge": "150",
+            "costPrice": "178000",
+            "orderBumpProductId": null,
+            "orderBumpTitle": null,
+            "orderBumpSubtitle": null,
+            "orderBumpDiscount": "0",
+            "orderBumpPrice": null,
+            "brand": {
+              "id": 2,
+              "name": "Apple",
+              "image": "/voltgear-logo.svg",
+              "createdAt": "2026-11-28T13:20:49.806Z",
+              "updatedAt": "2026-11-28T13:20:49.806Z"
+            },
+            "productVariants": [],
+            "subCategory": {
+              "id": 13,
+              "code": "PRO_LAPTOPS",
+              "name": "Creator & Pro Laptops",
+              "categoryId": 9,
+              "status": true,
+              "priority": 1,
+              "createdAt": "2026-11-28T13:20:45.506Z",
+              "updatedAt": "2026-11-28T13:20:45.506Z",
+              "category": {
+                "id": 9,
+                "code": "LAPTOPS",
+                "name": "Laptops & Ultrabooks",
+                "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+                "mainCategoryId": 4,
+                "status": true,
+                "priority": 4,
+                "createdAt": "2026-11-28T13:20:38.840Z",
+                "updatedAt": "2026-11-28T13:20:38.840Z",
+                "mainCategory": {
+                  "id": 4,
+                  "code": "COMPUTING_POWER",
+                  "name": "Computing & Power",
+                  "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+                  "description": "Pro laptops, ultrabooks, MagSafe power banks & fast wireless chargers",
+                  "status": true,
+                  "priority": 2,
+                  "createdAt": "2026-11-28T13:20:34.523Z",
+                  "updatedAt": "2026-11-28T13:20:34.523Z"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 20,
+          "productId": 21,
+          "collectionId": 5,
+          "createdAt": "2026-11-28T13:21:22.667Z",
+          "product": {
+            "id": 21,
+            "slug": "asus-zenbook-pro-dual-screen",
+            "sku": "VG-LPT-002",
+            "productName": "ASUS ZenBook Pro Duo Dual-Screen Creator Laptop",
+            "sellingType": "Retail",
+            "subCategoryId": 13,
+            "brandId": 5,
+            "unitId": 1,
+            "store": null,
+            "warehouse": null,
+            "warrantyId": 2,
+            "price": "168000",
+            "regularPrice": "182000",
+            "quantity": 7,
+            "stockStatus": "IN_STOCK",
+            "trackQuantity": false,
+            "preOrderMessage": null,
+            "images": [
+              "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/thumbnail.webp"
+            ],
+            "description": "<p>4K OLED Pantone-validated main display paired with a tilting ScreenPad Plus secondary touchscreen for multitasking and video editing.</p>",
+            "taxType": "VAT",
+            "tax": 0,
+            "discountType": null,
+            "discountValue": 0,
+            "quantityAlert": null,
+            "manufacturer": null,
+            "manufacturerData": null,
+            "expireOn": null,
+            "variantAttributesId": 2,
+            "visibility": "public",
+            "status": true,
+            "isArchived": false,
+            "deletedAt": null,
+            "createdAt": "2026-11-28T13:21:08.431Z",
+            "updatedAt": "2026-11-28T13:21:08.431Z",
+            "productType": "single",
+            "insideDhakaDeliveryCharge": "80",
+            "outsideDhakaDeliveryCharge": "150",
+            "costPrice": "149000",
+            "orderBumpProductId": null,
+            "orderBumpTitle": null,
+            "orderBumpSubtitle": null,
+            "orderBumpDiscount": "0",
+            "orderBumpPrice": null,
+            "brand": {
+              "id": 5,
+              "name": "ASUS",
+              "image": "/voltgear-logo.svg",
+              "createdAt": "2026-11-28T13:20:53.026Z",
+              "updatedAt": "2026-11-28T13:20:53.026Z"
+            },
+            "productVariants": [],
+            "subCategory": {
+              "id": 13,
+              "code": "PRO_LAPTOPS",
+              "name": "Creator & Pro Laptops",
+              "categoryId": 9,
+              "status": true,
+              "priority": 1,
+              "createdAt": "2026-11-28T13:20:45.506Z",
+              "updatedAt": "2026-11-28T13:20:45.506Z",
+              "category": {
+                "id": 9,
+                "code": "LAPTOPS",
+                "name": "Laptops & Ultrabooks",
+                "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+                "mainCategoryId": 4,
+                "status": true,
+                "priority": 4,
+                "createdAt": "2026-11-28T13:20:38.840Z",
+                "updatedAt": "2026-11-28T13:20:38.840Z",
+                "mainCategory": {
+                  "id": 4,
+                  "code": "COMPUTING_POWER",
+                  "name": "Computing & Power",
+                  "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+                  "description": "Pro laptops, ultrabooks, MagSafe power banks & fast wireless chargers",
+                  "status": true,
+                  "priority": 2,
+                  "createdAt": "2026-11-28T13:20:34.523Z",
+                  "updatedAt": "2026-11-28T13:20:34.523Z"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 21,
+          "productId": 22,
+          "collectionId": 5,
+          "createdAt": "2026-11-28T13:21:23.744Z",
+          "product": {
+            "id": 22,
+            "slug": "dell-xps-13-ultrabook",
+            "sku": "VG-LPT-003",
+            "productName": "Dell XPS 13 InfinityEdge Ultrabook",
+            "sellingType": "Retail",
+            "subCategoryId": 14,
+            "brandId": 6,
+            "unitId": 1,
+            "store": null,
+            "warehouse": null,
+            "warrantyId": 2,
+            "price": "138500",
+            "regularPrice": "149000",
+            "quantity": 11,
+            "stockStatus": "IN_STOCK",
+            "trackQuantity": false,
+            "preOrderMessage": null,
+            "images": [
+              "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/thumbnail.webp"
+            ],
+            "description": "<p>CNC-machined aluminum chassis with virtually borderless 13.4-inch 16:10 display, ultra-lightweight portability, and Thunderbolt performance.</p>",
+            "taxType": "VAT",
+            "tax": 0,
+            "discountType": null,
+            "discountValue": 0,
+            "quantityAlert": null,
+            "manufacturer": null,
+            "manufacturerData": null,
+            "expireOn": null,
+            "variantAttributesId": 2,
+            "visibility": "public",
+            "status": true,
+            "isArchived": false,
+            "deletedAt": null,
+            "createdAt": "2026-11-28T13:21:09.513Z",
+            "updatedAt": "2026-11-28T13:21:09.513Z",
+            "productType": "single",
+            "insideDhakaDeliveryCharge": "80",
+            "outsideDhakaDeliveryCharge": "150",
+            "costPrice": "121000",
+            "orderBumpProductId": null,
+            "orderBumpTitle": null,
+            "orderBumpSubtitle": null,
+            "orderBumpDiscount": "0",
+            "orderBumpPrice": null,
+            "brand": {
+              "id": 6,
+              "name": "Dell",
+              "image": "/voltgear-logo.svg",
+              "createdAt": "2026-11-28T13:20:54.097Z",
+              "updatedAt": "2026-11-28T13:20:54.097Z"
+            },
+            "productVariants": [],
+            "subCategory": {
+              "id": 14,
+              "code": "ULTRABOOKS",
+              "name": "Slim Ultrabooks",
+              "categoryId": 9,
+              "status": true,
+              "priority": 2,
+              "createdAt": "2026-11-28T13:20:46.586Z",
+              "updatedAt": "2026-11-28T13:20:46.586Z",
+              "category": {
+                "id": 9,
+                "code": "LAPTOPS",
+                "name": "Laptops & Ultrabooks",
+                "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+                "mainCategoryId": 4,
+                "status": true,
+                "priority": 4,
+                "createdAt": "2026-11-28T13:20:38.840Z",
+                "updatedAt": "2026-11-28T13:20:38.840Z",
+                "mainCategory": {
+                  "id": 4,
+                  "code": "COMPUTING_POWER",
+                  "name": "Computing & Power",
+                  "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+                  "description": "Pro laptops, ultrabooks, MagSafe power banks & fast wireless chargers",
+                  "status": true,
+                  "priority": 2,
+                  "createdAt": "2026-11-28T13:20:34.523Z",
+                  "updatedAt": "2026-11-28T13:20:34.523Z"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 22,
+          "productId": 25,
+          "collectionId": 5,
+          "createdAt": "2026-11-28T13:21:24.822Z",
+          "product": {
+            "id": 25,
+            "slug": "iphone-13-pro-flagship",
+            "sku": "VG-PHN-001",
+            "productName": "Apple iPhone 13 Pro 256GB (Sierra Blue / Graphite)",
+            "sellingType": "Retail",
+            "subCategoryId": 11,
+            "brandId": 2,
+            "unitId": 1,
+            "store": null,
+            "warehouse": null,
+            "warrantyId": 2,
+            "price": "94500",
+            "regularPrice": "102000",
+            "quantity": 10,
+            "stockStatus": "IN_STOCK",
+            "trackQuantity": false,
+            "preOrderMessage": null,
+            "images": [
+              "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp"
+            ],
+            "description": "<p>ProMotion 120Hz Super Retina XDR display, triple 12MP Pro camera system with Cinematic mode, and surgical-grade stainless steel frame.</p>",
+            "taxType": "VAT",
+            "tax": 0,
+            "discountType": null,
+            "discountValue": 0,
+            "quantityAlert": null,
+            "manufacturer": null,
+            "manufacturerData": null,
+            "expireOn": null,
+            "variantAttributesId": 2,
+            "visibility": "public",
+            "status": true,
+            "isArchived": false,
+            "deletedAt": null,
+            "createdAt": "2026-11-28T13:21:12.965Z",
+            "updatedAt": "2026-11-28T13:21:12.965Z",
+            "productType": "single",
+            "insideDhakaDeliveryCharge": "80",
+            "outsideDhakaDeliveryCharge": "150",
+            "costPrice": "84000",
+            "orderBumpProductId": null,
+            "orderBumpTitle": null,
+            "orderBumpSubtitle": null,
+            "orderBumpDiscount": "0",
+            "orderBumpPrice": null,
+            "brand": {
+              "id": 2,
+              "name": "Apple",
+              "image": "/voltgear-logo.svg",
+              "createdAt": "2026-11-28T13:20:49.806Z",
+              "updatedAt": "2026-11-28T13:20:49.806Z"
+            },
+            "productVariants": [],
+            "subCategory": {
+              "id": 11,
+              "code": "SMART_WATCHES",
+              "name": "Flagship Smartwatches",
+              "categoryId": 7,
+              "status": true,
+              "priority": 1,
+              "createdAt": "2026-11-28T13:20:43.362Z",
+              "updatedAt": "2026-11-28T13:20:43.362Z",
+              "category": {
+                "id": 7,
+                "code": "SMARTWATCH",
+                "name": "Smartwatches & Bands",
+                "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp",
+                "mainCategoryId": 3,
+                "status": true,
+                "priority": 2,
+                "createdAt": "2026-11-28T13:20:36.689Z",
+                "updatedAt": "2026-11-28T13:20:36.689Z",
+                "mainCategory": {
+                  "id": 3,
+                  "code": "AUDIO_WEARABLES",
+                  "name": "Audio & Wearables",
+                  "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+                  "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+                  "status": true,
+                  "priority": 1,
+                  "createdAt": "2026-11-28T13:20:33.449Z",
+                  "updatedAt": "2026-11-28T13:20:33.449Z"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "productCount": 4
+    },
+    {
+      "id": 6,
+      "name": "Everyday Power & Gear",
+      "slug": "everyday-power-gear",
+      "status": true,
+      "priority": 3,
+      "createdAt": "2026-11-28T13:21:25.907Z",
+      "updatedAt": "2026-11-28T13:21:25.907Z",
+      "_count": {
+        "products": 4
+      },
+      "products": [
+        {
+          "id": 23,
+          "productId": 19,
+          "collectionId": 6,
+          "createdAt": "2026-11-28T13:21:27.191Z",
+          "product": {
+            "id": 19,
+            "slug": "apple-watch-series-gold",
+            "sku": "VG-WTC-001",
+            "productName": "Apple Watch Series Gold Aluminum GPS Smartwatch",
+            "sellingType": "Retail",
+            "subCategoryId": 11,
+            "brandId": 2,
+            "unitId": 1,
+            "store": null,
+            "warehouse": null,
+            "warrantyId": 2,
+            "price": "34500",
+            "regularPrice": "38900",
+            "quantity": 19,
+            "stockStatus": "IN_STOCK",
+            "trackQuantity": false,
+            "preOrderMessage": null,
+            "images": [
+              "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp"
+            ],
+            "description": "<p>Edge-to-edge Retina display, ECG & heart-rate monitoring, workout detection, and 50m water resistance in a sleek Gold finish.</p>",
+            "taxType": "VAT",
+            "tax": 0,
+            "discountType": null,
+            "discountValue": 0,
+            "quantityAlert": null,
+            "manufacturer": null,
+            "manufacturerData": null,
+            "expireOn": null,
+            "variantAttributesId": 2,
+            "visibility": "public",
+            "status": true,
+            "isArchived": false,
+            "deletedAt": null,
+            "createdAt": "2026-11-28T13:21:06.259Z",
+            "updatedAt": "2026-11-28T13:21:06.259Z",
+            "productType": "single",
+            "insideDhakaDeliveryCharge": "80",
+            "outsideDhakaDeliveryCharge": "150",
+            "costPrice": "29500",
+            "orderBumpProductId": null,
+            "orderBumpTitle": null,
+            "orderBumpSubtitle": null,
+            "orderBumpDiscount": "0",
+            "orderBumpPrice": null,
+            "brand": {
+              "id": 2,
+              "name": "Apple",
+              "image": "/voltgear-logo.svg",
+              "createdAt": "2026-11-28T13:20:49.806Z",
+              "updatedAt": "2026-11-28T13:20:49.806Z"
+            },
+            "productVariants": [],
+            "subCategory": {
+              "id": 11,
+              "code": "SMART_WATCHES",
+              "name": "Flagship Smartwatches",
+              "categoryId": 7,
+              "status": true,
+              "priority": 1,
+              "createdAt": "2026-11-28T13:20:43.362Z",
+              "updatedAt": "2026-11-28T13:20:43.362Z",
+              "category": {
+                "id": 7,
+                "code": "SMARTWATCH",
+                "name": "Smartwatches & Bands",
+                "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp",
+                "mainCategoryId": 3,
+                "status": true,
+                "priority": 2,
+                "createdAt": "2026-11-28T13:20:36.689Z",
+                "updatedAt": "2026-11-28T13:20:36.689Z",
+                "mainCategory": {
+                  "id": 3,
+                  "code": "AUDIO_WEARABLES",
+                  "name": "Audio & Wearables",
+                  "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+                  "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+                  "status": true,
+                  "priority": 1,
+                  "createdAt": "2026-11-28T13:20:33.449Z",
+                  "updatedAt": "2026-11-28T13:20:33.449Z"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 24,
+          "productId": 23,
+          "collectionId": 6,
+          "createdAt": "2026-11-28T13:21:28.263Z",
+          "product": {
+            "id": 23,
+            "slug": "apple-magsafe-battery-pack",
+            "sku": "VG-PWR-001",
+            "productName": "Apple MagSafe Magnetic Wireless Battery Pack",
+            "sellingType": "Retail",
+            "subCategoryId": 15,
+            "brandId": 2,
+            "unitId": 1,
+            "store": null,
+            "warehouse": null,
+            "warrantyId": 2,
+            "price": "10900",
+            "regularPrice": "12500",
+            "quantity": 34,
+            "stockStatus": "IN_STOCK",
+            "trackQuantity": false,
+            "preOrderMessage": null,
+            "images": [
+              "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp"
+            ],
+            "description": "<p>Snap-on magnetic wireless charging pack engineered for iPhone with automatic pass-through 15W fast charging on the go.</p>",
+            "taxType": "VAT",
+            "tax": 0,
+            "discountType": null,
+            "discountValue": 0,
+            "quantityAlert": null,
+            "manufacturer": null,
+            "manufacturerData": null,
+            "expireOn": null,
+            "variantAttributesId": 2,
+            "visibility": "public",
+            "status": true,
+            "isArchived": false,
+            "deletedAt": null,
+            "createdAt": "2026-11-28T13:21:10.588Z",
+            "updatedAt": "2026-11-28T13:21:10.588Z",
+            "productType": "single",
+            "insideDhakaDeliveryCharge": "80",
+            "outsideDhakaDeliveryCharge": "150",
+            "costPrice": "8800",
+            "orderBumpProductId": null,
+            "orderBumpTitle": null,
+            "orderBumpSubtitle": null,
+            "orderBumpDiscount": "0",
+            "orderBumpPrice": null,
+            "brand": {
+              "id": 2,
+              "name": "Apple",
+              "image": "/voltgear-logo.svg",
+              "createdAt": "2026-11-28T13:20:49.806Z",
+              "updatedAt": "2026-11-28T13:20:49.806Z"
+            },
+            "productVariants": [],
+            "subCategory": {
+              "id": 15,
+              "code": "MAGSAFE_POWER",
+              "name": "MagSafe Power Banks",
+              "categoryId": 10,
+              "status": true,
+              "priority": 1,
+              "createdAt": "2026-11-28T13:20:47.657Z",
+              "updatedAt": "2026-11-28T13:20:47.657Z",
+              "category": {
+                "id": 10,
+                "code": "CHARGING",
+                "name": "Chargers & Power",
+                "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp",
+                "mainCategoryId": 4,
+                "status": true,
+                "priority": 5,
+                "createdAt": "2026-11-28T13:20:39.925Z",
+                "updatedAt": "2026-11-28T13:20:39.925Z",
+                "mainCategory": {
+                  "id": 4,
+                  "code": "COMPUTING_POWER",
+                  "name": "Computing & Power",
+                  "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+                  "description": "Pro laptops, ultrabooks, MagSafe power banks & fast wireless chargers",
+                  "status": true,
+                  "priority": 2,
+                  "createdAt": "2026-11-28T13:20:34.523Z",
+                  "updatedAt": "2026-11-28T13:20:34.523Z"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 25,
+          "productId": 24,
+          "collectionId": 6,
+          "createdAt": "2026-11-28T13:21:29.641Z",
+          "product": {
+            "id": 24,
+            "slug": "apple-airpower-wireless-charger",
+            "sku": "VG-PWR-002",
+            "productName": "Dual-Device Fast Wireless Charging Pad",
+            "sellingType": "Retail",
+            "subCategoryId": 16,
+            "brandId": 2,
+            "unitId": 1,
+            "store": null,
+            "warehouse": null,
+            "warrantyId": 2,
+            "price": "7450",
+            "regularPrice": "8900",
+            "quantity": 40,
+            "stockStatus": "IN_STOCK",
+            "trackQuantity": false,
+            "preOrderMessage": null,
+            "images": [
+              "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/thumbnail.webp"
+            ],
+            "description": "<p>Sleek multi-coil Qi wireless charging mat capable of powering your smartphone, earbuds, and smartwatch simultaneously on your desk.</p>",
+            "taxType": "VAT",
+            "tax": 0,
+            "discountType": null,
+            "discountValue": 0,
+            "quantityAlert": null,
+            "manufacturer": null,
+            "manufacturerData": null,
+            "expireOn": null,
+            "variantAttributesId": 2,
+            "visibility": "public",
+            "status": true,
+            "isArchived": false,
+            "deletedAt": null,
+            "createdAt": "2026-11-28T13:21:11.883Z",
+            "updatedAt": "2026-11-28T13:21:11.883Z",
+            "productType": "single",
+            "insideDhakaDeliveryCharge": "80",
+            "outsideDhakaDeliveryCharge": "150",
+            "costPrice": "5900",
+            "orderBumpProductId": null,
+            "orderBumpTitle": null,
+            "orderBumpSubtitle": null,
+            "orderBumpDiscount": "0",
+            "orderBumpPrice": null,
+            "brand": {
+              "id": 2,
+              "name": "Apple",
+              "image": "/voltgear-logo.svg",
+              "createdAt": "2026-11-28T13:20:49.806Z",
+              "updatedAt": "2026-11-28T13:20:49.806Z"
+            },
+            "productVariants": [],
+            "subCategory": {
+              "id": 16,
+              "code": "WIRELESS_CHARGERS",
+              "name": "Wireless Charging Pads",
+              "categoryId": 10,
+              "status": true,
+              "priority": 2,
+              "createdAt": "2026-11-28T13:20:48.731Z",
+              "updatedAt": "2026-11-28T13:20:48.731Z",
+              "category": {
+                "id": 10,
+                "code": "CHARGING",
+                "name": "Chargers & Power",
+                "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp",
+                "mainCategoryId": 4,
+                "status": true,
+                "priority": 5,
+                "createdAt": "2026-11-28T13:20:39.925Z",
+                "updatedAt": "2026-11-28T13:20:39.925Z",
+                "mainCategory": {
+                  "id": 4,
+                  "code": "COMPUTING_POWER",
+                  "name": "Computing & Power",
+                  "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+                  "description": "Pro laptops, ultrabooks, MagSafe power banks & fast wireless chargers",
+                  "status": true,
+                  "priority": 2,
+                  "createdAt": "2026-11-28T13:20:34.523Z",
+                  "updatedAt": "2026-11-28T13:20:34.523Z"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": 26,
+          "productId": 15,
+          "collectionId": 6,
+          "createdAt": "2026-11-28T13:21:30.712Z",
+          "product": {
+            "id": 15,
+            "slug": "apple-airpods-pro-wireless",
+            "sku": "VG-AUD-002",
+            "productName": "Apple AirPods Wireless Earbuds with Charging Case",
+            "sellingType": "Retail",
+            "subCategoryId": 10,
+            "brandId": 2,
+            "unitId": 1,
+            "store": null,
+            "warehouse": null,
+            "warrantyId": 2,
+            "price": "16500",
+            "regularPrice": "18900",
+            "quantity": 38,
+            "stockStatus": "IN_STOCK",
+            "trackQuantity": false,
+            "preOrderMessage": null,
+            "images": [
+              "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/thumbnail.webp"
+            ],
+            "description": "<p>Seamless instant pairing, crisp H1/H2 chip audio, and 24+ hours of combined listening time with the compact wireless charging case.</p>",
+            "taxType": "VAT",
+            "tax": 0,
+            "discountType": null,
+            "discountValue": 0,
+            "quantityAlert": null,
+            "manufacturer": null,
+            "manufacturerData": null,
+            "expireOn": null,
+            "variantAttributesId": 2,
+            "visibility": "public",
+            "status": true,
+            "isArchived": false,
+            "deletedAt": null,
+            "createdAt": "2026-11-28T13:21:01.920Z",
+            "updatedAt": "2026-11-28T13:21:01.920Z",
+            "productType": "single",
+            "insideDhakaDeliveryCharge": "80",
+            "outsideDhakaDeliveryCharge": "150",
+            "costPrice": "13800",
+            "orderBumpProductId": null,
+            "orderBumpTitle": null,
+            "orderBumpSubtitle": null,
+            "orderBumpDiscount": "0",
+            "orderBumpPrice": null,
+            "brand": {
+              "id": 2,
+              "name": "Apple",
+              "image": "/voltgear-logo.svg",
+              "createdAt": "2026-11-28T13:20:49.806Z",
+              "updatedAt": "2026-11-28T13:20:49.806Z"
+            },
+            "productVariants": [],
+            "subCategory": {
+              "id": 10,
+              "code": "TWS_EARBUDS",
+              "name": "True Wireless Earbuds",
+              "categoryId": 6,
+              "status": true,
+              "priority": 2,
+              "createdAt": "2026-11-28T13:20:42.291Z",
+              "updatedAt": "2026-11-28T13:20:42.291Z",
+              "category": {
+                "id": 6,
+                "code": "EARBUDS",
+                "name": "Earbuds & Headphones",
+                "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+                "mainCategoryId": 3,
+                "status": true,
+                "priority": 1,
+                "createdAt": "2026-11-28T13:20:35.593Z",
+                "updatedAt": "2026-11-28T13:20:35.593Z",
+                "mainCategory": {
+                  "id": 3,
+                  "code": "AUDIO_WEARABLES",
+                  "name": "Audio & Wearables",
+                  "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+                  "description": "Flagship wireless headphones, TWS earbuds, smartwatches & speakers",
+                  "status": true,
+                  "priority": 1,
+                  "createdAt": "2026-11-28T13:20:33.449Z",
+                  "updatedAt": "2026-11-28T13:20:33.449Z"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "productCount": 4
+    }
+  ],
+  "bentoCards": [
+    {
+      "id": 6,
+      "title": "Studio ANC Headphones",
+      "sub_title": "Spatial audio & active noise cancellation for pure focus",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+      "link": "/collections/flagship-audio-edit",
+      "category": "AUDIO EDIT",
+      "priority": 1,
+      "createdAt": "2026-11-28T13:21:32.441Z",
+      "updatedAt": "2026-11-28T13:21:32.441Z"
+    },
+    {
+      "id": 7,
+      "title": "Creator Pro Laptops",
+      "sub_title": "MacBook Pro, ZenBook Duo & XPS ultrabooks in stock",
+      "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+      "link": "/collections/pro-computing-setup",
+      "category": "WORKSTATION",
+      "priority": 2,
+      "createdAt": "2026-11-28T13:21:32.441Z",
+      "updatedAt": "2026-11-28T13:21:32.441Z"
+    },
+    {
+      "id": 8,
+      "title": "Smart Home Speakers",
+      "sub_title": "360-degree voice-ready acoustic hubs for any room",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-homepod-mini-cosmic-grey/thumbnail.webp",
+      "link": "/product?category=Smart%20Speakers",
+      "category": "SMART HOME",
+      "priority": 3,
+      "createdAt": "2026-11-28T13:21:32.441Z",
+      "updatedAt": "2026-11-28T13:21:32.441Z"
+    },
+    {
+      "id": 9,
+      "title": "Wearables & Fitness",
+      "sub_title": "Track health, calls & workouts from your wrist",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp",
+      "link": "/product?category=Smartwatches%20%26%20Bands",
+      "category": "WEARABLES",
+      "priority": 4,
+      "createdAt": "2026-11-28T13:21:32.441Z",
+      "updatedAt": "2026-11-28T13:21:32.441Z"
+    },
+    {
+      "id": 10,
+      "title": "MagSafe & Fast Power",
+      "sub_title": "Snap-on wireless battery packs & multi-device chargers",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp",
+      "link": "/collections/everyday-power-gear",
+      "category": "POWER GEAR",
+      "priority": 5,
+      "createdAt": "2026-11-28T13:21:32.441Z",
+      "updatedAt": "2026-11-28T13:21:32.441Z"
+    }
+  ],
+  "midBanners": [
+    {
+      "id": 3,
+      "sub_title": "Explore flagship ANC headphones, true wireless earbuds & smart speakers with official warranty.",
+      "title": "Pure Sound. Zero Distraction.",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+      "link": "/collections/flagship-audio-edit",
+      "category": "STUDIO AUDIO",
+      "createdAt": "2026-11-28T13:21:33.821Z",
+      "updatedAt": "2026-11-28T13:21:33.821Z"
+    },
+    {
+      "id": 4,
+      "sub_title": "Upgrade your desk with MacBook Pro, ASUS ZenBook Duo & MagSafe fast charging accessories.",
+      "title": "Built for Creators & Engineers",
+      "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+      "link": "/collections/pro-computing-setup",
+      "category": "PRO WORKSTATIONS",
+      "createdAt": "2026-11-28T13:21:33.821Z",
+      "updatedAt": "2026-11-28T13:21:33.821Z"
+    }
+  ],
+  "heroSliders": [
+    {
+      "id": 2,
+      "badge": "FLAGSHIP AUDIO & GEAR",
+      "title": "Next-Gen Gadgets, Built for Everyday Pro.",
+      "sub_title": "Official AirPods Max, MacBook Pro, Smartwatches & MagSafe accessories — delivered nationwide.",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+      "link": "/collections/flagship-audio-edit",
+      "categoryLink": null,
+      "priority": 0,
+      "productId": null,
+      "createdAt": "2026-11-28T13:21:47.300Z",
+      "updatedAt": "2026-11-28T13:21:47.300Z",
+      "product": null
+    },
+    {
+      "id": 3,
+      "badge": "CREATOR WORKSTATIONS",
+      "title": "Power Your Desk With Pro Computing.",
+      "sub_title": "Explore Apple Silicon, ASUS ZenBook Duo & Dell XPS ultrabooks with 1-year official warranty.",
+      "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+      "link": "/collections/pro-computing-setup",
+      "categoryLink": null,
+      "priority": 0,
+      "productId": null,
+      "createdAt": "2026-11-28T13:21:47.300Z",
+      "updatedAt": "2026-11-28T13:21:47.300Z",
+      "product": null
+    }
+  ],
+  "storeSettings": {
+    "id": 1,
+    "siteTitle": "VoltGear BD",
+    "logo": "/voltgear-logo.svg",
+    "footerLogo": "/voltgear-logo.svg",
+    "favicon": "/voltgear-logo.svg",
+    "navbarLogoBg": false,
+    "footerLogoBg": false,
+    "primaryColor": "#2563EB",
+    "secondaryColor": "#0F172A",
+    "checkDuplicateOrder": true,
+    "duplicateOrderWindowHours": 24,
+    "duplicateOrderMessage": "You recently placed an order. Our team is processing it. If you need to make changes, please contact us.",
+    "gtmId": "",
+    "pixelId": "",
+    "pixelTestEventCode": "",
+    "createdAt": "2026-11-28T13:15:25.602Z",
+    "updatedAt": "2026-11-28T13:21:45.150Z"
+  },
+  "contact": {
+    "id": 2,
+    "title": "VoltGear BD",
+    "image": "/voltgear-logo.svg",
+    "address": "Banani, Dhaka 1213, Bangladesh",
+    "google_map": "",
+    "phone_number": "+880 1700-998877",
+    "telephone": null,
+    "primary_email": "admin@softx.bd",
+    "secondary_email": null,
+    "description": "VoltGear BD — Authentic Gadgets, Audio & Pro Desk Gear.",
+    "facebook": "",
+    "linkedIn": "",
+    "youtube": "",
+    "instagram": "",
+    "twitter": "",
+    "createdAt": "2026-11-28T13:21:46.228Z",
+    "updatedAt": "2026-11-28T13:21:46.228Z"
+  },
+  "customers": [
+    {
+      "id": 1,
+      "customerCode": "CUST001",
+      "fullName": "Siyan Ahmed",
+      "email": "siyan@example.com",
+      "phone": "01700000000",
+      "status": true,
+      "createdAt": "2026-09-10T10:00:00.000Z",
+      "addresses": [
+        {
+          "id": 1,
+          "customerId": 1,
+          "recipientName": "Siyan Ahmed",
+          "phoneNumber": "01700000000",
+          "address": "House 18, Road 11, Banani",
+          "upazila": "Banani",
+          "district": "Dhaka",
+          "division": "Dhaka",
+          "city": "Dhaka",
+          "country": "Bangladesh",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "customerCode": "CUST002",
+      "fullName": "Tanvir Hasan",
+      "email": "tanvir@example.com",
+      "phone": "01811223344",
+      "status": true,
+      "createdAt": "2026-10-02T14:20:00.000Z",
+      "addresses": [
+        {
+          "id": 2,
+          "customerId": 2,
+          "recipientName": "Tanvir Hasan",
+          "phoneNumber": "01811223344",
+          "address": "Sector 7, Uttara",
+          "upazila": "Uttara",
+          "district": "Dhaka",
+          "division": "Dhaka",
+          "city": "Dhaka",
+          "country": "Bangladesh",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "customerCode": "CUST003",
+      "fullName": "Nusrat Jahan",
+      "email": "nusrat@example.com",
+      "phone": "01922334455",
+      "status": true,
+      "createdAt": "2026-10-18T09:15:00.000Z",
+      "addresses": [
+        {
+          "id": 3,
+          "customerId": 3,
+          "recipientName": "Nusrat Jahan",
+          "phoneNumber": "01922334455",
+          "address": "GEC Circle, Nasirabad",
+          "upazila": "Panchlaish",
+          "district": "Chattogram",
+          "division": "Chattogram",
+          "city": "Chattogram",
+          "country": "Bangladesh",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "customerCode": "CUST004",
+      "fullName": "Farhan Mahmud",
+      "email": "farhan@example.com",
+      "phone": "01633445566",
+      "status": true,
+      "createdAt": "2026-11-05T16:40:00.000Z",
+      "addresses": [
+        {
+          "id": 4,
+          "customerId": 4,
+          "recipientName": "Farhan Mahmud",
+          "phoneNumber": "01633445566",
+          "address": "Dhanmondi 27",
+          "upazila": "Dhanmondi",
+          "district": "Dhaka",
+          "division": "Dhaka",
+          "city": "Dhaka",
+          "country": "Bangladesh",
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "customerCode": "CUST005",
+      "fullName": "Rafiqul Islam",
+      "email": "rafiq@example.com",
+      "phone": "01544556677",
+      "status": true,
+      "createdAt": "2026-11-20T11:30:00.000Z",
+      "addresses": [
+        {
+          "id": 5,
+          "customerId": 5,
+          "recipientName": "Rafiqul Islam",
+          "phoneNumber": "01544556677",
+          "address": "Zindabazar",
+          "upazila": "Sylhet Sadar",
+          "district": "Sylhet",
+          "division": "Sylhet",
+          "city": "Sylhet",
+          "country": "Bangladesh",
+          "isDefault": true
+        }
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "orderNumber": "VG-1001",
+      "customerId": 1,
+      "customerName": "Siyan Ahmed",
+      "customerPhone": "01700000000",
+      "customerEmail": "siyan@example.com",
+      "shippingAddress": {
+        "fullName": "Siyan Ahmed",
+        "phone": "01700000000",
+        "email": "siyan@example.com",
+        "address": "House 18, Road 11, Banani, Dhaka",
+        "city": "Dhaka",
+        "district": "Dhaka",
+        "division": "Dhaka"
+      },
+      "city": "Dhaka",
+      "district": "Dhaka",
+      "division": "Dhaka",
+      "status": "Delivered",
+      "paymentStatus": "Paid",
+      "paymentMethod": "Cash on Delivery",
+      "courier": "Steadfast",
+      "trackingCode": "SF-8841201",
+      "subtotal": 94500,
+      "deliveryCharge": 80,
+      "discount": 0,
+      "totalAmount": 94580,
+      "paidAmount": 94580,
+      "createdAt": "2026-09-22T11:20:00.000Z",
+      "updatedAt": "2026-09-25T15:10:00.000Z",
+      "items": [
+        {
+          "id": 1,
+          "orderId": 1,
+          "productId": 25,
+          "productName": "Apple iPhone 13 Pro 256GB (Sierra Blue / Graphite)",
+          "sku": "VG-PHN-001",
+          "quantity": 1,
+          "price": 94500,
+          "costPrice": 84000,
+          "total": 94500,
+          "image": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp",
+          "product": {
+            "id": 25,
+            "productName": "Apple iPhone 13 Pro 256GB (Sierra Blue / Graphite)",
+            "slug": "iphone-13-pro-flagship",
+            "sku": "VG-PHN-001",
+            "images": [
+              "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp"
+            ],
+            "price": "94500"
+          }
+        }
+      ],
+      "orderItems": [
+        {
+          "id": 1,
+          "orderId": 1,
+          "productId": 25,
+          "productName": "Apple iPhone 13 Pro 256GB (Sierra Blue / Graphite)",
+          "sku": "VG-PHN-001",
+          "quantity": 1,
+          "price": 94500,
+          "costPrice": 84000,
+          "total": 94500,
+          "image": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp",
+          "product": {
+            "id": 25,
+            "productName": "Apple iPhone 13 Pro 256GB (Sierra Blue / Graphite)",
+            "slug": "iphone-13-pro-flagship",
+            "sku": "VG-PHN-001",
+            "images": [
+              "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp"
+            ],
+            "price": "94500"
+          }
+        }
+      ],
+      "customer": {
+        "id": 1,
+        "customerCode": "CUST001",
+        "fullName": "Siyan Ahmed",
+        "email": "siyan@example.com",
+        "phone": "01700000000",
+        "status": true,
+        "createdAt": "2026-09-10T10:00:00.000Z",
+        "addresses": [
+          {
+            "id": 1,
+            "customerId": 1,
+            "recipientName": "Siyan Ahmed",
+            "phoneNumber": "01700000000",
+            "address": "House 18, Road 11, Banani",
+            "upazila": "Banani",
+            "district": "Dhaka",
+            "division": "Dhaka",
+            "city": "Dhaka",
+            "country": "Bangladesh",
+            "isDefault": true
+          }
+        ]
+      },
+      "grandTotal": 94580,
+      "subTotal": 94500,
+      "shippingCost": 80,
+      "orderDate": "2026-09-22T11:20:00.000Z"
+    },
+    {
+      "id": 2,
+      "orderNumber": "VG-1002",
+      "customerId": 2,
+      "customerName": "Tanvir Hasan",
+      "customerPhone": "01811223344",
+      "customerEmail": "tanvir@example.com",
+      "shippingAddress": {
+        "fullName": "Tanvir Hasan",
+        "phone": "01811223344",
+        "email": "tanvir@example.com",
+        "address": "Sector 7, Uttara, Dhaka",
+        "city": "Dhaka",
+        "district": "Dhaka",
+        "division": "Dhaka"
+      },
+      "city": "Dhaka",
+      "district": "Dhaka",
+      "division": "Dhaka",
+      "status": "Delivered",
+      "paymentStatus": "Paid",
+      "paymentMethod": "bKash",
+      "courier": "Pathao",
+      "trackingCode": "PT-5520194",
+      "subtotal": 18350,
+      "deliveryCharge": 80,
+      "discount": 500,
+      "totalAmount": 17930,
+      "paidAmount": 17930,
+      "createdAt": "2026-10-14T14:05:00.000Z",
+      "updatedAt": "2026-10-17T12:00:00.000Z",
+      "items": [
+        {
+          "id": 2,
+          "orderId": 2,
+          "productId": 24,
+          "productName": "Dual-Device Fast Wireless Charging Pad",
+          "sku": "VG-PWR-002",
+          "quantity": 1,
+          "price": 7450,
+          "costPrice": 5900,
+          "total": 7450,
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/thumbnail.webp",
+          "product": {
+            "id": 24,
+            "productName": "Dual-Device Fast Wireless Charging Pad",
+            "slug": "apple-airpower-wireless-charger",
+            "sku": "VG-PWR-002",
+            "images": [
+              "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/thumbnail.webp"
+            ],
+            "price": "7450"
+          }
+        },
+        {
+          "id": 3,
+          "orderId": 2,
+          "productId": 23,
+          "productName": "Apple MagSafe Magnetic Wireless Battery Pack",
+          "sku": "VG-PWR-001",
+          "quantity": 1,
+          "price": 10900,
+          "costPrice": 8800,
+          "total": 10900,
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp",
+          "product": {
+            "id": 23,
+            "productName": "Apple MagSafe Magnetic Wireless Battery Pack",
+            "slug": "apple-magsafe-battery-pack",
+            "sku": "VG-PWR-001",
+            "images": [
+              "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp"
+            ],
+            "price": "10900"
+          }
+        }
+      ],
+      "orderItems": [
+        {
+          "id": 2,
+          "orderId": 2,
+          "productId": 24,
+          "productName": "Dual-Device Fast Wireless Charging Pad",
+          "sku": "VG-PWR-002",
+          "quantity": 1,
+          "price": 7450,
+          "costPrice": 5900,
+          "total": 7450,
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/thumbnail.webp",
+          "product": {
+            "id": 24,
+            "productName": "Dual-Device Fast Wireless Charging Pad",
+            "slug": "apple-airpower-wireless-charger",
+            "sku": "VG-PWR-002",
+            "images": [
+              "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpower-wireless-charger/thumbnail.webp"
+            ],
+            "price": "7450"
+          }
+        },
+        {
+          "id": 3,
+          "orderId": 2,
+          "productId": 23,
+          "productName": "Apple MagSafe Magnetic Wireless Battery Pack",
+          "sku": "VG-PWR-001",
+          "quantity": 1,
+          "price": 10900,
+          "costPrice": 8800,
+          "total": 10900,
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp",
+          "product": {
+            "id": 23,
+            "productName": "Apple MagSafe Magnetic Wireless Battery Pack",
+            "slug": "apple-magsafe-battery-pack",
+            "sku": "VG-PWR-001",
+            "images": [
+              "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-magsafe-battery-pack/thumbnail.webp"
+            ],
+            "price": "10900"
+          }
+        }
+      ],
+      "customer": {
+        "id": 2,
+        "customerCode": "CUST002",
+        "fullName": "Tanvir Hasan",
+        "email": "tanvir@example.com",
+        "phone": "01811223344",
+        "status": true,
+        "createdAt": "2026-10-02T14:20:00.000Z",
+        "addresses": [
+          {
+            "id": 2,
+            "customerId": 2,
+            "recipientName": "Tanvir Hasan",
+            "phoneNumber": "01811223344",
+            "address": "Sector 7, Uttara",
+            "upazila": "Uttara",
+            "district": "Dhaka",
+            "division": "Dhaka",
+            "city": "Dhaka",
+            "country": "Bangladesh",
+            "isDefault": true
+          }
+        ]
+      },
+      "grandTotal": 17930,
+      "subTotal": 18350,
+      "shippingCost": 80,
+      "orderDate": "2026-10-14T14:05:00.000Z"
+    },
+    {
+      "id": 3,
+      "orderNumber": "VG-1003",
+      "customerId": 3,
+      "customerName": "Nusrat Jahan",
+      "customerPhone": "01922334455",
+      "customerEmail": "nusrat@example.com",
+      "shippingAddress": {
+        "fullName": "Nusrat Jahan",
+        "phone": "01922334455",
+        "email": "nusrat@example.com",
+        "address": "GEC Circle, Nasirabad, Chattogram",
+        "city": "Chattogram",
+        "district": "Chattogram",
+        "division": "Chattogram"
+      },
+      "city": "Chattogram",
+      "district": "Chattogram",
+      "division": "Chattogram",
+      "status": "InCourier",
+      "paymentStatus": "Pending",
+      "paymentMethod": "Cash on Delivery",
+      "courier": "Steadfast",
+      "trackingCode": "SF-9014428",
+      "subtotal": 138500,
+      "deliveryCharge": 150,
+      "discount": 0,
+      "totalAmount": 138650,
+      "paidAmount": 0,
+      "createdAt": "2026-11-12T10:30:00.000Z",
+      "updatedAt": "2026-11-14T09:00:00.000Z",
+      "items": [
+        {
+          "id": 4,
+          "orderId": 3,
+          "productId": 22,
+          "productName": "Dell XPS 13 InfinityEdge Ultrabook",
+          "sku": "VG-LPT-003",
+          "quantity": 1,
+          "price": 138500,
+          "costPrice": 121000,
+          "total": 138500,
+          "image": "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/thumbnail.webp",
+          "product": {
+            "id": 22,
+            "productName": "Dell XPS 13 InfinityEdge Ultrabook",
+            "slug": "dell-xps-13-ultrabook",
+            "sku": "VG-LPT-003",
+            "images": [
+              "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/thumbnail.webp"
+            ],
+            "price": "138500"
+          }
+        }
+      ],
+      "orderItems": [
+        {
+          "id": 4,
+          "orderId": 3,
+          "productId": 22,
+          "productName": "Dell XPS 13 InfinityEdge Ultrabook",
+          "sku": "VG-LPT-003",
+          "quantity": 1,
+          "price": 138500,
+          "costPrice": 121000,
+          "total": 138500,
+          "image": "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/thumbnail.webp",
+          "product": {
+            "id": 22,
+            "productName": "Dell XPS 13 InfinityEdge Ultrabook",
+            "slug": "dell-xps-13-ultrabook",
+            "sku": "VG-LPT-003",
+            "images": [
+              "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/thumbnail.webp"
+            ],
+            "price": "138500"
+          }
+        }
+      ],
+      "customer": {
+        "id": 3,
+        "customerCode": "CUST003",
+        "fullName": "Nusrat Jahan",
+        "email": "nusrat@example.com",
+        "phone": "01922334455",
+        "status": true,
+        "createdAt": "2026-10-18T09:15:00.000Z",
+        "addresses": [
+          {
+            "id": 3,
+            "customerId": 3,
+            "recipientName": "Nusrat Jahan",
+            "phoneNumber": "01922334455",
+            "address": "GEC Circle, Nasirabad",
+            "upazila": "Panchlaish",
+            "district": "Chattogram",
+            "division": "Chattogram",
+            "city": "Chattogram",
+            "country": "Bangladesh",
+            "isDefault": true
+          }
+        ]
+      },
+      "grandTotal": 138650,
+      "subTotal": 138500,
+      "shippingCost": 150,
+      "orderDate": "2026-11-12T10:30:00.000Z"
+    },
+    {
+      "id": 4,
+      "orderNumber": "VG-1004",
+      "customerId": 4,
+      "customerName": "Farhan Mahmud",
+      "customerPhone": "01633445566",
+      "customerEmail": "farhan@example.com",
+      "shippingAddress": {
+        "fullName": "Farhan Mahmud",
+        "phone": "01633445566",
+        "email": "farhan@example.com",
+        "address": "Dhanmondi 27, Dhaka",
+        "city": "Dhaka",
+        "district": "Dhaka",
+        "division": "Dhaka"
+      },
+      "city": "Dhaka",
+      "district": "Dhaka",
+      "division": "Dhaka",
+      "status": "Confirmed",
+      "paymentStatus": "Paid",
+      "paymentMethod": "SSLCommerz",
+      "courier": "Pathao",
+      "trackingCode": "",
+      "subtotal": 336000,
+      "deliveryCharge": 80,
+      "discount": 0,
+      "totalAmount": 336080,
+      "paidAmount": 336080,
+      "createdAt": "2026-11-22T15:45:00.000Z",
+      "updatedAt": "2026-11-23T11:20:00.000Z",
+      "items": [
+        {
+          "id": 5,
+          "orderId": 4,
+          "productId": 21,
+          "productName": "ASUS ZenBook Pro Duo Dual-Screen Creator Laptop",
+          "sku": "VG-LPT-002",
+          "quantity": 2,
+          "price": 168000,
+          "costPrice": 149000,
+          "total": 336000,
+          "image": "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/thumbnail.webp",
+          "product": {
+            "id": 21,
+            "productName": "ASUS ZenBook Pro Duo Dual-Screen Creator Laptop",
+            "slug": "asus-zenbook-pro-dual-screen",
+            "sku": "VG-LPT-002",
+            "images": [
+              "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/thumbnail.webp"
+            ],
+            "price": "168000"
+          }
+        }
+      ],
+      "orderItems": [
+        {
+          "id": 5,
+          "orderId": 4,
+          "productId": 21,
+          "productName": "ASUS ZenBook Pro Duo Dual-Screen Creator Laptop",
+          "sku": "VG-LPT-002",
+          "quantity": 2,
+          "price": 168000,
+          "costPrice": 149000,
+          "total": 336000,
+          "image": "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/thumbnail.webp",
+          "product": {
+            "id": 21,
+            "productName": "ASUS ZenBook Pro Duo Dual-Screen Creator Laptop",
+            "slug": "asus-zenbook-pro-dual-screen",
+            "sku": "VG-LPT-002",
+            "images": [
+              "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/thumbnail.webp"
+            ],
+            "price": "168000"
+          }
+        }
+      ],
+      "customer": {
+        "id": 4,
+        "customerCode": "CUST004",
+        "fullName": "Farhan Mahmud",
+        "email": "farhan@example.com",
+        "phone": "01633445566",
+        "status": true,
+        "createdAt": "2026-11-05T16:40:00.000Z",
+        "addresses": [
+          {
+            "id": 4,
+            "customerId": 4,
+            "recipientName": "Farhan Mahmud",
+            "phoneNumber": "01633445566",
+            "address": "Dhanmondi 27",
+            "upazila": "Dhanmondi",
+            "district": "Dhaka",
+            "division": "Dhaka",
+            "city": "Dhaka",
+            "country": "Bangladesh",
+            "isDefault": true
+          }
+        ]
+      },
+      "grandTotal": 336080,
+      "subTotal": 336000,
+      "shippingCost": 80,
+      "orderDate": "2026-11-22T15:45:00.000Z"
+    },
+    {
+      "id": 5,
+      "orderNumber": "VG-1005",
+      "customerId": 5,
+      "customerName": "Rafiqul Islam",
+      "customerPhone": "01544556677",
+      "customerEmail": "rafiq@example.com",
+      "shippingAddress": {
+        "fullName": "Rafiqul Islam",
+        "phone": "01544556677",
+        "email": "rafiq@example.com",
+        "address": "Zindabazar, Sylhet",
+        "city": "Sylhet",
+        "district": "Sylhet",
+        "division": "Sylhet"
+      },
+      "city": "Sylhet",
+      "district": "Sylhet",
+      "division": "Sylhet",
+      "status": "Pending",
+      "paymentStatus": "Pending",
+      "paymentMethod": "Cash on Delivery",
+      "courier": "Steadfast",
+      "trackingCode": "",
+      "subtotal": 198500,
+      "deliveryCharge": 150,
+      "discount": 0,
+      "totalAmount": 198650,
+      "paidAmount": 0,
+      "createdAt": "2026-11-27T18:10:00.000Z",
+      "updatedAt": "2026-11-27T18:10:00.000Z",
+      "items": [
+        {
+          "id": 6,
+          "orderId": 5,
+          "productId": 20,
+          "productName": "Apple MacBook Pro 14-inch Liquid Retina XDR (Space Grey)",
+          "sku": "VG-LPT-001",
+          "quantity": 1,
+          "price": 198500,
+          "costPrice": 178000,
+          "total": 198500,
+          "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+          "product": {
+            "id": 20,
+            "productName": "Apple MacBook Pro 14-inch Liquid Retina XDR (Space Grey)",
+            "slug": "apple-macbook-pro-14-space-grey",
+            "sku": "VG-LPT-001",
+            "images": [
+              "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp"
+            ],
+            "price": "198500"
+          }
+        }
+      ],
+      "orderItems": [
+        {
+          "id": 6,
+          "orderId": 5,
+          "productId": 20,
+          "productName": "Apple MacBook Pro 14-inch Liquid Retina XDR (Space Grey)",
+          "sku": "VG-LPT-001",
+          "quantity": 1,
+          "price": 198500,
+          "costPrice": 178000,
+          "total": 198500,
+          "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+          "product": {
+            "id": 20,
+            "productName": "Apple MacBook Pro 14-inch Liquid Retina XDR (Space Grey)",
+            "slug": "apple-macbook-pro-14-space-grey",
+            "sku": "VG-LPT-001",
+            "images": [
+              "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp"
+            ],
+            "price": "198500"
+          }
+        }
+      ],
+      "customer": {
+        "id": 5,
+        "customerCode": "CUST005",
+        "fullName": "Rafiqul Islam",
+        "email": "rafiq@example.com",
+        "phone": "01544556677",
+        "status": true,
+        "createdAt": "2026-11-20T11:30:00.000Z",
+        "addresses": [
+          {
+            "id": 5,
+            "customerId": 5,
+            "recipientName": "Rafiqul Islam",
+            "phoneNumber": "01544556677",
+            "address": "Zindabazar",
+            "upazila": "Sylhet Sadar",
+            "district": "Sylhet",
+            "division": "Sylhet",
+            "city": "Sylhet",
+            "country": "Bangladesh",
+            "isDefault": true
+          }
+        ]
+      },
+      "grandTotal": 198650,
+      "subTotal": 198500,
+      "shippingCost": 150,
+      "orderDate": "2026-11-27T18:10:00.000Z"
+    },
+    {
+      "id": 6,
+      "orderNumber": "VG-1006",
+      "customerId": 1,
+      "customerName": "Siyan Ahmed",
+      "customerPhone": "01700000000",
+      "customerEmail": "siyan@example.com",
+      "shippingAddress": {
+        "fullName": "Siyan Ahmed",
+        "phone": "01700000000",
+        "email": "siyan@example.com",
+        "address": "House 18, Road 11, Banani, Dhaka",
+        "city": "Dhaka",
+        "district": "Dhaka",
+        "division": "Dhaka"
+      },
+      "city": "Dhaka",
+      "district": "Dhaka",
+      "division": "Dhaka",
+      "status": "Processing",
+      "paymentStatus": "Paid",
+      "paymentMethod": "Nagad",
+      "courier": "Steadfast",
+      "trackingCode": "",
+      "subtotal": 34500,
+      "deliveryCharge": 80,
+      "discount": 0,
+      "totalAmount": 34580,
+      "paidAmount": 34580,
+      "createdAt": "2026-11-28T09:15:00.000Z",
+      "updatedAt": "2026-11-28T09:40:00.000Z",
+      "items": [
+        {
+          "id": 7,
+          "orderId": 6,
+          "productId": 19,
+          "productName": "Apple Watch Series Gold Aluminum GPS Smartwatch",
+          "sku": "VG-WTC-001",
+          "quantity": 1,
+          "price": 34500,
+          "costPrice": 29500,
+          "total": 34500,
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp",
+          "product": {
+            "id": 19,
+            "productName": "Apple Watch Series Gold Aluminum GPS Smartwatch",
+            "slug": "apple-watch-series-gold",
+            "sku": "VG-WTC-001",
+            "images": [
+              "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp"
+            ],
+            "price": "34500"
+          }
+        }
+      ],
+      "orderItems": [
+        {
+          "id": 7,
+          "orderId": 6,
+          "productId": 19,
+          "productName": "Apple Watch Series Gold Aluminum GPS Smartwatch",
+          "sku": "VG-WTC-001",
+          "quantity": 1,
+          "price": 34500,
+          "costPrice": 29500,
+          "total": 34500,
+          "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp",
+          "product": {
+            "id": 19,
+            "productName": "Apple Watch Series Gold Aluminum GPS Smartwatch",
+            "slug": "apple-watch-series-gold",
+            "sku": "VG-WTC-001",
+            "images": [
+              "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp"
+            ],
+            "price": "34500"
+          }
+        }
+      ],
+      "customer": {
+        "id": 1,
+        "customerCode": "CUST001",
+        "fullName": "Siyan Ahmed",
+        "email": "siyan@example.com",
+        "phone": "01700000000",
+        "status": true,
+        "createdAt": "2026-09-10T10:00:00.000Z",
+        "addresses": [
+          {
+            "id": 1,
+            "customerId": 1,
+            "recipientName": "Siyan Ahmed",
+            "phoneNumber": "01700000000",
+            "address": "House 18, Road 11, Banani",
+            "upazila": "Banani",
+            "district": "Dhaka",
+            "division": "Dhaka",
+            "city": "Dhaka",
+            "country": "Bangladesh",
+            "isDefault": true
+          }
+        ]
+      },
+      "grandTotal": 34580,
+      "subTotal": 34500,
+      "shippingCost": 80,
+      "orderDate": "2026-11-28T09:15:00.000Z"
+    }
+  ],
+  "abandonedOrders": [],
+  "coupons": [
+    {
+      "id": 1,
+      "code": "VOLT10",
+      "discountType": "percentage",
+      "discountValue": 10,
+      "minOrderAmount": 2000,
+      "maxDiscount": 5000,
+      "usageLimit": 100,
+      "usedCount": 12,
+      "status": true,
+      "expiresAt": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "id": 2,
+      "code": "GEAR500",
+      "discountType": "fixed",
+      "discountValue": 500,
+      "minOrderAmount": 5000,
+      "maxDiscount": 500,
+      "usageLimit": 50,
+      "usedCount": 5,
+      "status": true,
+      "expiresAt": "2027-12-31T23:59:59.000Z"
+    }
+  ],
+  "accountHeads": [
+    {
+      "id": 2,
+      "code": "AH-INC-002",
+      "title": "Delivery / Shipping Charges Collected",
+      "type": "INCOME",
+      "description": "Delivery fees collected",
+      "status": true,
+      "isSystem": true,
+      "createdAt": "2026-11-28T13:15:15.615Z",
+      "updatedAt": "2026-11-28T13:15:15.615Z",
+      "transactionCount": 0,
+      "totalAmount": 0
+    },
+    {
+      "id": 1,
+      "code": "AH-INC-001",
+      "title": "Direct Product Sales",
+      "type": "INCOME",
+      "description": "Revenue from aurelle orders",
+      "status": true,
+      "isSystem": true,
+      "createdAt": "2026-11-28T13:15:13.444Z",
+      "updatedAt": "2026-11-28T13:15:13.444Z",
+      "transactionCount": 0,
+      "totalAmount": 0
+    },
+    {
+      "id": 4,
+      "code": "AH-EXP-002",
+      "title": "Courier Delivery Charges",
+      "type": "EXPENSE",
+      "description": "Steadfast and Pathao shipping fees",
+      "status": true,
+      "isSystem": true,
+      "createdAt": "2026-11-28T13:15:20.203Z",
+      "updatedAt": "2026-11-28T13:15:20.203Z",
+      "transactionCount": 0,
+      "totalAmount": 0
+    },
+    {
+      "id": 3,
+      "code": "AH-EXP-001",
+      "title": "Digital Marketing & Ads",
+      "type": "EXPENSE",
+      "description": "Facebook and Google ads",
+      "status": true,
+      "isSystem": true,
+      "createdAt": "2026-11-28T13:15:17.812Z",
+      "updatedAt": "2026-11-28T13:15:17.812Z",
+      "transactionCount": 0,
+      "totalAmount": 0
+    },
+    {
+      "id": 6,
+      "code": "AH-EXP-004",
+      "title": "Office Rent & Warehouse",
+      "type": "EXPENSE",
+      "description": "Office rental",
+      "status": true,
+      "isSystem": false,
+      "createdAt": "2026-11-28T13:15:24.520Z",
+      "updatedAt": "2026-11-28T13:15:24.520Z",
+      "transactionCount": 0,
+      "totalAmount": 0
+    },
+    {
+      "id": 5,
+      "code": "AH-EXP-003",
+      "title": "Packaging & Supplies",
+      "type": "EXPENSE",
+      "description": "Boxes, tape, flyers",
+      "status": true,
+      "isSystem": true,
+      "createdAt": "2026-11-28T13:15:22.365Z",
+      "updatedAt": "2026-11-28T13:15:22.365Z",
+      "transactionCount": 0,
+      "totalAmount": 0
+    }
+  ],
+  "transactions": [
+    {
+      "id": 1,
+      "date": "2026-09-25T15:10:00.000Z",
+      "type": "INCOME",
+      "amount": 94580,
+      "description": "Order VG-1001 payment collected",
+      "headId": 2,
+      "accountHead": {
+        "id": 2,
+        "code": "AH-INC-002",
+        "title": "Delivery / Shipping Charges Collected",
+        "type": "INCOME",
+        "description": "Delivery fees collected",
+        "status": true,
+        "isSystem": true,
+        "createdAt": "2026-11-28T13:15:15.615Z",
+        "updatedAt": "2026-11-28T13:15:15.615Z",
+        "transactionCount": 0,
+        "totalAmount": 0
+      },
+      "reference": "VG-1001"
+    },
+    {
+      "id": 2,
+      "date": "2026-10-17T12:00:00.000Z",
+      "type": "INCOME",
+      "amount": 17930,
+      "description": "Order VG-1002 payment collected",
+      "headId": 2,
+      "accountHead": {
+        "id": 2,
+        "code": "AH-INC-002",
+        "title": "Delivery / Shipping Charges Collected",
+        "type": "INCOME",
+        "description": "Delivery fees collected",
+        "status": true,
+        "isSystem": true,
+        "createdAt": "2026-11-28T13:15:15.615Z",
+        "updatedAt": "2026-11-28T13:15:15.615Z",
+        "transactionCount": 0,
+        "totalAmount": 0
+      },
+      "reference": "VG-1002"
+    },
+    {
+      "id": 3,
+      "date": "2026-11-10T10:00:00.000Z",
+      "type": "EXPENSE",
+      "amount": 18500,
+      "description": "Meta & Google Ads Campaign - November",
+      "headId": 4,
+      "accountHead": {
+        "id": 4,
+        "code": "AH-EXP-002",
+        "title": "Courier Delivery Charges",
+        "type": "EXPENSE",
+        "description": "Steadfast and Pathao shipping fees",
+        "status": true,
+        "isSystem": true,
+        "createdAt": "2026-11-28T13:15:20.203Z",
+        "updatedAt": "2026-11-28T13:15:20.203Z",
+        "transactionCount": 0,
+        "totalAmount": 0
+      },
+      "reference": "EXP-NOV-01"
+    },
+    {
+      "id": 4,
+      "date": "2026-11-15T14:00:00.000Z",
+      "type": "EXPENSE",
+      "amount": 4200,
+      "description": "Steadfast & Pathao Courier Settlement",
+      "headId": 3,
+      "accountHead": {
+        "id": 3,
+        "code": "AH-EXP-001",
+        "title": "Digital Marketing & Ads",
+        "type": "EXPENSE",
+        "description": "Facebook and Google ads",
+        "status": true,
+        "isSystem": true,
+        "createdAt": "2026-11-28T13:15:17.812Z",
+        "updatedAt": "2026-11-28T13:15:17.812Z",
+        "transactionCount": 0,
+        "totalAmount": 0
+      },
+      "reference": "EXP-NOV-02"
+    },
+    {
+      "id": 5,
+      "date": "2026-11-23T11:20:00.000Z",
+      "type": "INCOME",
+      "amount": 336080,
+      "description": "Order VG-1004 SSLCommerz settlement",
+      "headId": 2,
+      "accountHead": {
+        "id": 2,
+        "code": "AH-INC-002",
+        "title": "Delivery / Shipping Charges Collected",
+        "type": "INCOME",
+        "description": "Delivery fees collected",
+        "status": true,
+        "isSystem": true,
+        "createdAt": "2026-11-28T13:15:15.615Z",
+        "updatedAt": "2026-11-28T13:15:15.615Z",
+        "transactionCount": 0,
+        "totalAmount": 0
+      },
+      "reference": "VG-1004"
+    }
+  ],
+  "roles": [
+    {
+      "id": "a1147911-98cd-40ca-b2cf-e28264ee948b",
+      "name": "system_admin",
+      "createdAt": "2026-11-28T13:13:15.857Z",
+      "updatedAt": "2026-11-28T13:13:15.857Z"
+    }
+  ],
+  "permissions": [
+    {
+      "id": "dfee89af-8443-4861-9417-a77e853ceaa9",
+      "module": "courier",
+      "action": "Steadfast",
+      "slug": "courier.steadfast",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "b4de7ed4-9c54-430e-9e8b-989b7d16b14c",
+      "module": "courier",
+      "action": "pathao",
+      "slug": "courier.pathao",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "fd789e5d-aca1-4670-a938-456ec1843f52",
+      "module": "collections",
+      "action": "view",
+      "slug": "collections.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "15c00711-1ce4-40ec-923a-e153003402e3",
+      "module": "collections",
+      "action": "delete",
+      "slug": "collections.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "e38036ff-f6a8-447b-bb4e-3323828c3727",
+      "module": "collections",
+      "action": "update",
+      "slug": "collections.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "7267bf29-ead9-446a-8ede-985a77d11ef8",
+      "module": "collections",
+      "action": "create",
+      "slug": "collections.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "dadb5420-d4d1-4b0d-976e-a3d209a3b704",
+      "module": "analytics",
+      "action": "metapixel_view",
+      "slug": "analytics.metapixel_view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "9ea9e65d-7df0-4174-8436-0ad5e018e9d7",
+      "module": "analytics",
+      "action": "google_view",
+      "slug": "analytics.google_view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "f773489b-95cb-428b-83a5-e6f33cd862d7",
+      "module": "role_management",
+      "action": "delete",
+      "slug": "role_management.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "035e7a2d-083e-4fa2-8c2b-812804e23a3d",
+      "module": "user_role",
+      "action": "delete",
+      "slug": "user_role.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "52d07f5b-f3b2-4b3e-9f91-c91c5f98f77e",
+      "module": "user_role",
+      "action": "update",
+      "slug": "user_role.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "828ee572-7ba4-4033-90a2-7a15a74a0836",
+      "module": "user_role",
+      "action": "create",
+      "slug": "user_role.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "244ac13c-b9fd-481d-8fe0-b4c7131aafc5",
+      "module": "user_role",
+      "action": "view",
+      "slug": "user_role.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "9afaf759-4964-432a-9dd8-06042ef3f9e9",
+      "module": "user_permission",
+      "action": "delete",
+      "slug": "user_permission.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "e2cc445a-aa6c-4df2-937e-ec72dddb2dd8",
+      "module": "user_permission",
+      "action": "update",
+      "slug": "user_permission.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "77aee905-0df4-4083-bb79-9f77e9d14807",
+      "module": "user_permission",
+      "action": "view",
+      "slug": "user_permission.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "fd7e9bc2-7725-4a5a-8e48-179080d80faa",
+      "module": "user_permission",
+      "action": "create",
+      "slug": "user_permission.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "e1ed66d5-f4d6-4ad1-b561-7955f55e2e9f",
+      "module": "enquiry_us",
+      "action": "details",
+      "slug": "enquiry_us.details",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "4aa841e4-1f65-4d8a-8fd7-897cb59ecc37",
+      "module": "enquiry_us",
+      "action": "delete",
+      "slug": "enquiry_us.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "b0b58df5-ae8f-401d-80f8-1b88976f8a8d",
+      "module": "enquiry_us",
+      "action": "email_reply",
+      "slug": "enquiry_us.email_reply",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "f9ff124b-da27-4d62-9d62-868cf3eba63f",
+      "module": "enquiry_us",
+      "action": "view",
+      "slug": "enquiry_us.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "7c488b37-e1da-4507-b53b-10581b36c621",
+      "module": "cms",
+      "action": "delete",
+      "slug": "cms.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "59a9c514-997c-4474-961a-16c19c987a78",
+      "module": "cms",
+      "action": "update",
+      "slug": "cms.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "65e3317a-0583-453a-9a43-8b605a3807ff",
+      "module": "cms",
+      "action": "create",
+      "slug": "cms.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "ed0db078-795a-43df-a014-14a2936d5898",
+      "module": "cms",
+      "action": "view",
+      "slug": "cms.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "233dab8a-4ec2-4926-a1f0-e2661da7250a",
+      "module": "access_management",
+      "action": "assign_role_permissions",
+      "slug": "access_management.assign_role_permissions",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "81f74b35-af65-435b-8089-c89b676e2ebf",
+      "module": "access_management",
+      "action": "view",
+      "slug": "access_management.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "6f86aa0a-daa4-466f-a8d4-a8daa83b4431",
+      "module": "unit",
+      "action": "view",
+      "slug": "unit.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "55538213-1c05-4143-a3a8-a243e32d8c5c",
+      "module": "unit",
+      "action": "create",
+      "slug": "unit.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "d22a3736-40f4-46d8-b179-3fe2dbd709e9",
+      "module": "unit",
+      "action": "update",
+      "slug": "unit.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "6c6965c4-5d55-4578-863d-7879e335e01d",
+      "module": "unit",
+      "action": "delete",
+      "slug": "unit.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "b2644230-acee-44b8-8b59-ae2be4483010",
+      "module": "variant_attribute",
+      "action": "view",
+      "slug": "variant_attribute.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "29762fc0-a662-4532-bbf4-d8c11015c138",
+      "module": "variant_attribute",
+      "action": "create",
+      "slug": "variant_attribute.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "63ec392b-51b0-4740-b29d-3121707cc54a",
+      "module": "variant_attribute",
+      "action": "update",
+      "slug": "variant_attribute.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "24e4a71e-b173-4fb3-aac9-566e226a0373",
+      "module": "variant_attribute",
+      "action": "delete",
+      "slug": "variant_attribute.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "fd5752c5-aa5c-4046-ba3c-ebff402413b2",
+      "module": "warranty",
+      "action": "view",
+      "slug": "warranty.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "c7b87921-3bab-4286-b4f6-5cacf49b814e",
+      "module": "warranty",
+      "action": "create",
+      "slug": "warranty.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "78d11106-ac77-4730-a541-6dc4f874e398",
+      "module": "warranty",
+      "action": "update",
+      "slug": "warranty.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "8a60871a-408b-4cc2-8bdb-659d4daed75c",
+      "module": "warranty",
+      "action": "delete",
+      "slug": "warranty.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "1836ce84-e201-4811-abb2-9ecaf4ca6e34",
+      "module": "warranty",
+      "action": "status_update",
+      "slug": "warranty.status_update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "c1f65489-3c94-4ea2-9a72-0c577e313df1",
+      "module": "manage_stock",
+      "action": "view",
+      "slug": "manage_stock.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "4197cf3a-35e4-4a0d-8263-997a0e6e23e0",
+      "module": "manage_stock",
+      "action": "update",
+      "slug": "manage_stock.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "4b9db9b3-ec02-4933-b49c-01c5229ece7d",
+      "module": "stock_adjustment",
+      "action": "view",
+      "slug": "stock_adjustment.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "7e82e314-2f91-4fb3-8d12-3e082ac54c36",
+      "module": "stock_adjustment",
+      "action": "update_stock",
+      "slug": "stock_adjustment.update_stock",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "19b5203c-2c37-447a-8d7c-a2ba18b1497d",
+      "module": "order",
+      "action": "create",
+      "slug": "order.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "fb33c293-5300-436c-8ba8-3b4cb6080fa5",
+      "module": "order",
+      "action": "view",
+      "slug": "order.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "e6775abc-29c5-46f1-a993-79516779abd0",
+      "module": "order",
+      "action": "update",
+      "slug": "order.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "8af37db9-fa84-46dc-87d3-f3c23b0783ec",
+      "module": "order",
+      "action": "delete",
+      "slug": "order.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "98e648f3-eea7-4b66-9498-43f2bed903f4",
+      "module": "order",
+      "action": "payment_update",
+      "slug": "order.payment_update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "d989a7c5-a421-4440-ae7f-8640f035d23e",
+      "module": "order",
+      "action": "status_update",
+      "slug": "order.status_update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "42941335-4e5c-42e7-8a4b-607a9ccbad59",
+      "module": "order",
+      "action": "view_details",
+      "slug": "order.view_details",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "af3d29b8-c8d7-4968-9fc0-022651a6af12",
+      "module": "order",
+      "action": "export_excel",
+      "slug": "order.export_excel",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "392cdcc1-1a0e-4726-8524-30e5aac97ad2",
+      "module": "invoice",
+      "action": "create",
+      "slug": "invoice.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "5fa74e0d-e0a4-4d95-9b83-9697e198d264",
+      "module": "invoice",
+      "action": "view",
+      "slug": "invoice.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "27ebacbb-fd12-4ec6-aa32-721ac382186d",
+      "module": "invoice",
+      "action": "view_details",
+      "slug": "invoice.view_details",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "d3934bfe-ffd0-49db-8fd3-11f28dc1c2db",
+      "module": "invoice",
+      "action": "export_pdf",
+      "slug": "invoice.export_pdf",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "6d856f63-c720-4437-b352-dd81d397c830",
+      "module": "coupon",
+      "action": "view",
+      "slug": "coupon.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "9db359b2-3b28-4926-9f4f-07d76ffe764c",
+      "module": "coupon",
+      "action": "create",
+      "slug": "coupon.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "ab9b18ca-4984-4c0d-ac66-840da09176e5",
+      "module": "coupon",
+      "action": "update",
+      "slug": "coupon.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "62d369b8-1c62-4282-8c76-8a7909582cb0",
+      "module": "coupon",
+      "action": "delete",
+      "slug": "coupon.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "569a8459-13de-4403-affa-c4d72982bc8d",
+      "module": "coupon",
+      "action": "status_update",
+      "slug": "coupon.status_update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "85943d4e-41b0-41e7-ae20-edebc7346e00",
+      "module": "discount",
+      "action": "view",
+      "slug": "discount.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "1121ad84-21fe-4f95-a6d8-10691d0fa23e",
+      "module": "discount",
+      "action": "create",
+      "slug": "discount.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "0e284c20-d543-4406-9af8-73a96dbff4d0",
+      "module": "discount",
+      "action": "update",
+      "slug": "discount.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "ff60c05d-dc0b-4d86-a594-38528cf9a814",
+      "module": "discount",
+      "action": "delete",
+      "slug": "discount.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "567abe05-ec21-4d31-905d-ec156bc2b592",
+      "module": "discount",
+      "action": "status_update",
+      "slug": "discount.status_update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "99ef1c00-1be1-48c5-a828-49ea331db143",
+      "module": "bundle_product",
+      "action": "view",
+      "slug": "bundle_product.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "e86a59a4-6219-44c1-b11a-77b296e6fbad",
+      "module": "dashboard",
+      "action": "view",
+      "slug": "dashboard.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "19a3aceb-b358-4f5e-891c-405f861c0e12",
+      "module": "bundle_product",
+      "action": "update",
+      "slug": "bundle_product.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "3d9d17af-49ee-43c2-baff-85db07ff0ca7",
+      "module": "bundle_product",
+      "action": "delete",
+      "slug": "bundle_product.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "367bcd54-2528-4049-96f0-56db2b93e998",
+      "module": "bundle_product",
+      "action": "status_update",
+      "slug": "bundle_product.status_update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "e3e1c632-4646-4cd9-9d68-7b582f754cf6",
+      "module": "customer",
+      "action": "view",
+      "slug": "customer.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "4d60055c-676f-4bc3-84dc-2684f437ff98",
+      "module": "customer",
+      "action": "create",
+      "slug": "customer.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "d1123d0d-a432-4b87-aad1-c03231fe5bd3",
+      "module": "customer",
+      "action": "update",
+      "slug": "customer.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "268e8045-d77b-4849-9579-2d40d48f9cc2",
+      "module": "customer",
+      "action": "delete",
+      "slug": "customer.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "87cb3a45-d94a-4280-99d7-89e37338a549",
+      "module": "customer",
+      "action": "status_update",
+      "slug": "customer.status_update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "efed45b5-4b04-4e5a-9a0b-0ced4099b672",
+      "module": "customer",
+      "action": "view_details",
+      "slug": "customer.view_details",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "44c6da9f-9806-44cf-9c6a-71f5d209d55a",
+      "module": "customer",
+      "action": "export_excel",
+      "slug": "customer.export_excel",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "f29f3cf1-ab87-4dce-a441-8842fadd5cee",
+      "module": "role_management",
+      "action": "view",
+      "slug": "role_management.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "1124ba6b-4565-418c-9d87-1b3e021d7a25",
+      "module": "role_management",
+      "action": "create",
+      "slug": "role_management.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "eb159041-69f0-4afd-aff8-a3059783603b",
+      "module": "role_management",
+      "action": "update",
+      "slug": "role_management.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "ce08eeb9-b828-486b-8eb2-efb28f85ee96",
+      "module": "bundle_product",
+      "action": "create",
+      "slug": "bundle_product.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "ba8a28b5-8c67-4104-873d-e31fde32b281",
+      "module": "dashboard",
+      "action": "create_admin",
+      "slug": "dashboard.create_admin",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "8d5b61e7-3a72-4f4b-9e75-4f88f767836e",
+      "module": "product",
+      "action": "view",
+      "slug": "product.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "80d039d0-c33b-43df-bdef-f76fdaf98f63",
+      "module": "product",
+      "action": "create",
+      "slug": "product.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "045817d3-6852-426f-b509-4780682f872e",
+      "module": "product",
+      "action": "update",
+      "slug": "product.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "7e36a38f-2688-4ca7-82d9-863f45dc91af",
+      "module": "product",
+      "action": "delete",
+      "slug": "product.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "95ed64bf-2302-47fa-9752-a94990e5964d",
+      "module": "product",
+      "action": "view_details",
+      "slug": "product.view_details",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "5f3a17b7-3a9b-4850-a227-ab21226edcf3",
+      "module": "product",
+      "action": "export_pdf",
+      "slug": "product.export_pdf",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "2a8af97b-dfe3-4943-bdd3-f98392cce017",
+      "module": "product",
+      "action": "export_excel",
+      "slug": "product.export_excel",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "c78e149a-6ff2-4b07-b804-7c35559097f9",
+      "module": "create_product",
+      "action": "view",
+      "slug": "create_product.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "90fb9bb5-ee03-4b82-8b39-e919a847f91d",
+      "module": "main_category",
+      "action": "view",
+      "slug": "main_category.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "bfbef1de-cfb3-41f1-9133-4a8833367b1f",
+      "module": "main_category",
+      "action": "create",
+      "slug": "main_category.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "14f28aae-4561-47f8-b082-3a8d64a4d8c4",
+      "module": "main_category",
+      "action": "update",
+      "slug": "main_category.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "03ea5b6c-f9c1-4450-a00a-07ccf62966f4",
+      "module": "main_category",
+      "action": "delete",
+      "slug": "main_category.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "8ffcc4b1-c537-4915-b542-b15ec5ef0f9c",
+      "module": "main_category",
+      "action": "status_update",
+      "slug": "main_category.status_update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "eaf01054-5d54-47c3-976e-89d594ea795c",
+      "module": "category",
+      "action": "view",
+      "slug": "category.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "fc2c583b-60cd-4816-bcaf-6e5aa03fe149",
+      "module": "category",
+      "action": "create",
+      "slug": "category.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "8ea8e721-02e4-4fad-b776-c3b6f1e212ee",
+      "module": "category",
+      "action": "update",
+      "slug": "category.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "f6fb0445-7f29-4444-bac8-f486d437b4e1",
+      "module": "category",
+      "action": "delete",
+      "slug": "category.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "489ac16e-1a20-4cdc-a3e6-200deed12f99",
+      "module": "sub_category",
+      "action": "view",
+      "slug": "sub_category.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "422d7a3d-b476-44e0-9de0-9b124a2f3eb6",
+      "module": "sub_category",
+      "action": "create",
+      "slug": "sub_category.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "f33f7723-fc49-4fba-b2fd-7156729cec7f",
+      "module": "sub_category",
+      "action": "update",
+      "slug": "sub_category.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "173393b2-d6f9-46eb-824f-cfa313a5a41a",
+      "module": "sub_category",
+      "action": "delete",
+      "slug": "sub_category.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "cd38325a-ccfb-4942-9c8d-95f2d8478921",
+      "module": "brand",
+      "action": "view",
+      "slug": "brand.view",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "62a1935d-d642-4dcd-885b-ce0eaa2528a3",
+      "module": "brand",
+      "action": "create",
+      "slug": "brand.create",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "7082d6f5-b4c3-4b3f-994d-aadd635a11fb",
+      "module": "brand",
+      "action": "update",
+      "slug": "brand.update",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    },
+    {
+      "id": "9ee6fc64-be1f-4f64-9bd1-cdfec2ae2244",
+      "module": "brand",
+      "action": "delete",
+      "slug": "brand.delete",
+      "createdAt": "2026-11-28T13:13:31.347Z"
+    }
+  ],
+  "bundles": [],
+  "campaigns": [],
+  "landingPages": [],
+  "popupBanners": [],
+  "promos": [],
+  "topPicks": [],
+  "blogs": [],
+  "enquiries": [],
+  "testimonials": [],
+  "teamMembers": [],
+  "ourClients": [],
+  "ourStores": [],
+  "loyaltyBalances": {
+    "1": 450,
+    "2": 220,
+    "3": 150,
+    "4": 600,
+    "5": 100
+  },
+  "loyaltyTransactions": {}
+}
