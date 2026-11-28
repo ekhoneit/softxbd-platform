@@ -23,6 +23,11 @@ import demosCatalog from "@/data/demosCatalog.json";
 
 export default function SoftXHomePage() {
   const { demos, company } = demosCatalog;
+  const frontendUrl =
+    process.env.NEXT_PUBLIC_VOLTGEAR_FRONTEND_URL || "https://demogear.softx.bd";
+  const adminUrl =
+    process.env.NEXT_PUBLIC_VOLTGEAR_ADMIN_URL || "https://demogear-admin.softx.bd";
+  const frontendHost = frontendUrl.replace(/^https?:\/\//, "");
 
   const features = [
     {
@@ -176,9 +181,14 @@ export default function SoftXHomePage() {
                     <div className="w-3 h-3 rounded-full bg-rose-400" />
                     <div className="w-3 h-3 rounded-full bg-amber-400" />
                     <div className="w-3 h-3 rounded-full bg-emerald-400" />
-                    <span className="ml-2 text-xs font-mono font-semibold text-slate-500">
-                      softx.bd/frontend-demo/gadget-gear
-                    </span>
+                    <a
+                      href={frontendUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-2 text-xs font-mono font-semibold text-blue-600 hover:text-blue-700 hover:underline truncate"
+                    >
+                      {frontendHost}
+                    </a>
                   </div>
                   <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">
                     LIVE
@@ -255,17 +265,41 @@ export default function SoftXHomePage() {
                       : "bg-white border-blue-200 shadow-lg shadow-blue-900/5 hover:shadow-xl hover:border-blue-400"
                   }`}
                 >
-                  {/* Top Thumbnail & Lock Status */}
-                  <div className="relative h-52 bg-gradient-to-br from-slate-100 to-blue-50/60 p-6 flex items-center justify-center border-b border-slate-100 overflow-hidden">
-                    <Image
-                      src={demo.thumbnail}
-                      alt={demo.name}
-                      width={170}
-                      height={170}
-                      className={`object-contain max-h-40 transition-transform duration-500 ${
-                        isLocked ? "grayscale opacity-45 blur-[1px]" : "hover:scale-105"
-                      }`}
-                    />
+                  {/* Top Thumbnail / Live Preview & Lock Status */}
+                  <div className="relative h-56 bg-gradient-to-br from-slate-100 to-blue-50/60 border-b border-slate-100 overflow-hidden">
+                    {!isLocked ? (
+                      <a
+                        href={frontendUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block w-full h-full relative group/preview"
+                        title={`Live preview: ${frontendHost}`}
+                      >
+                        <div className="w-full h-full overflow-hidden bg-white">
+                          <iframe
+                            src={frontendUrl}
+                            title={`${demo.brandName} Live Storefront Preview`}
+                            loading="lazy"
+                            className="w-[1280px] h-[760px] origin-top-left scale-[0.31] sm:scale-[0.32] border-0 pointer-events-none select-none"
+                          />
+                        </div>
+                        <div className="absolute inset-0 bg-slate-900/0 group-hover/preview:bg-slate-900/20 transition-colors flex items-end justify-end p-3">
+                          <span className="opacity-0 group-hover/preview:opacity-100 transition-opacity px-2.5 py-1 rounded-lg bg-slate-900/85 text-white text-[10px] font-bold shadow-sm">
+                            Open {frontendHost} ↗
+                          </span>
+                        </div>
+                      </a>
+                    ) : (
+                      <div className="w-full h-full p-6 flex items-center justify-center">
+                        <Image
+                          src={demo.thumbnail}
+                          alt={demo.name}
+                          width={170}
+                          height={170}
+                          className="object-contain max-h-40 grayscale opacity-45 blur-[1px]"
+                        />
+                      </div>
+                    )}
 
                     {/* Status Badge */}
                     <span
@@ -518,14 +552,24 @@ export default function SoftXHomePage() {
               </h4>
               <ul className="space-y-2 text-xs">
                 <li>
-                  <Link href="/frontend-demo/gadget-gear" className="hover:text-blue-400 transition-colors">
+                  <a
+                    href={frontendUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-blue-400 transition-colors"
+                  >
                     Gadget & Gear — Frontend Demo
-                  </Link>
+                  </a>
                 </li>
                 <li>
-                  <Link href="/admin-demo/gadget-gear" className="hover:text-blue-400 transition-colors">
+                  <a
+                    href={adminUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-blue-400 transition-colors"
+                  >
                     Gadget & Gear — Admin Panel Demo
-                  </Link>
+                  </a>
                 </li>
                 <li>
                   <a href="#pricing" className="hover:text-blue-400 transition-colors">

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Copy, Check, KeyRound } from "lucide-react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import brandLogo from "../../../public/voltgear-logo.svg";
@@ -16,10 +16,27 @@ const Login = () => {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm();
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [copiedField, setCopiedField] = useState("");
+
+  const copyText = async (text, field) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedField(field);
+      toast.success(`${field} copied!`);
+      setTimeout(() => setCopiedField(""), 1500);
+    } catch {}
+  };
+
+  const fillDemoCredentials = () => {
+    setValue("email", "admin@softx.bd");
+    setValue("password", "softx1234");
+    toast.success("Demo credentials filled!");
+  };
 
   const onSubmit = async (data) => {
     setIsLoading(true);
@@ -148,6 +165,51 @@ const Login = () => {
             )}
           </button>
         </form>
+
+        {/* Demo Credentials Box */}
+        <div className="mt-6 p-4 rounded-xl bg-blue-50/80 border border-blue-200/80 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-blue-900 uppercase tracking-wider">
+              <KeyRound size={14} className="text-blue-600" />
+              <span>Demo Admin Access</span>
+            </div>
+            <button
+              type="button"
+              onClick={fillDemoCredentials}
+              className="text-[11px] font-bold text-blue-600 hover:text-blue-800 hover:underline cursor-pointer"
+            >
+              Auto-fill
+            </button>
+          </div>
+          <div className="space-y-1.5 text-xs">
+            <div className="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-blue-100">
+              <span className="text-slate-500">
+                Email: <code className="font-mono font-semibold text-slate-800">admin@softx.bd</code>
+              </span>
+              <button
+                type="button"
+                onClick={() => copyText("admin@softx.bd", "Email")}
+                className="p-1 text-blue-600 hover:bg-blue-50 rounded cursor-pointer"
+                title="Copy email"
+              >
+                {copiedField === "Email" ? <Check size={14} /> : <Copy size={14} />}
+              </button>
+            </div>
+            <div className="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-blue-100">
+              <span className="text-slate-500">
+                Pass: <code className="font-mono font-semibold text-slate-800">softx1234</code>
+              </span>
+              <button
+                type="button"
+                onClick={() => copyText("softx1234", "Password")}
+                className="p-1 text-blue-600 hover:bg-blue-50 rounded cursor-pointer"
+                title="Copy password"
+              >
+                {copiedField === "Password" ? <Check size={14} /> : <Copy size={14} />}
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
