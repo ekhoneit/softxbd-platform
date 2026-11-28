@@ -5,6 +5,11 @@ export const metadata = {
   title: "SoftXBD | Enterprise E-Commerce Software & Storefront Solutions",
   description:
     "Launch high-converting, blazing-fast e-commerce websites with full admin panel, inventory, POS, courier & analytics. Built by SoftXBD (softx.bd).",
+  icons: {
+    icon: "/softx-favicon.svg",
+    shortcut: "/softx-favicon.svg",
+    apple: "/softx-favicon.svg",
+  },
 };
 
 export default function RootLayout({ children }) {
