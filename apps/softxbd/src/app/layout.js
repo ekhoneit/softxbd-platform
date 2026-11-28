@@ -6,9 +6,9 @@ export const metadata = {
   description:
     "Launch high-converting, blazing-fast e-commerce websites with full admin panel, inventory, POS, courier & analytics. Built by SoftXBD (softx.bd).",
   icons: {
-    icon: "/softx-favicon.svg",
-    shortcut: "/softx-favicon.svg",
-    apple: "/softx-favicon.svg",
+    icon: "/softx-favicon.svg?v=2",
+    shortcut: "/softx-favicon.svg?v=2",
+    apple: "/softx-favicon.svg?v=2",
   },
 };
 
