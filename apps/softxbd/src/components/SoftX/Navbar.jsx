@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X, ArrowUpRight, Layers } from "lucide-react";
+import Image from "next/image";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 
 export default function SoftXNavbar() {
   const [open, setOpen] = useState(false);
@@ -19,18 +20,15 @@ export default function SoftXNavbar() {
     <header className="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shadow-sm shadow-blue-600/20 group-hover:scale-105 transition-transform">
-            <Layers size={18} strokeWidth={2.4} />
-          </div>
-          <div className="leading-none">
-            <span className="text-lg font-extrabold tracking-tight text-slate-900">
-              Soft<span className="text-blue-600">X</span>BD
-            </span>
-            <span className="block text-[10px] font-semibold tracking-wider text-slate-400 uppercase mt-0.5">
-              softx.bd
-            </span>
-          </div>
+        <Link href="/" className="flex items-center group">
+          <Image
+            src="/softx-logo.png"
+            alt="SoftX Easy Software Solution"
+            width={150}
+            height={42}
+            className="h-9 sm:h-10 w-auto object-contain group-hover:opacity-90 transition-opacity"
+            priority
+          />
         </Link>
 
         {/* Desktop Nav */}

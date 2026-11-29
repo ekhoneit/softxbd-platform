@@ -536,14 +536,18 @@ export default function SoftXHomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
             <div>
-              <div className="flex items-center gap-2.5 mb-3">
-                <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center">
-                  <Layers size={16} />
-                </div>
-                <span className="text-lg font-extrabold text-white">
-                  Soft<span className="text-blue-400">X</span>BD
-                </span>
-              </div>
+              <Link
+                href="/"
+                className="inline-flex items-center bg-white rounded-xl px-3.5 py-2 shadow-sm mb-3 hover:opacity-95 transition-opacity"
+              >
+                <Image
+                  src="/softx-logo.png"
+                  alt="SoftX Easy Software Solution"
+                  width={145}
+                  height={40}
+                  className="h-8 w-auto object-contain"
+                />
+              </Link>
               <p className="text-xs text-slate-400 leading-relaxed max-w-xs">
                 {company.tagline}. Specialized in high-speed e-commerce platforms, ERP admin
                 dashboards, and conversion-focused storefronts.
