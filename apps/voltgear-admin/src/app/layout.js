@@ -3,6 +3,7 @@ import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import { PermissionProvider } from "@/context/PermissionProvider";
 import DemoBootstrap from "@/lib/DemoBootstrap";
+import PreviewBridge from "@/lib/PreviewBridge";
 import { handleDemoApi, isDemoMode } from "@/lib/demoApi";
 
 const inter = Inter({
@@ -64,6 +65,7 @@ export default function RootLayout({ children }) {
       >
         <PermissionProvider>
           <DemoBootstrap />
+          <PreviewBridge />
           {children}
           <Toaster
             toastOptions={{

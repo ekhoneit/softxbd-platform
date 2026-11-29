@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import SoftXNavbar from "@/components/SoftX/Navbar";
 import VideoTutorialsSection from "@/components/SoftX/VideoTutorialsSection";
-import LivePreviewFrame from "@/components/SoftX/LivePreviewFrame";
+import LiveDemoPreview from "@/components/SoftX/LiveDemoPreview";
 import demosCatalog from "@/data/demosCatalog.json";
 
 const WRAP = "max-w-[1200px] mx-auto px-5 sm:px-8";
@@ -29,7 +29,6 @@ export default function SoftXHomePage() {
     process.env.NEXT_PUBLIC_VOLTGEAR_FRONTEND_URL || "https://demogear.softx.bd";
   const adminUrl =
     process.env.NEXT_PUBLIC_VOLTGEAR_ADMIN_URL || "https://demogear-admin.softx.bd";
-  const frontendHost = frontendUrl.replace(/^https?:\/\//, "");
   const liveDemo = demos.find((d) => !d.locked);
   const upcomingDemos = demos.filter((d) => d.locked);
   const creds = liveDemo?.demoCredentials;
@@ -70,7 +69,7 @@ export default function SoftXHomePage() {
   const plans = [
     {
       name: "Starter",
-      price: "৳18,000",
+      price: "à§³18,000",
       period: "one-time setup",
       desc: "For new brands opening their first online store.",
       popular: false,
@@ -84,7 +83,7 @@ export default function SoftXHomePage() {
     },
     {
       name: "Growth",
-      price: "৳32,000",
+      price: "à§³32,000",
       period: "one-time setup",
       desc: "For brands scaling with Facebook and TikTok ads.",
       popular: true,
@@ -142,31 +141,12 @@ export default function SoftXHomePage() {
           </div>
 
           {/* Live product frame */}
-          <div className="mt-14 sm:mt-16 rounded-t-[6px] border border-b-0 border-line bg-white overflow-hidden">
-            <div className="h-11 px-4 flex items-center gap-4 border-b border-line">
-              <div className="flex gap-1.5" aria-hidden="true">
-                <span className="w-2.5 h-2.5 rounded-full bg-line" />
-                <span className="w-2.5 h-2.5 rounded-full bg-line" />
-                <span className="w-2.5 h-2.5 rounded-full bg-line" />
-              </div>
-              <a
-                href={frontendUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 max-w-md h-7 px-3 flex items-center rounded-[4px] bg-mist text-[13px] font-plexmono text-muted hover:text-ink truncate"
-              >
-                {frontendHost}
-              </a>
-              {creds && (
-                <p className="hidden md:block ml-auto text-[13px] text-muted">
-                  Admin login{" "}
-                  <span className="font-plexmono text-ink">{creds.email}</span>{" "}
-                  <span className="font-plexmono text-ink">{creds.password}</span>
-                </p>
-              )}
-            </div>
-            <LivePreviewFrame src={frontendUrl} title={`${liveDemo?.brandName || "Demo"} live storefront`} />
-          </div>
+          <LiveDemoPreview
+            frontendUrl={frontendUrl}
+            adminUrl={adminUrl}
+            brandName={liveDemo?.brandName || "Demo"}
+            creds={creds}
+          />
         </div>
       </section>
 
@@ -404,7 +384,7 @@ export default function SoftXHomePage() {
             <a href="#contact" className="hover:text-ink">Contact</a>
           </nav>
           <p className="text-sm text-muted">
-            © {new Date().getFullYear()} SoftX ({company.domain})
+            Â© {new Date().getFullYear()} SoftX ({company.domain})
           </p>
         </div>
       </footer>
