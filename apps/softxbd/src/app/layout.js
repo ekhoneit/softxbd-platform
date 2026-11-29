@@ -23,7 +23,7 @@ export default function RootLayout({ children }) {
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -33,7 +33,7 @@ export default function RootLayout({ children }) {
           toastOptions={{
             duration: 3000,
             style: {
-              borderRadius: "12px",
+              borderRadius: "6px",
               background: "#0F172A",
               color: "#F8FAFC",
               fontSize: "13px",

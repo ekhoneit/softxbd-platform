@@ -37,3 +37,27 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* SoftX marketing site tokens */
+@theme {
+  --color-ink: #0d1526;
+  --color-brand: #0a55f5;
+  --color-brand-dark: #0841c2;
+  --color-mist: #f3f5f8;
+  --color-line: #dde2ea;
+  --color-muted: #576174;
+  --font-plex: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-plexmono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.sx-site :focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-site * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Play, Video, Clock, Film, CheckCircle2 } from "lucide-react";
+import { Play } from "lucide-react";
 import tutorialsData from "@/data/tutorials.json";
 
 function getYouTubeEmbedUrl(url) {
@@ -37,32 +37,21 @@ export default function VideoTutorialsSection() {
   const embedUrl = getYouTubeEmbedUrl(activeVideo?.youtubeUrl);
 
   return (
-    <section
-      id="tutorials"
-      className="py-16 sm:py-20 bg-white border-b border-slate-200/70"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 uppercase tracking-wider">
-              <Video size={15} />
-              VIDEO WALKTHROUGHS
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1.5">
-              How Our E-Commerce & Admin Panel Works
-            </h2>
-          </div>
-          <p className="text-sm text-slate-600 max-w-md">
-            Watch step-by-step YouTube tutorials covering storefront checkout,
-            order & courier management, product creation, and profit-and-loss
-            reporting.
+    <section id="tutorials" className="py-20 sm:py-28 bg-white border-t border-line">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-12">
+          <h2 className="lg:col-span-6 text-[30px] sm:text-[38px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink">
+            See how the store and admin panel work
+          </h2>
+          <p className="lg:col-span-5 lg:col-start-8 text-base text-muted leading-relaxed self-end">
+            Short walkthroughs of checkout, order and courier handling, product
+            uploads, and profit and loss reporting.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left: Main 16:9 YouTube Player */}
-          <div className="lg:col-span-7 bg-slate-950 rounded-3xl overflow-hidden border border-slate-200 shadow-xl shadow-slate-900/10">
-            <div className="relative aspect-video w-full bg-gradient-to-br from-slate-900 via-blue-950 to-slate-950">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div className="lg:col-span-8">
+            <div className="relative aspect-video w-full bg-ink rounded-[6px] overflow-hidden">
               {embedUrl ? (
                 <iframe
                   src={embedUrl}
@@ -72,98 +61,62 @@ export default function VideoTutorialsSection() {
                   className="w-full h-full border-0"
                 />
               ) : (
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
-                  <div className="w-16 h-16 rounded-2xl bg-blue-600/20 border border-blue-400/30 text-blue-400 flex items-center justify-center mb-4">
-                    <Play size={28} className="ml-1" />
+                <div className="absolute inset-0 flex flex-col items-start justify-end p-6 sm:p-10">
+                  <div className="w-12 h-12 rounded-full border border-white/30 text-white flex items-center justify-center mb-5">
+                    <Play size={20} className="ml-0.5" />
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-blue-600/20 border border-blue-400/30 text-blue-300 text-[11px] font-bold uppercase tracking-wider mb-2">
-                    YouTube Tutorial Ready
-                  </span>
-                  <h3 className="text-lg sm:text-xl font-bold text-white max-w-md">
+                  <p className="text-sm text-white/60 mb-1">Video coming soon</p>
+                  <h3 className="text-xl sm:text-2xl font-semibold text-white max-w-lg leading-snug">
                     {activeVideo?.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-md">
-                    Video is being uploaded to YouTube. Once live, it will play
-                    directly here.
-                  </p>
                 </div>
               )}
             </div>
-
-            <div className="p-5 sm:p-6 bg-white border-t border-slate-100">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-[11px] font-bold uppercase tracking-wider">
-                  {activeVideo?.category}
-                </span>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
-                  <Clock size={13} />
-                  {activeVideo?.duration}
-                </span>
-              </div>
-              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                {activeVideo?.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            <div className="pt-5">
+              <p className="text-sm text-muted">
+                {activeVideo?.category} <span className="mx-1.5 text-line">|</span> {activeVideo?.duration}
+              </p>
+              <p className="mt-2 text-base text-ink/80 leading-relaxed max-w-2xl">
                 {activeVideo?.description}
               </p>
             </div>
           </div>
 
-          {/* Right: Tutorial Playlist */}
-          <div className="lg:col-span-5 space-y-3">
+          <ol className="lg:col-span-4 border-t border-line">
             {tutorialsData.map((item, idx) => {
               const isActive = item.id === activeVideo?.id;
-              const hasVideo = Boolean(getYouTubeEmbedUrl(item.youtubeUrl));
               return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveId(item.id)}
-                  className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 ${
-                    isActive
-                      ? "bg-blue-50/90 border-blue-500 shadow-sm shadow-blue-600/10"
-                      : "bg-slate-50/70 border-slate-200 hover:bg-white hover:border-blue-300"
-                  }`}
-                >
-                  <div
-                    className={`w-10 h-10 rounded-xl shrink-0 flex items-center justify-center font-bold text-sm ${
+                <li key={item.id} className="border-b border-line">
+                  <button
+                    type="button"
+                    onClick={() => setActiveId(item.id)}
+                    aria-current={isActive ? "true" : undefined}
+                    className={`w-full text-left py-4 pl-4 pr-2 flex gap-4 border-l-2 transition-colors cursor-pointer ${
                       isActive
-                        ? "bg-blue-600 text-white"
-                        : "bg-white border border-slate-200 text-slate-600"
+                        ? "border-brand bg-mist"
+                        : "border-transparent hover:bg-mist/60"
                     }`}
                   >
-                    {isActive ? <Play size={16} className="ml-0.5" /> : idx + 1}
-                  </div>
-
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <span
-                        className={`text-[10px] font-bold uppercase tracking-wider ${
-                          isActive ? "text-blue-700" : "text-slate-500"
-                        }`}
-                      >
-                        {item.category}
+                    <span
+                      className={`text-sm tabular-nums pt-0.5 ${
+                        isActive ? "text-brand font-semibold" : "text-muted"
+                      }`}
+                    >
+                      {idx + 1}
+                    </span>
+                    <span className="flex-1 min-w-0">
+                      <span className="block text-[15px] font-medium text-ink leading-snug">
+                        {item.title}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400">
-                        {hasVideo ? (
-                          <CheckCircle2 size={12} className="text-emerald-600" />
-                        ) : (
-                          <Film size={12} />
-                        )}
-                        {item.duration}
+                      <span className="block mt-1 text-sm text-muted">
+                        {item.category}, {item.duration}
                       </span>
-                    </div>
-                    <h4 className="text-sm font-bold text-slate-900 leading-snug">
-                      {item.title}
-                    </h4>
-                    <p className="text-xs text-slate-500 mt-1 line-clamp-2">
-                      {item.description}
-                    </p>
-                  </div>
-                </button>
+                    </span>
+                  </button>
+                </li>
               );
             })}
-          </div>
+          </ol>
         </div>
       </div>
     </section>

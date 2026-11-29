@@ -1,26 +1,27 @@
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowRight,
-  Lock,
-  Monitor,
-  ShieldCheck,
-  Sparkles,
+  ArrowUpRight,
+  Check,
   Zap,
   BarChart3,
   Truck,
   LayoutGrid,
-  CheckCircle2,
-  KeyRound,
+  ShieldCheck,
   Layers,
-  Globe,
-  Mail,
-  Phone,
-  MapPin,
 } from "lucide-react";
 import SoftXNavbar from "@/components/SoftX/Navbar";
 import VideoTutorialsSection from "@/components/SoftX/VideoTutorialsSection";
+import LivePreviewFrame from "@/components/SoftX/LivePreviewFrame";
 import demosCatalog from "@/data/demosCatalog.json";
+
+const WRAP = "max-w-[1200px] mx-auto px-5 sm:px-8";
+const H2 =
+  "text-[30px] sm:text-[38px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink";
+const BTN_PRIMARY =
+  "inline-flex items-center justify-center gap-2 h-12 px-5 rounded-[4px] bg-brand hover:bg-brand-dark text-white text-[15px] font-medium transition-colors";
+const BTN_SECONDARY =
+  "inline-flex items-center justify-center gap-2 h-12 px-5 rounded-[4px] border border-ink/20 hover:border-ink bg-white text-ink text-[15px] font-medium transition-colors";
 
 export default function SoftXHomePage() {
   const { demos, company } = demosCatalog;
@@ -29,423 +30,266 @@ export default function SoftXHomePage() {
   const adminUrl =
     process.env.NEXT_PUBLIC_VOLTGEAR_ADMIN_URL || "https://demogear-admin.softx.bd";
   const frontendHost = frontendUrl.replace(/^https?:\/\//, "");
+  const liveDemo = demos.find((d) => !d.locked);
+  const upcomingDemos = demos.filter((d) => d.locked);
+  const creds = liveDemo?.demoCredentials;
 
   const features = [
     {
       icon: Zap,
-      title: "Sub-Second Storefront Speed",
-      desc: "Built on Next.js 16 App Router with Cloudflare Edge caching & instant image delivery for high-converting Facebook Ads.",
+      title: "Fast storefront",
+      desc: "Next.js App Router with Cloudflare edge caching, so pages load quickly for visitors coming from Facebook ads.",
     },
     {
       icon: BarChart3,
-      title: "Meta Pixel + CAPI + GTM",
-      desc: "Server-side Conversion API deduplication, PageView, ViewContent, AddToCart, InitiateCheckout & Purchase out of the box.",
+      title: "Meta Pixel, CAPI and GTM",
+      desc: "Server-side Conversion API with deduplication. PageView, ViewContent, AddToCart, InitiateCheckout and Purchase are tracked from day one.",
     },
     {
       icon: Truck,
-      title: "Steadfast & Pathao Ready",
-      desc: "One-click courier booking, automated consignment tracking, COD reconciliation, and smart duplicate-order guard.",
+      title: "Steadfast and Pathao",
+      desc: "Book couriers in one click, track consignments, reconcile COD payments and catch duplicate orders.",
     },
     {
       icon: LayoutGrid,
-      title: "Landing Page Builder",
-      desc: "Launch dedicated ad landing pages with order bumps, countdown timers, and multi-variant selection in minutes.",
+      title: "Landing page builder",
+      desc: "Build single-product ad pages with order bumps, countdown timers and variant selection.",
     },
     {
       icon: ShieldCheck,
-      title: "Full POS, Inventory & ERP",
-      desc: "Role-based staff permissions, multi-warehouse stock adjustments, P&L accounting, and branded PDF invoices.",
+      title: "POS, inventory and accounts",
+      desc: "Staff roles and permissions, stock across warehouses, profit and loss reports, and branded PDF invoices.",
     },
     {
       icon: Layers,
-      title: "Custom Brand Identity",
-      desc: "Tailored luxury UI, dynamic logos, SEO sitemaps, and custom domain deployment with zero template lock-in.",
+      title: "Your brand, your domain",
+      desc: "Custom design, your own logo and domain, SEO sitemaps. No template lock-in.",
     },
   ];
 
   const plans = [
     {
-      name: "Starter E-Commerce",
+      name: "Starter",
       price: "৳18,000",
-      period: "One-time setup",
-      desc: "Ideal for emerging D2C brands launching their first online store.",
+      period: "one-time setup",
+      desc: "For new brands opening their first online store.",
       popular: false,
       items: [
-        "Complete Next.js Storefront + Admin Panel",
-        "Product, Category & Collection Management",
-        "Cart, COD Checkout & PDF Invoice",
-        "Meta Pixel + GTM Integration",
-        "Cloudflare Speed Setup",
+        "Next.js storefront and admin panel",
+        "Products, categories and collections",
+        "Cart, COD checkout and PDF invoices",
+        "Meta Pixel and GTM",
+        "Cloudflare setup",
       ],
     },
     {
-      name: "Growth Pro Suite",
+      name: "Growth",
       price: "৳32,000",
-      period: "Most popular for Ad scaling",
-      desc: "Full automation for brands scaling aggressively via Facebook & TikTok Ads.",
+      period: "one-time setup",
+      desc: "For brands scaling with Facebook and TikTok ads.",
       popular: true,
       items: [
-        "Everything in Starter E-Commerce",
-        "Meta Conversion API (CAPI) Deduplication",
-        "Steadfast & Pathao Courier Integration",
-        "Dedicated Landing Page Builder + Order Bump",
-        "Full Accounting, POS & P&L Reports",
+        "Everything in Starter",
+        "Meta Conversion API with deduplication",
+        "Steadfast and Pathao integration",
+        "Landing page builder with order bumps",
+        "Accounting, POS and P&L reports",
       ],
     },
     {
-      name: "Enterprise Custom",
+      name: "Enterprise",
       price: "Custom",
-      period: "Tailored architecture",
-      desc: "Bespoke multi-branch, custom ERP integrations, and dedicated SLA support.",
+      period: "quoted per project",
+      desc: "Multi-branch setups, ERP integrations and a support agreement.",
       popular: false,
       items: [
-        "Custom UI/UX Design System",
-        "Multi-Vendor or Multi-Warehouse Sync",
-        "Custom Payment Gateway & ERP APIs",
-        "Priority Engineering Support",
-        "Dedicated Cloud Infrastructure",
+        "Custom design system",
+        "Multi-vendor or multi-warehouse sync",
+        "Custom payment gateway and ERP APIs",
+        "Priority engineering support",
+        "Dedicated cloud infrastructure",
       ],
     },
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="sx-site min-h-screen flex flex-col bg-white text-ink font-plex antialiased">
       <SoftXNavbar />
 
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-blue-50/80 via-white to-slate-50 pt-14 pb-20 sm:pt-20 sm:pb-24 border-b border-slate-200/70">
-        <div className="absolute -top-28 -right-28 w-96 h-96 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/80 border border-blue-200 text-blue-800 text-xs font-bold tracking-wide mb-5">
-                <Sparkles size={13} className="text-blue-600" />
-                <span>SOFTXBD • E-COMMERCE SOFTWARE PLATFORM</span>
-              </div>
-
-              <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-5">
-                High-Converting{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
-                  E-Commerce Platforms
-                </span>{" "}
-                Built to Scale.
-              </h1>
-
-              <p className="text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
-                Launch a blazing-fast storefront paired with an enterprise Admin ERP —
-                complete with inventory, Bento gallery, Meta CAPI, courier booking, and
-                real-time analytics. Test our live interactive sandbox below.
-              </p>
-
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
-                <a
-                  href="#demos"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-lg shadow-blue-600/20 transition-all active:scale-95"
-                >
-                  <span>Explore E-Commerce Demos</span>
-                  <ArrowRight size={16} />
-                </a>
-                <a
-                  href={process.env.NEXT_PUBLIC_VOLTGEAR_ADMIN_URL || "https://demogear-admin.softx.bd"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-sm font-bold shadow-xs transition-all"
-                >
-                  <ShieldCheck size={16} className="text-blue-600" />
-                  <span>Try Admin Panel Live</span>
-                </a>
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs font-semibold text-slate-500">
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 size={14} className="text-blue-600" />
-                  Isolated Browser Sandbox
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 size={14} className="text-blue-600" />
-                  Live Frontend ↔ Admin Sync
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 size={14} className="text-blue-600" />
-                  Production-Grade Stack
-                </span>
-              </div>
-            </div>
-
-            {/* Right Executive Preview Card */}
+      {/* HERO */}
+      <section className="bg-mist border-b border-line">
+        <div className={`${WRAP} pt-16 sm:pt-24`}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+            <h1 className="lg:col-span-7 text-[40px] sm:text-[56px] lg:text-[64px] leading-[1.04] font-semibold tracking-[-0.03em] text-ink">
+              Your online store, and the admin panel that runs it.
+            </h1>
             <div className="lg:col-span-5">
-              <div className="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-900/5 p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-3 h-3 rounded-full bg-rose-400" />
-                    <div className="w-3 h-3 rounded-full bg-amber-400" />
-                    <div className="w-3 h-3 rounded-full bg-emerald-400" />
-                    <a
-                      href={frontendUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="ml-2 text-xs font-mono font-semibold text-blue-600 hover:text-blue-700 hover:underline truncate"
-                    >
-                      {frontendHost}
-                    </a>
-                  </div>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">
-                    LIVE
-                  </span>
-                </div>
-
-                <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 p-5 text-white relative overflow-hidden">
-                  <div className="relative z-10 flex items-center justify-between gap-4">
-                    <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300">
-                        ACTIVE SANDBOX
-                      </span>
-                      <h3 className="text-lg font-extrabold mt-1">VoltGear BD</h3>
-                      <p className="text-xs text-slate-300 mt-1">
-                        Create or delete products in Admin Demo and watch the storefront update instantly.
-                      </p>
-                    </div>
-                    <div className="w-20 h-20 rounded-2xl bg-white/10 border border-white/15 p-2 shrink-0 flex items-center justify-center">
-                      <Image
-                        src="https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp"
-                        alt="VoltGear Preview"
-                        width={72}
-                        height={72}
-                        className="object-contain"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl bg-blue-50/70 border border-blue-100 p-3.5">
-                    <p className="text-[11px] font-bold text-blue-700 uppercase">Demo Admin Login</p>
-                    <p className="text-xs font-mono font-semibold text-slate-800 mt-1">admin@softx.bd</p>
-                    <p className="text-xs font-mono text-slate-600">Pass: softx1234</p>
-                  </div>
-                  <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5">
-                    <p className="text-[11px] font-bold text-slate-500 uppercase">Sync Engine</p>
-                    <p className="text-xs font-bold text-slate-900 mt-1">JSON + LocalStorage</p>
-                    <p className="text-[11px] text-slate-500">Zero shared DB clutter</p>
-                  </div>
-                </div>
+              <p className="text-[17px] text-muted leading-relaxed max-w-md">
+                SoftX builds e-commerce websites for Bangladeshi brands: a fast
+                storefront plus orders, inventory, POS, courier booking and Meta
+                tracking in one admin panel. Try the working demo below.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a href={frontendUrl} target="_blank" rel="noopener noreferrer" className={BTN_PRIMARY}>
+                  Open live store
+                  <ArrowUpRight size={17} />
+                </a>
+                <a href={adminUrl} target="_blank" rel="noopener noreferrer" className={BTN_SECONDARY}>
+                  Try the admin panel
+                </a>
               </div>
             </div>
+          </div>
+
+          {/* Live product frame */}
+          <div className="mt-14 sm:mt-16 rounded-t-[6px] border border-b-0 border-line bg-white overflow-hidden">
+            <div className="h-11 px-4 flex items-center gap-4 border-b border-line">
+              <div className="flex gap-1.5" aria-hidden="true">
+                <span className="w-2.5 h-2.5 rounded-full bg-line" />
+                <span className="w-2.5 h-2.5 rounded-full bg-line" />
+                <span className="w-2.5 h-2.5 rounded-full bg-line" />
+              </div>
+              <a
+                href={frontendUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 max-w-md h-7 px-3 flex items-center rounded-[4px] bg-mist text-[13px] font-plexmono text-muted hover:text-ink truncate"
+              >
+                {frontendHost}
+              </a>
+              {creds && (
+                <p className="hidden md:block ml-auto text-[13px] text-muted">
+                  Admin login{" "}
+                  <span className="font-plexmono text-ink">{creds.email}</span>{" "}
+                  <span className="font-plexmono text-ink">{creds.password}</span>
+                </p>
+              )}
+            </div>
+            <LivePreviewFrame src={frontendUrl} title={`${liveDemo?.brandName || "Demo"} live storefront`} />
           </div>
         </div>
       </section>
 
-      {/* E-COMMERCE WEBSITE DEMO SECTION */}
-      <section id="demos" className="py-16 sm:py-20 bg-white border-b border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 uppercase tracking-wider mb-2">
-              <Monitor size={14} />
-              <span>E-COMMERCE WEBSITE DEMO</span>
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Test Our Storefronts & Admin Panels Live
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 mt-3">
-              Every visitor gets an isolated local sandbox. Add products, test checkout, or manage
-              CMS banners in the Admin Panel without affecting anyone else.
+      {/* SPEC STRIP */}
+      <section className="border-b border-line">
+        <dl className={`${WRAP} grid grid-cols-1 sm:grid-cols-3`}>
+          {[
+            ["Courier", "Steadfast and Pathao booking built in"],
+            ["Tracking", "Meta Pixel, Conversion API and GTM"],
+            ["You get", "Storefront, admin panel, POS and accounts"],
+          ].map(([term, def], i) => (
+            <div
+              key={term}
+              className={`py-6 sm:py-8 ${i > 0 ? "border-t sm:border-t-0 sm:border-l border-line sm:pl-8" : ""}`}
+            >
+              <dt className="text-sm text-muted">{term}</dt>
+              <dd className="mt-1 text-base font-medium text-ink">{def}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* DEMOS */}
+      <section id="demos" className="py-20 sm:py-28">
+        <div className={WRAP}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-12">
+            <h2 className={`lg:col-span-6 ${H2}`}>Try a demo store before you decide</h2>
+            <p className="lg:col-span-5 lg:col-start-8 text-base text-muted leading-relaxed self-end">
+              Each visitor gets a private sandbox in their own browser. Add products,
+              place an order or change banners in the admin panel. Nobody else sees
+              your changes.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
-            {demos.map((demo) => {
-              const isLocked = Boolean(demo.locked);
-              return (
-                <div
-                  key={demo.id}
-                  className={`relative rounded-3xl border transition-all duration-300 flex flex-col justify-between overflow-hidden ${
-                    isLocked
-                      ? "bg-slate-50/90 border-slate-200 opacity-90"
-                      : "bg-white border-blue-200 shadow-lg shadow-blue-900/5 hover:shadow-xl hover:border-blue-400"
-                  }`}
-                >
-                  {/* Top Thumbnail / Live Preview & Lock Status */}
-                  <div className="relative h-56 bg-gradient-to-br from-slate-100 to-blue-50/60 border-b border-slate-100 overflow-hidden">
-                    {!isLocked ? (
-                      <a
-                        href={frontendUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block w-full h-full relative group/preview"
-                        title={`Live preview: ${frontendHost}`}
-                      >
-                        <div className="w-full h-full overflow-hidden bg-white">
-                          <iframe
-                            src={frontendUrl}
-                            title={`${demo.brandName} Live Storefront Preview`}
-                            loading="lazy"
-                            className="w-[1280px] h-[760px] origin-top-left scale-[0.31] sm:scale-[0.32] border-0 pointer-events-none select-none"
-                          />
-                        </div>
-                        <div className="absolute inset-0 bg-slate-900/0 group-hover/preview:bg-slate-900/20 transition-colors flex items-end justify-end p-3">
-                          <span className="opacity-0 group-hover/preview:opacity-100 transition-opacity px-2.5 py-1 rounded-lg bg-slate-900/85 text-white text-[10px] font-bold shadow-sm">
-                            Open {frontendHost} ↗
-                          </span>
-                        </div>
-                      </a>
-                    ) : (
-                      <div className="w-full h-full p-6 flex items-center justify-center">
-                        <Image
-                          src={demo.thumbnail}
-                          alt={demo.name}
-                          width={170}
-                          height={170}
-                          className="object-contain max-h-40 grayscale opacity-45 blur-[1px]"
-                        />
-                      </div>
-                    )}
-
-                    {/* Status Badge */}
-                    <span
-                      className={`absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase ${
-                        isLocked
-                          ? "bg-slate-800/85 text-white"
-                          : "bg-blue-600 text-white shadow-sm"
-                      }`}
-                    >
-                      {demo.badge}
-                    </span>
-
-                    {/* Locked Overlay */}
-                    {isLocked && (
-                      <div className="absolute inset-0 bg-slate-900/20 backdrop-blur-[2px] flex flex-col items-center justify-center text-center p-4">
-                        <div className="w-12 h-12 rounded-2xl bg-white/95 text-slate-800 shadow-md flex items-center justify-center mb-2">
-                          <Lock size={22} />
-                        </div>
-                        <span className="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold">
-                          Locked • Coming Soon
-                        </span>
-                      </div>
-                    )}
+          {liveDemo && (
+            <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 border-t-2 border-ink pt-8">
+              <div className="lg:col-span-5">
+                <p className="text-sm text-brand font-medium">Live now</p>
+                <h3 className="mt-2 text-2xl font-semibold tracking-[-0.01em] text-ink">
+                  {liveDemo.name}
+                </h3>
+                <p className="mt-1 text-sm text-muted">
+                  {liveDemo.brandName}, {liveDemo.category.toLowerCase()}
+                </p>
+                <p className="mt-4 text-base text-ink/80 leading-relaxed">{liveDemo.description}</p>
+              </div>
+              <div className="lg:col-span-6 lg:col-start-7">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
+                  {liveDemo.highlights.map((h) => (
+                    <li key={h} className="flex gap-2.5 text-[15px] text-ink">
+                      <Check size={18} className="text-brand shrink-0 mt-0.5" />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+                {creds && (
+                  <div className="mt-7 px-4 py-3 rounded-[4px] bg-mist text-sm text-muted">
+                    Admin login:{" "}
+                    <span className="font-plexmono text-ink">{creds.email}</span>
+                    {" / "}
+                    <span className="font-plexmono text-ink">{creds.password}</span>
                   </div>
-
-                  {/* Card Body */}
-                  <div className="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600">
-                          {demo.category}
-                        </span>
-                        <span className="text-xs font-semibold text-slate-400">
-                          {demo.brandName}
-                        </span>
-                      </div>
-
-                      <h3 className="text-xl font-extrabold text-slate-900 mb-2">
-                        {demo.name}
-                      </h3>
-
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                        {demo.description}
-                      </p>
-
-                      <div className="flex flex-wrap gap-1.5 mb-5">
-                        {demo.highlights.map((tag) => (
-                          <span
-                            key={tag}
-                            className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      {!isLocked && demo.demoCredentials && (
-                        <div className="mb-5 p-3 rounded-xl bg-blue-50/80 border border-blue-100 flex items-center gap-2.5 text-xs">
-                          <KeyRound size={15} className="text-blue-600 shrink-0" />
-                          <div className="text-slate-700">
-                            <span className="font-bold">Admin:</span>{" "}
-                            <code className="font-mono text-blue-800">{demo.demoCredentials.email}</code>{" "}
-                            /{" "}
-                            <code className="font-mono text-blue-800">{demo.demoCredentials.password}</code>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Action Buttons */}
-                    {isLocked ? (
-                      <div className="grid grid-cols-2 gap-2.5">
-                        <button
-                          disabled
-                          className="py-2.5 px-3 rounded-xl bg-slate-200 text-slate-500 text-xs font-bold flex items-center justify-center gap-1.5 cursor-not-allowed"
-                        >
-                          <Lock size={13} />
-                          <span>Frontend Demo</span>
-                        </button>
-                        <button
-                          disabled
-                          className="py-2.5 px-3 rounded-xl bg-slate-200 text-slate-500 text-xs font-bold flex items-center justify-center gap-1.5 cursor-not-allowed"
-                        >
-                          <Lock size={13} />
-                          <span>Admin Panel</span>
-                        </button>
-                      </div>
-                    ) : (
-                      <div className="grid grid-cols-2 gap-2.5">
-                        <a
-                          href={process.env.NEXT_PUBLIC_VOLTGEAR_FRONTEND_URL || "https://demogear.softx.bd"}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm shadow-blue-600/20 transition-all active:scale-95"
-                        >
-                          <Globe size={14} />
-                          <span>Frontend Demo</span>
-                        </a>
-                        <a
-                          href={process.env.NEXT_PUBLIC_VOLTGEAR_ADMIN_URL || "https://demogear-admin.softx.bd"}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95"
-                        >
-                          <ShieldCheck size={14} />
-                          <span>Admin Panel Demo</span>
-                        </a>
-                      </div>
-                    )}
-                  </div>
+                )}
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a href={frontendUrl} target="_blank" rel="noopener noreferrer" className={BTN_PRIMARY}>
+                    Open storefront
+                    <ArrowUpRight size={17} />
+                  </a>
+                  <a href={adminUrl} target="_blank" rel="noopener noreferrer" className={BTN_SECONDARY}>
+                    Open admin panel
+                    <ArrowUpRight size={17} />
+                  </a>
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            </article>
+          )}
+
+          {upcomingDemos.length > 0 && (
+            <div className="mt-16">
+              <h3 className="text-base font-semibold text-ink mb-4">Coming next</h3>
+              <ul className="border-t border-line">
+                {upcomingDemos.map((demo) => (
+                  <li
+                    key={demo.id}
+                    className="py-5 border-b border-line grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-10"
+                  >
+                    <div className="md:col-span-4">
+                      <p className="text-[17px] font-medium text-ink">{demo.name}</p>
+                      <p className="text-sm text-muted mt-0.5">{demo.category}</p>
+                    </div>
+                    <p className="md:col-span-6 text-[15px] text-muted leading-relaxed">
+                      {demo.description}
+                    </p>
+                    <p className="md:col-span-2 md:text-right text-sm text-muted">In progress</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* YOUTUBE VIDEO TUTORIALS */}
       <VideoTutorialsSection />
 
-      {/* PLATFORM FEATURES */}
-      <section id="features" className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold text-blue-600 uppercase tracking-wider">
-              ENGINEERED FOR GROWTH
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-2">
-              Everything You Need to Run a Modern Brand
-            </h2>
+      {/* FEATURES */}
+      <section id="features" className="py-20 sm:py-28 bg-mist border-t border-line">
+        <div className={WRAP}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-12">
+            <h2 className={`lg:col-span-6 ${H2}`}>What comes with every store</h2>
+            <p className="lg:col-span-5 lg:col-start-8 text-base text-muted leading-relaxed self-end">
+              The parts a brand selling through ads actually needs, set up and
+              connected before launch.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10">
             {features.map((f) => {
               const Icon = f.icon;
               return (
-                <div
-                  key={f.title}
-                  className="bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-blue-300 shadow-2xs hover:shadow-md transition-all"
-                >
-                  <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
-                    <Icon size={20} />
-                  </div>
-                  <h3 className="text-base font-extrabold text-slate-900 mb-2">{f.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{f.desc}</p>
+                <div key={f.title} className="py-7 border-t border-line">
+                  <Icon size={22} strokeWidth={1.75} className="text-brand" />
+                  <h3 className="mt-4 text-lg font-semibold text-ink">{f.title}</h3>
+                  <p className="mt-2 text-[15px] text-muted leading-relaxed">{f.desc}</p>
                 </div>
               );
             })}
@@ -454,76 +298,49 @@ export default function SoftXHomePage() {
       </section>
 
       {/* PRICING */}
-      <section id="pricing" className="py-16 sm:py-20 bg-white border-b border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold text-blue-600 uppercase tracking-wider">
-              TRANSPARENT PACKAGES
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-2">
-              Launch Ready in Days, Not Months
-            </h2>
+      <section id="pricing" className="py-20 sm:py-28 border-t border-line">
+        <div className={WRAP}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-12">
+            <h2 className={`lg:col-span-6 ${H2}`}>Pricing</h2>
+            <p className="lg:col-span-5 lg:col-start-8 text-base text-muted leading-relaxed self-end">
+              One-time setup fee. Most stores are ready to launch within days.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {plans.map((plan) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 border border-line rounded-[6px] overflow-hidden">
+            {plans.map((plan, i) => (
               <div
                 key={plan.name}
-                className={`rounded-3xl p-7 border flex flex-col justify-between ${
-                  plan.popular
-                    ? "bg-slate-900 text-white border-slate-900 shadow-xl"
-                    : "bg-slate-50/70 text-slate-900 border-slate-200"
+                className={`flex flex-col p-7 sm:p-8 ${i > 0 ? "border-t md:border-t-0 md:border-l border-line" : ""} ${
+                  plan.popular ? "bg-white shadow-[inset_0_3px_0_var(--color-brand)]" : "bg-white"
                 }`}
               >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-lg font-extrabold">{plan.name}</h3>
-                    {plan.popular && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-bold uppercase">
-                        Recommended
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex items-baseline gap-2 mb-2">
-                    <span className="text-3xl font-black">{plan.price}</span>
-                    <span
-                      className={`text-xs font-medium ${
-                        plan.popular ? "text-slate-400" : "text-slate-500"
-                      }`}
-                    >
-                      {plan.period}
-                    </span>
-                  </div>
-                  <p
-                    className={`text-xs leading-relaxed mb-6 ${
-                      plan.popular ? "text-slate-300" : "text-slate-600"
-                    }`}
-                  >
-                    {plan.desc}
-                  </p>
-
-                  <ul className="space-y-2.5 mb-8">
-                    {plan.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm">
-                        <CheckCircle2
-                          size={16}
-                          className={plan.popular ? "text-blue-400 shrink-0 mt-0.5" : "text-blue-600 shrink-0 mt-0.5"}
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="text-lg font-semibold text-ink">{plan.name}</h3>
+                  {plan.popular && (
+                    <span className="text-sm font-medium text-brand">Recommended</span>
+                  )}
                 </div>
+                <p className="mt-1 text-[15px] text-muted">{plan.desc}</p>
+                <p className="mt-6 text-[40px] leading-none font-semibold tracking-[-0.02em] text-ink">
+                  {plan.price}
+                </p>
+                <p className="mt-2 text-sm text-muted">{plan.period}</p>
+
+                <ul className="mt-7 pt-6 border-t border-line space-y-3 flex-1">
+                  {plan.items.map((item) => (
+                    <li key={item} className="flex gap-2.5 text-[15px] text-ink">
+                      <Check size={18} className="text-brand shrink-0 mt-0.5" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
 
                 <a
                   href="#contact"
-                  className={`w-full py-3 rounded-xl text-center text-xs font-bold transition-all ${
-                    plan.popular
-                      ? "bg-blue-600 hover:bg-blue-500 text-white"
-                      : "bg-white hover:bg-blue-50 text-slate-900 border border-slate-200"
-                  }`}
+                  className={`mt-8 ${plan.popular ? BTN_PRIMARY : BTN_SECONDARY} w-full`}
                 >
-                  Get Started with SoftXBD
+                  {plan.price === "Custom" ? "Ask for a quote" : `Choose ${plan.name}`}
                 </a>
               </div>
             ))}
@@ -531,87 +348,64 @@ export default function SoftXHomePage() {
         </div>
       </section>
 
-      {/* FOOTER / CONTACT */}
-      <footer id="contact" className="bg-slate-950 text-slate-300 py-12 mt-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
-            <div>
-              <Link
-                href="/"
-                className="inline-flex items-center bg-white rounded-xl px-3.5 py-2 shadow-sm mb-3 hover:opacity-95 transition-opacity"
-              >
-                <Image
-                  src="/softx-logo.png"
-                  alt="SoftX Easy Software Solution"
-                  width={145}
-                  height={40}
-                  className="h-8 w-auto object-contain"
-                />
-              </Link>
-              <p className="text-xs text-slate-400 leading-relaxed max-w-xs">
-                {company.tagline}. Specialized in high-speed e-commerce platforms, ERP admin
-                dashboards, and conversion-focused storefronts.
-              </p>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-3">
-                Live Sandbox Links
-              </h4>
-              <ul className="space-y-2 text-xs">
-                <li>
-                  <a
-                    href={frontendUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-blue-400 transition-colors"
-                  >
-                    Gadget & Gear — Frontend Demo
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={adminUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-blue-400 transition-colors"
-                  >
-                    Gadget & Gear — Admin Panel Demo
-                  </a>
-                </li>
-                <li>
-                  <a href="#pricing" className="hover:text-blue-400 transition-colors">
-                    Packages & Pricing
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-3">
-                Contact SoftXBD
-              </h4>
-              <ul className="space-y-2 text-xs text-slate-400">
-                <li className="flex items-center gap-2">
-                  <Mail size={14} className="text-blue-400" />
-                  <span>{company.email}</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Phone size={14} className="text-blue-400" />
-                  <span>{company.phone}</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <MapPin size={14} className="text-blue-400" />
-                  <span>{company.location}</span>
-                </li>
-              </ul>
-            </div>
+      {/* CONTACT */}
+      <section id="contact" className="bg-ink text-white">
+        <div className={`${WRAP} py-20 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10`}>
+          <div className="lg:col-span-6">
+            <h2 className="text-[30px] sm:text-[38px] leading-[1.15] font-semibold tracking-[-0.02em]">
+              Tell us about your store
+            </h2>
+            <p className="mt-4 text-base text-white/70 leading-relaxed max-w-md">
+              Send us what you sell and how you get orders today. We will reply
+              with a plan and a timeline.
+            </p>
           </div>
+          <dl className="lg:col-span-5 lg:col-start-8 divide-y divide-white/15 border-y border-white/15">
+            <div className="py-4 flex justify-between gap-6">
+              <dt className="text-white/60">Email</dt>
+              <dd>
+                <a href={`mailto:${company.email}`} className="hover:underline underline-offset-4">
+                  {company.email}
+                </a>
+              </dd>
+            </div>
+            <div className="py-4 flex justify-between gap-6">
+              <dt className="text-white/60">Phone</dt>
+              <dd>
+                <a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`} className="hover:underline underline-offset-4">
+                  {company.phone}
+                </a>
+              </dd>
+            </div>
+            <div className="py-4 flex justify-between gap-6">
+              <dt className="text-white/60">Office</dt>
+              <dd>{company.location}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-            <p>© {new Date().getFullYear()} SoftXBD ({company.domain}). All rights reserved.</p>
-            <p>Crafted with precision by SoftXBD Engineering</p>
-          </div>
+      {/* FOOTER */}
+      <footer className="mt-auto bg-white border-t border-line">
+        <div className={`${WRAP} py-10 flex flex-col md:flex-row md:items-center justify-between gap-6`}>
+          <Link href="/" className="shrink-0">
+            <Image
+              src="/softx-logo.png"
+              alt="SoftX Easy Software Solution"
+              width={145}
+              height={40}
+              className="h-8 w-auto object-contain"
+            />
+          </Link>
+          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted" aria-label="Footer">
+            <a href={frontendUrl} target="_blank" rel="noopener noreferrer" className="hover:text-ink">Demo store</a>
+            <a href={adminUrl} target="_blank" rel="noopener noreferrer" className="hover:text-ink">Demo admin panel</a>
+            <a href="#pricing" className="hover:text-ink">Pricing</a>
+            <a href="#contact" className="hover:text-ink">Contact</a>
+          </nav>
+          <p className="text-sm text-muted">
+            © {new Date().getFullYear()} SoftX ({company.domain})
+          </p>
         </div>
       </footer>
     </div>
