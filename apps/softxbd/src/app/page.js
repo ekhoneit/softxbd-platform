@@ -69,7 +69,7 @@ export default function SoftXHomePage() {
   const plans = [
     {
       name: "Starter",
-      price: "à§³18,000",
+      price: "৳18,000",
       period: "one-time setup",
       desc: "For new brands opening their first online store.",
       popular: false,
@@ -83,7 +83,7 @@ export default function SoftXHomePage() {
     },
     {
       name: "Growth",
-      price: "à§³32,000",
+      price: "৳32,000",
       period: "one-time setup",
       desc: "For brands scaling with Facebook and TikTok ads.",
       popular: true,
@@ -384,7 +384,7 @@ export default function SoftXHomePage() {
             <a href="#contact" className="hover:text-ink">Contact</a>
           </nav>
           <p className="text-sm text-muted">
-            Â© {new Date().getFullYear()} SoftX ({company.domain})
+            © {new Date().getFullYear()} SoftX ({company.domain})
           </p>
         </div>
       </footer>
