@@ -3,6 +3,7 @@ import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import { PermissionProvider } from "@/context/PermissionProvider";
 import DemoBootstrap from "@/lib/DemoBootstrap";
+import SWRPersist from "@/lib/SWRPersist";
 import PreviewBridge from "@/lib/PreviewBridge";
 import { handleDemoApi, isDemoMode } from "@/lib/demoApi";
 
@@ -65,6 +66,7 @@ export default function RootLayout({ children }) {
       >
         <PermissionProvider>
           <DemoBootstrap />
+          <SWRPersist />
           <PreviewBridge />
           {children}
           <Toaster

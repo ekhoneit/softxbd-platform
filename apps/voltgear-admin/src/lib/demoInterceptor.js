@@ -25,6 +25,8 @@ export function installDemoInterceptor() {
     try {
       const u = new URL(urlStr, window.location.origin);
       if (u.pathname.startsWith("/api/")) return true;
+      // NEXT_PUBLIC_API_URL not set on the demo host gives "/undefined/api/..."
+      if (u.origin === window.location.origin && u.pathname.includes("/api/")) return true;
     } catch {}
     return false;
   };
@@ -41,8 +43,9 @@ export function installDemoInterceptor() {
         } catch {}
       }
       const data = await handleDemoApi(urlStr, { method, body });
+      // demoExtras marks rejected actions (e.g. courier lock) with __status like the real API
       return new Response(JSON.stringify(data), {
-        status: 200,
+        status: (data && data.__status) || 200,
         headers: { "Content-Type": "application/json" },
       });
     }

@@ -1,6 +1,8 @@
 import demoSeed from "./demoSeed.json";
+import { enrichDemoSeed, handleDemoExtras } from "./demoExtras";
 
-export const DEMO_STORAGE_KEY = "voltgear_demo_db_v3";
+// v4: packaging / courier pipeline / returns / follow-ups / full account heads
+export const DEMO_STORAGE_KEY = "voltgear_demo_db_v4";
 
 export function isDemoMode() {
   return (
@@ -10,7 +12,7 @@ export function isDemoMode() {
 }
 
 function cloneSeed() {
-  return JSON.parse(JSON.stringify(demoSeed));
+  return enrichDemoSeed(JSON.parse(JSON.stringify(demoSeed)));
 }
 
 export function getDemoDb() {
@@ -405,8 +407,14 @@ export async function handleDemoApi(rawUrl, options = {}) {
     pathname = parsed.pathname;
     searchParams = parsed.searchParams;
   } catch {}
+  // "/undefined/api/x" (no API URL configured on the demo host) -> "/api/x"
+  const apiAt = pathname.indexOf("/api/");
+  if (apiAt > 0) pathname = pathname.slice(apiAt);
 
   const db = getDemoDb();
+
+  const extra = handleDemoExtras({ pathname, method, body, searchParams, db, save: saveDemoDb });
+  if (extra !== undefined) return extra;
 
   if (pathname === "/api/admin-auth/login" && method === "POST") {
     const email = body.email || "admin@softx.bd";

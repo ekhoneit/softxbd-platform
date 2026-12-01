@@ -43,6 +43,8 @@ function SteadfastManagementContent() {
     });
     const [balance, setBalance] = useState(null);
     const [loadingBalance, setLoadingBalance] = useState(false);
+    // null = checking, true = live API reachable, false = not configured / unreachable
+    const [apiConnected, setApiConnected] = useState(null);
     const [loadingShipments, setLoadingShipments] = useState(true);
     const [bulkSyncing, setBulkSyncing] = useState(false);
     const [actionLoadingId, setActionLoadingId] = useState(null);
@@ -74,11 +76,16 @@ function SteadfastManagementContent() {
             setLoadingBalance(true);
             const res = await apiClient("/api/shipments/balance?courier=STEADFAST");
             const data = res.data || res;
-            if (data?.balance !== undefined) {
+            if (data?.configured === false) {
+                setApiConnected(false);
+                setBalance(null);
+            } else if (data?.balance !== undefined && data?.balance !== null) {
                 setBalance(data.balance);
+                setApiConnected(true);
             }
         } catch (error) {
-            console.error("Failed to fetch Steadfast balance:", error);
+            setApiConnected(false);
+            console.warn("Steadfast balance unavailable:", error?.message || error);
         } finally {
             setLoadingBalance(false);
         }
@@ -314,10 +321,21 @@ function SteadfastManagementContent() {
                                 <h1 className="text-2xl font-bold text-slate-800">
                                     Steadfast Courier Shipments
                                 </h1>
-                                <span className="text-xs font-semibold px-2.5 py-0.5 bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-full flex items-center gap-1">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                    Live API Connected
-                                </span>
+                                {apiConnected === true ? (
+                                    <span className="text-xs font-semibold px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-md flex items-center gap-1">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                        Live API Connected
+                                    </span>
+                                ) : apiConnected === false ? (
+                                    <span title="Add STEADFAST_API_KEY and STEADFAST_SECRET_KEY to the server .env" className="text-xs font-semibold px-2 py-0.5 bg-amber-50 text-amber-700 border border-amber-200 rounded-md flex items-center gap-1">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                        API Not Configured
+                                    </span>
+                                ) : (
+                                    <span className="text-xs font-semibold px-2 py-0.5 bg-slate-50 text-slate-500 border border-slate-200 rounded-md">
+                                        Checking…
+                                    </span>
+                                )}
                             </div>
                             <p className="text-xs text-slate-500">
                                 Dedicated Steadfast parcel dispatching, tracking synchronization, and inventory return controls

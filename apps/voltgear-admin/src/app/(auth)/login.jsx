@@ -9,6 +9,7 @@ import toast from "react-hot-toast";
 import brandLogo from "../../../public/voltgear-logo.svg";
 import Image from "next/image";
 import { login } from "@/lib/auth-helpers";
+import { isDemoMode } from "@/lib/demoApi";
 import { FaSpinner } from "react-icons/fa";
 
 const Login = () => {
@@ -63,12 +64,12 @@ const Login = () => {
   };
 
   const inputClass =
-    "w-full px-4 py-2.5 border border-gray-200 rounded-xl bg-white text-sm md:text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30 focus:border-[#2563EB] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-[#102D50]";
+    "w-full px-4 py-2.5 border border-gray-200 rounded-xl bg-white text-sm md:text-base placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed text-[#102D50]";
   const errorClass = "mt-1.5 text-xs text-red-500 font-medium";
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F5F7FA] p-4">
-      <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-[0_8px_30px_rgb(16,45,80,0.08)] border border-gray-100">
+    <div className="min-h-screen flex items-center justify-center bg-background p-4">
+      <div className="w-full max-w-md bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-slate-200">
         <div className="flex flex-col items-center justify-center mb-8 space-y-4">
           <div className="flex justify-center items-center w-full">
             <Image
@@ -144,7 +145,7 @@ const Login = () => {
           <div className="flex items-center justify-end">
             <Link
               href="/forgot-password"
-              className="text-xs font-medium text-[#2563EB] hover:text-[#1D4ED8] hover:underline transition-colors"
+              className="text-xs font-medium text-primary hover:text-primary-hover hover:underline transition-colors"
             >
               Forgot password?
             </Link>
@@ -153,7 +154,7 @@ const Login = () => {
           <button
             type="submit"
             disabled={isLoading}
-            className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white w-full cursor-pointer font-semibold py-3 px-4 rounded-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-md shadow-[#2563EB]/20 hover:shadow-lg hover:shadow-[#2563EB]/30"
+            className="bg-primary hover:bg-primary-hover text-white w-full cursor-pointer font-semibold py-3 px-4 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {isLoading ? (
               <>
@@ -166,7 +167,8 @@ const Login = () => {
           </button>
         </form>
 
-        {/* Demo Credentials Box */}
+        {/* Demo Credentials Box — seminar demo only, never on a client store */}
+        {isDemoMode() && (
         <div className="mt-6 p-4 rounded-xl bg-blue-50/80 border border-blue-200/80 space-y-2.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-xs font-bold text-blue-900 uppercase tracking-wider">
@@ -210,6 +212,7 @@ const Login = () => {
             </div>
           </div>
         </div>
+        )}
       </div>
     </div>
   );
