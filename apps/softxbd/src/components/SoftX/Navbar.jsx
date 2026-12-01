@@ -13,7 +13,8 @@ export default function SoftXNavbar() {
     process.env.NEXT_PUBLIC_VOLTGEAR_ADMIN_URL || "https://demogear-admin.softx.bd";
 
   const navLinks = [
-    { label: "Demos", href: "#demos" },
+    { label: "Live demo", href: "#demos" },
+    { label: "Why SoftX", href: "#why" },
     { label: "Tutorials", href: "#tutorials" },
     { label: "Features", href: "#features" },
     { label: "Pricing", href: "#pricing" },

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import {
-  ArrowUpRight,
+  ArrowRight,
   Check,
   Zap,
   BarChart3,
@@ -9,6 +9,12 @@ import {
   LayoutGrid,
   ShieldCheck,
   Layers,
+  Store,
+  ClipboardList,
+  PhoneCall,
+  Wallet,
+  MapPin,
+  LifeBuoy,
 } from "lucide-react";
 import SoftXNavbar from "@/components/SoftX/Navbar";
 import VideoTutorialsSection from "@/components/SoftX/VideoTutorialsSection";
@@ -29,9 +35,6 @@ export default function SoftXHomePage() {
     process.env.NEXT_PUBLIC_VOLTGEAR_FRONTEND_URL || "https://demogear.softx.bd";
   const adminUrl =
     process.env.NEXT_PUBLIC_VOLTGEAR_ADMIN_URL || "https://demogear-admin.softx.bd";
-  const liveDemo = demos.find((d) => !d.locked);
-  const upcomingDemos = demos.filter((d) => d.locked);
-  const creds = liveDemo?.demoCredentials;
 
   const features = [
     {
@@ -116,37 +119,87 @@ export default function SoftXHomePage() {
       <SoftXNavbar />
 
       {/* HERO */}
-      <section className="bg-mist border-b border-line">
-        <div className={`${WRAP} pt-16 sm:pt-24`}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
-            <h1 className="lg:col-span-7 text-[40px] sm:text-[56px] lg:text-[64px] leading-[1.04] font-semibold tracking-[-0.03em] text-ink">
-              Your online store, and the admin panel that runs it.
+      <section className="relative bg-mist border-b border-line overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.55]"
+          style={{
+            backgroundImage:
+              "linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+            maskImage: "radial-gradient(ellipse at 70% 20%, black 10%, transparent 70%)",
+            WebkitMaskImage: "radial-gradient(ellipse at 70% 20%, black 10%, transparent 70%)",
+          }}
+        />
+        <div className={`${WRAP} relative py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center`}>
+          <div className="lg:col-span-7">
+            <p className="inline-flex items-center gap-2 h-8 px-3 rounded-[4px] bg-white border border-line text-[13px] text-ink">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand" aria-hidden="true" />
+              E-commerce websites for Bangladeshi brands
+            </p>
+            <h1 className="mt-6 text-[40px] sm:text-[54px] lg:text-[60px] leading-[1.05] font-semibold tracking-[-0.03em] text-ink">
+              Stop taking orders in the inbox.{" "}
+              <span className="text-brand">Sell from your own website.</span>
             </h1>
-            <div className="lg:col-span-5">
-              <p className="text-[17px] text-muted leading-relaxed max-w-md">
-                SoftX builds e-commerce websites for Bangladeshi brands: a fast
-                storefront plus orders, inventory, POS, courier booking and Meta
-                tracking in one admin panel. Try the working demo below.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a href={frontendUrl} target="_blank" rel="noopener noreferrer" className={BTN_PRIMARY}>
-                  Open live store
-                  <ArrowUpRight size={17} />
-                </a>
-                <a href={adminUrl} target="_blank" rel="noopener noreferrer" className={BTN_SECONDARY}>
-                  Try the admin panel
-                </a>
-              </div>
+            <p className="mt-6 text-[17px] sm:text-[18px] text-muted leading-relaxed max-w-xl">
+              We build your online store and the admin panel that runs your whole
+              business: orders, packaging, Steadfast and Pathao booking, follow-up
+              calls, stock and profit. Set up for Facebook ads from day one.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#contact" className={BTN_PRIMARY}>
+                Get your website
+                <ArrowRight size={17} />
+              </a>
+              <a href="#demos" className={BTN_SECONDARY}>
+                See a live store
+              </a>
             </div>
+            <ul className="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 max-w-xl">
+              {[
+                "Your own domain and brand",
+                "Cash on delivery checkout",
+                "Steadfast and Pathao built in",
+                "Meta Pixel, Conversion API and GTM",
+              ].map((t) => (
+                <li key={t} className="flex gap-2 text-[15px] text-ink">
+                  <Check size={18} className="text-brand shrink-0 mt-0.5" aria-hidden="true" />
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Live product frame */}
-          <LiveDemoPreview
-            frontendUrl={frontendUrl}
-            adminUrl={adminUrl}
-            brandName={liveDemo?.brandName || "Demo"}
-            creds={creds}
-          />
+          {/* What you get: one store, one back office */}
+          <div className="lg:col-span-5">
+            <div className="rounded-[6px] border border-line bg-white shadow-[0_24px_48px_-28px_rgba(13,21,38,0.35)]">
+              <div className="px-5 py-4 border-b border-line flex items-center justify-between">
+                <p className="text-sm font-semibold text-ink">What you get</p>
+                <span className="text-[12px] text-muted">One setup, ready to sell</span>
+              </div>
+              <ol className="divide-y divide-line">
+                {[
+                  [Store, "Online store", "Product pages, collections, cart and COD checkout on your domain."],
+                  [ClipboardList, "Order management", "Confirm, pack and ship. Courier status updates by itself."],
+                  [PhoneCall, "Follow-up calls", "Failed checkouts and pending orders in one call list."],
+                  [Wallet, "Accounts and profit", "Expenses, salaries, returns and a real profit and loss."],
+                ].map(([Icon, title, desc], i) => (
+                  <li key={title} className="px-5 py-4 flex gap-4">
+                    <span className="w-9 h-9 shrink-0 rounded-[4px] bg-brand/10 text-brand flex items-center justify-center">
+                      <Icon size={18} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="text-[15px] font-semibold text-ink">
+                        <span className="text-muted font-normal mr-1.5">{String(i + 1).padStart(2, "0")}</span>
+                        {title}
+                      </p>
+                      <p className="mt-0.5 text-[14px] text-muted leading-relaxed">{desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -169,83 +222,79 @@ export default function SoftXHomePage() {
         </dl>
       </section>
 
-      {/* DEMOS */}
-      <section id="demos" className="py-20 sm:py-28">
+      {/* LIVE DEMO */}
+      <section id="demos" className="py-20 sm:py-24 scroll-mt-16">
         <div className={WRAP}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-12">
-            <h2 className={`lg:col-span-6 ${H2}`}>Try a demo store before you decide</h2>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-10">
+            <h2 className={`lg:col-span-6 ${H2}`}>See a store we built, working live</h2>
             <p className="lg:col-span-5 lg:col-start-8 text-base text-muted leading-relaxed self-end">
-              Each visitor gets a private sandbox in their own browser. Add products,
-              place an order or change banners in the admin panel. Nobody else sees
-              your changes.
+              This is not a screenshot. Switch between the storefront your customers
+              see and the admin panel your team uses. More demo stores are on the way.
             </p>
           </div>
+          <LiveDemoPreview demos={demos} frontendUrl={frontendUrl} adminUrl={adminUrl} />
+        </div>
+      </section>
 
-          {liveDemo && (
-            <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 border-t-2 border-ink pt-8">
-              <div className="lg:col-span-5">
-                <p className="text-sm text-brand font-medium">Live now</p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-[-0.01em] text-ink">
-                  {liveDemo.name}
-                </h3>
-                <p className="mt-1 text-sm text-muted">
-                  {liveDemo.brandName}, {liveDemo.category.toLowerCase()}
-                </p>
-                <p className="mt-4 text-base text-ink/80 leading-relaxed">{liveDemo.description}</p>
-              </div>
-              <div className="lg:col-span-6 lg:col-start-7">
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
-                  {liveDemo.highlights.map((h) => (
-                    <li key={h} className="flex gap-2.5 text-[15px] text-ink">
-                      <Check size={18} className="text-brand shrink-0 mt-0.5" />
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-                {creds && (
-                  <div className="mt-7 px-4 py-3 rounded-[4px] bg-mist text-sm text-muted">
-                    Admin login:{" "}
-                    <span className="font-plexmono text-ink">{creds.email}</span>
-                    {" / "}
-                    <span className="font-plexmono text-ink">{creds.password}</span>
-                  </div>
-                )}
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <a href={frontendUrl} target="_blank" rel="noopener noreferrer" className={BTN_PRIMARY}>
-                    Open storefront
-                    <ArrowUpRight size={17} />
-                  </a>
-                  <a href={adminUrl} target="_blank" rel="noopener noreferrer" className={BTN_SECONDARY}>
-                    Open admin panel
-                    <ArrowUpRight size={17} />
-                  </a>
-                </div>
-              </div>
-            </article>
-          )}
-
-          {upcomingDemos.length > 0 && (
-            <div className="mt-16">
-              <h3 className="text-base font-semibold text-ink mb-4">Coming next</h3>
-              <ul className="border-t border-line">
-                {upcomingDemos.map((demo) => (
-                  <li
-                    key={demo.id}
-                    className="py-5 border-b border-line grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-10"
-                  >
-                    <div className="md:col-span-4">
-                      <p className="text-[17px] font-medium text-ink">{demo.name}</p>
-                      <p className="text-sm text-muted mt-0.5">{demo.category}</p>
-                    </div>
-                    <p className="md:col-span-6 text-[15px] text-muted leading-relaxed">
-                      {demo.description}
-                    </p>
-                    <p className="md:col-span-2 md:text-right text-sm text-muted">In progress</p>
-                  </li>
-                ))}
-              </ul>
+      {/* WHY SOFTX */}
+      <section id="why" className="py-20 sm:py-28 bg-ink text-white scroll-mt-16">
+        <div className={WRAP}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-5">
+              <p className="text-sm font-medium text-[#8fb3ff]">Why we built SoftX</p>
+              <h2 className="mt-3 text-[30px] sm:text-[38px] leading-[1.15] font-semibold tracking-[-0.02em]">
+                Bangladeshi brands deserve better than inbox orders and spreadsheets.
+              </h2>
+              <p className="mt-5 text-base text-white/70 leading-relaxed">
+                Most online sellers here run on a Facebook page, a notebook and a
+                courier app. Orders get lost, the same customer is called twice and
+                nobody knows the real profit after returns. Our goal is simple: give
+                every growing brand its own website and one place to run the business,
+                built the way Bangladesh actually sells.
+              </p>
             </div>
-          )}
+            <div className="lg:col-span-6 lg:col-start-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8">
+              {[
+                [MapPin, "Made for how Bangladesh sells", "Cash on delivery, 01-numbers, Steadfast and Pathao, Dhaka and outside-Dhaka delivery charges."],
+                [Layers, "Everything in one panel", "Orders, packaging, courier, follow-up calls, stock and accounts. No more five different apps."],
+                [BarChart3, "Ads you can measure", "Meta Pixel and Conversion API send every purchase, so your ad budget goes to what works."],
+                [LifeBuoy, "We stay after launch", "Video tutorials, staff training and support, so your team runs the store with confidence."],
+              ].map(([Icon, title, desc]) => (
+                <div key={title} className="py-6 border-t border-white/15">
+                  <Icon size={22} strokeWidth={1.75} className="text-[#8fb3ff]" aria-hidden="true" />
+                  <h3 className="mt-3 text-lg font-semibold">{title}</h3>
+                  <p className="mt-2 text-[15px] text-white/65 leading-relaxed">{desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* HOW WE WORK */}
+      <section className="py-20 sm:py-24 border-b border-line">
+        <div className={WRAP}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-12">
+            <h2 className={`lg:col-span-6 ${H2}`}>From first call to first order</h2>
+            <p className="lg:col-span-5 lg:col-start-8 text-base text-muted leading-relaxed self-end">
+              You focus on products and ads. We handle the website, the setup and
+              training your team.
+            </p>
+          </div>
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8">
+            {[
+              ["Tell us about your business", "What you sell, how orders come in today and which courier you use."],
+              ["We set up your store", "Your logo, colours, domain, products, courier and Meta tracking."],
+              ["Train your team", "Staff roles for orders, packaging and calls, with video guides."],
+              ["Launch and grow", "Run ads to your own site and see orders, returns and profit in one place."],
+            ].map(([title, desc], i) => (
+              <li key={title} className="py-7 border-t-2 border-ink">
+                <p className="text-sm font-plexmono text-brand">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-3 text-lg font-semibold text-ink">{title}</h3>
+                <p className="mt-2 text-[15px] text-muted leading-relaxed">{desc}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

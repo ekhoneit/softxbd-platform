@@ -14,16 +14,16 @@
       "name": "Gadget & Gear E-Commerce",
       "brandName": "VoltGear BD",
       "category": "Electronics & Tech",
-      "description": "High-converting tech & electronics storefront with live inventory, curated collections, Bento gallery, cart & checkout, plus full Admin ERP.",
+      "description": "Electronics store with collections, cart and COD checkout, plus the full admin panel: orders, packaging, courier booking, follow-up calls and accounts.",
       "locked": false,
       "badge": "LIVE INTERACTIVE DEMO",
       "accent": "blue",
       "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
       "highlights": [
-        "LocalStorage Real-Time Sync",
-        "Frontend + Admin Panel",
-        "Bento Gallery & Collections",
-        "Instant Order & Invoice Flow"
+        "Storefront and admin panel",
+        "Steadfast and Pathao courier flow",
+        "Packaging and follow-up queue",
+        "Invoices, stock and profit & loss"
       ],
       "demoCredentials": {
         "email": "admin@softx.bd",
