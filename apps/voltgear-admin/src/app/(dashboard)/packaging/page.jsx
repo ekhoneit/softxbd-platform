@@ -15,6 +15,8 @@ import { getProductThumbnail } from "@/utils/productImage";
 import { clientPDFGenerator, printPDFBlob } from "@/lib/invoicePDF";
 import DispatchModal from "@/components/modal/CourierModal/DispatchModal";
 import { normalizeOrderStatus, isOrderWithCourier } from "@/app/(dashboard)/online-order/page";
+import { courierStatusInfo, courierName } from "@/lib/courierStatuses";
+import { getSettlement } from "@/components/modal/OrderModal/CourierSettlementPanel";
 
 // Packaging starts at Confirmed. Team moves orders Confirmed → Packing → Ready to Ship,
 // then submits to a courier. Everything after that is driven by the courier API.
@@ -26,8 +28,19 @@ const TABS = [
   { value: "Shipped", label: "In Transit", hint: "On the way to the customer · auto-updated", auto: true },
   { value: "Hold", label: "On Hold", hint: "Held by courier · auto-updated", auto: true },
   { value: "Delivered", label: "Delivered", hint: "Delivered · auto-updated", auto: true },
+  { value: "PartialDelivered", label: "Partial Delivered", hint: "Courier marked partial: customer kept some items, or paid only the delivery fee · auto-updated", auto: true },
   { value: "Returned", label: "Returned", hint: "Came back from courier — check & restock", auto: true },
+  { value: "CourierCancelled", label: "Courier Cancelled", hint: "Courier could not deliver (customer refused or unreachable) — parcel is coming back · auto-updated", auto: true },
 ];
+
+// Which packaging tab an order belongs to. Courier outcomes follow the
+// courier's own status so the team sees exactly what Steadfast / Pathao show.
+const tabOf = (o) => {
+  const s = normalizeOrderStatus(o.status);
+  if (o.shipment?.status === "PartialDelivered") return "PartialDelivered";
+  if (s === "Cancelled" && o.shipment) return "CourierCancelled";
+  return s;
+};
 const TAB_VALUES = new Set(TABS.map((t) => t.value));
 
 const STATUS_STYLE = {
@@ -39,6 +52,8 @@ const STATUS_STYLE = {
   Hold: "bg-orange-50 text-orange-700 border-orange-200",
   Delivered: "bg-emerald-50 text-emerald-700 border-emerald-200",
   Returned: "bg-rose-50 text-rose-700 border-rose-200",
+  PartialDelivered: "bg-teal-50 text-teal-700 border-teal-200",
+  CourierCancelled: "bg-rose-50 text-rose-700 border-rose-200",
 };
 const STATUS_LABEL = Object.fromEntries(TABS.map((t) => [t.value, t.label]));
 
@@ -101,7 +116,7 @@ function PackagingContent() {
   const counts = useMemo(() => {
     const c = {};
     for (const o of orders) {
-      const s = normalizeOrderStatus(o.status);
+      const s = tabOf(o);
       c[s] = (c[s] || 0) + 1;
     }
     return c;
@@ -110,7 +125,7 @@ function PackagingContent() {
   const tabOrders = useMemo(() => {
     const term = search.trim().toLowerCase();
     return orders
-      .filter((o) => normalizeOrderStatus(o.status) === activeTab)
+      .filter((o) => tabOf(o) === activeTab)
       .filter((o) => !term || [o.orderNumber, o.customer?.fullName, o.customer?.phone, o.shippingAddress?.phoneNumber, o.shipment?.trackingCode]
         .some((f) => f && String(f).toLowerCase().includes(term)))
       // Oldest first for the packing queue (first in, first out)
@@ -228,28 +243,37 @@ function PackagingContent() {
       </div>
 
       <div className="bg-white rounded-lg border border-slate-200">
-        {/* Tabs */}
-        <div className="overflow-x-auto hide-scrollbar border-b border-slate-200 px-2 sm:px-3">
-          <div className="flex items-center gap-1 min-w-max">
-            {TABS.map((t) => {
-              const active = t.value === activeTab;
-              return (
-                <button
-                  key={t.value}
-                  ref={active ? activeTabRef : undefined}
-                  type="button"
-                  onClick={() => switchTab(t.value)}
-                  className={`-mb-px flex items-center gap-1.5 px-3 py-3 text-[13px] font-medium whitespace-nowrap border-b-2 transition-colors ${active ? "border-primary text-primary" : "border-transparent text-slate-500 hover:text-slate-800"}`}
-                >
-                  {t.auto && <Lock className="w-3 h-3 opacity-60" />}
-                  {t.label}
-                  <span className={`min-w-[20px] px-1.5 rounded text-[11px] font-semibold tabular-nums ${active ? "bg-primary text-white" : "bg-slate-100 text-slate-600"}`}>
-                    {firstLoad ? "·" : counts[t.value] || 0}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+        {/* Tabs: row 1 = packing work, row 2 = courier stages (auto from the courier API).
+            Two wrapping rows so every tab stays visible on small screens. */}
+        <div className="border-b border-slate-200 px-2 sm:px-3 py-2 space-y-1.5">
+          {[
+            { title: "Packing", tabs: TABS.filter((t) => !t.auto) },
+            { title: "Courier (auto)", tabs: TABS.filter((t) => t.auto) },
+          ].map((group) => (
+            <div key={group.title} className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+              <span className="shrink-0 sm:w-24 px-1 whitespace-nowrap text-[10px] font-semibold uppercase tracking-wider text-slate-400">{group.title}</span>
+              <div className="flex flex-wrap items-center gap-1">
+                {group.tabs.map((t) => {
+                  const active = t.value === activeTab;
+                  return (
+                    <button
+                      key={t.value}
+                      ref={active ? activeTabRef : undefined}
+                      type="button"
+                      onClick={() => switchTab(t.value)}
+                      className={`flex items-center gap-1.5 px-2.5 h-8 rounded-md text-[13px] font-medium whitespace-nowrap border transition-colors ${active ? "border-primary bg-primary/5 text-primary" : "border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900"}`}
+                    >
+                      {t.auto && <Lock className="w-3 h-3 opacity-60" />}
+                      {t.label}
+                      <span className={`min-w-[20px] px-1.5 rounded text-[11px] font-semibold tabular-nums ${active ? "bg-primary text-white" : "bg-slate-100 text-slate-600"}`}>
+                        {firstLoad ? "·" : counts[t.value] || 0}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* Toolbar */}
@@ -320,7 +344,7 @@ function PackagingContent() {
             </div>
             <ul className="divide-y divide-slate-100">
               {tabOrders.map((o) => {
-                const st = normalizeOrderStatus(o.status);
+                const st = tabOf(o);
                 const isBusy = busy.has(o.id);
                 const items = o.orderItems || [];
                 const totalQty = items.reduce((s, i) => s + Number(i.quantity || 0), 0);
@@ -341,6 +365,14 @@ function PackagingContent() {
                           {isOrderWithCourier(o) && <Lock className="w-3 h-3 opacity-70" />}
                           {STATUS_LABEL[st] || st}
                         </span>
+                        {o.shipment && (() => {
+                          const info = courierStatusInfo(o.shipment.courier, o.shipment.courierStatus || o.shipment.status);
+                          return (
+                            <span title={`${courierName(o.shipment.courier)} status`} className={`flex w-fit items-center gap-1 mt-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold ${info.className}`}>
+                              {courierName(o.shipment.courier)}: {info.label}
+                            </span>
+                          );
+                        })()}
                       </div>
                     </div>
 
@@ -427,8 +459,14 @@ function PackagingContent() {
                         <div className="text-right text-[11px] text-slate-500">
                           <div className="font-semibold text-slate-700">{o.shipment.courier === "PATHAO" ? "Pathao" : "Steadfast"}</div>
                           <div className="font-mono">{o.shipment.trackingCode || o.shipment.consignmentId}</div>
-                          {o.shipment.courierStatus && <div className="mt-0.5">Courier: {o.shipment.courierStatus}</div>}
-                          {st === "Returned" && <div className="mt-1 inline-flex items-center gap-1 text-rose-700"><RotateCcw className="w-3 h-3" /> Check items & restock</div>}
+                          {(() => {
+                            const settle = getSettlement(o.shipment);
+                            const note = settle?.outcome === "PAID_RETURN" ? `Paid return · ৳${Number(settle.collectedAmount || 0).toLocaleString()}`
+                              : settle?.outcome === "PARTIAL" ? `Collected ৳${Number(settle.collectedAmount || 0).toLocaleString()}`
+                              : settle?.outcome === "UNPAID_RETURN" ? "Unpaid return" : "";
+                            return note ? <div className="mt-0.5 text-slate-600">{note}</div> : null;
+                          })()}
+                          {["Returned", "PartialDelivered", "CourierCancelled"].includes(st) && <div className="mt-1 inline-flex items-center gap-1 text-rose-700"><RotateCcw className="w-3 h-3" /> Check items & restock</div>}
                         </div>
                       )}
 

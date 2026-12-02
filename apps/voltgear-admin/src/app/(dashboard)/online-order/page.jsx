@@ -24,6 +24,7 @@ import * as XLSX from 'xlsx';
 import { usePermission } from "@/context/PermissionProvider";
 import { clientPDFGenerator, getInvoiceNumber, printPDFBlob } from "@/lib/invoicePDF";
 import { getSettlement } from "@/components/modal/OrderModal/CourierSettlementPanel";
+import { courierStatusInfo } from "@/lib/courierStatuses";
 
 const RECORDS_PER_PAGE = 20;
 
@@ -1267,7 +1268,7 @@ const Order = () => {
 
         if (hasPermission('order.status_update')) {
             items.push({
-                label: 'Update Order Status',
+                label: 'Manage Order / Add Products',
                 icon: <Pencil size={14} className="text-secound" />,
                 onClick: () => openManageModal(order)
             });
@@ -2335,19 +2336,18 @@ const Order = () => {
                                                                 {item.shipment.trackingCode || item.shipment.consignmentId || item.shipment.status}
                                                             </span>
 
-                                                            {item.shipment.status && (
-                                                                <span
-                                                                    title={item.shipment.courierStatus ? `Courier: ${item.shipment.courierStatus}` : undefined}
-                                                                    className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold border ${
-                                                                        item.shipment.status === "Delivered" ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                                                                        : ["Returned", "Cancelled"].includes(item.shipment.status) ? "bg-rose-50 text-rose-700 border-rose-200"
-                                                                        : item.shipment.status === "Hold" ? "bg-amber-50 text-amber-700 border-amber-200"
-                                                                        : "bg-sky-50 text-sky-700 border-sky-200"
-                                                                    }`}
-                                                                >
-                                                                    {String(item.shipment.status).replace(/([a-z])([A-Z])/g, "$1 $2")}
-                                                                </span>
-                                                            )}
+                                                            {(item.shipment.courierStatus || item.shipment.status) && (() => {
+                                                                // the courier's own wording (same as the Steadfast / Pathao panel)
+                                                                const info = courierStatusInfo(item.shipment.courier, item.shipment.courierStatus || item.shipment.status);
+                                                                return (
+                                                                    <span
+                                                                        title={`System stage: ${String(item.shipment.status || "").replace(/([a-z])([A-Z])/g, "$1 $2")}`}
+                                                                        className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold border ${info.className}`}
+                                                                    >
+                                                                        {info.label}
+                                                                    </span>
+                                                                );
+                                                            })()}
 
                                                             {(() => {
                                                                 const st = getSettlement(item.shipment);

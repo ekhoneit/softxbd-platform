@@ -92,6 +92,7 @@ export function enrichDemoSeed(db) {
     db.orders = db.orders || [];
     db.customers = db.customers || [];
     rebaseDates(db, now);
+    db.storeSettings = { insideDhakaDeliveryCharge: 80, outsideDhakaDeliveryCharge: 150, ...(db.storeSettings || {}) };
 
     // ---- customers + orders that show every pipeline stage ----
     const template = db.orders.find((o) => (o.items || o.orderItems || []).length) || db.orders[0];
@@ -533,6 +534,69 @@ export function handleDemoExtras({ pathname, method, body, searchParams, db, sav
         const limit = Number(searchParams.get("limit")) || 20;
         const page = Number(searchParams.get("page")) || 1;
         return { customers: list.slice((page - 1) * limit, page * limit), pagination: { currentPage: page, limit, totalItems: list.length, totalPages: Math.max(1, Math.ceil(list.length / limit)) } };
+    }
+
+    // ---- upsell: add products to an order (same rules as the real server) ----
+    const addItems = pathname.match(/^\/api\/order\/(\d+)\/add-items$/);
+    if (addItems && method === "POST") {
+        const order = db.orders.find((o) => String(o.id) === addItems[1]);
+        if (!order) return { success: false, __status: 404, message: "Order not found" };
+        const allowed = ["Pending", "Confirmed", "Processing", "ReadyToShip", "Hold", "ShipLater", "PreOrder"];
+        if (WITH_COURIER(order) || !allowed.includes(order.status)) {
+            return { success: false, __status: 409, message: "Products can only be added before the parcel is submitted to the courier." };
+        }
+        const items = Array.isArray(body.items) ? body.items : [];
+        if (!items.length) return { success: false, __status: 400, message: "Add at least one product" };
+        const lines = [];
+        for (const it of items) {
+            const product = (db.products || []).find((p) => Number(p.id) === Number(it.productId));
+            const qty = parseInt(it.quantity);
+            if (!product || !(qty >= 1)) return { success: false, __status: 400, message: "Each product needs a valid quantity (1 or more)" };
+            const variant = it.productVariantId ? (product.productVariants || []).find((v) => Number(v.id) === Number(it.productVariantId)) : null;
+            const unitPrice = it.unitPrice != null && it.unitPrice !== "" ? num(it.unitPrice) : num(variant?.price ?? product.price);
+            lines.push({ product, variant, qty, unitPrice, total: Math.round(unitPrice * qty * 100) / 100 });
+        }
+        const added = lines.reduce((s, l) => s + l.total, 0);
+        const oldShip = num(order.shippingCost ?? order.deliveryCharge);
+        const newShip = body.shippingCost != null && body.shippingCost !== "" ? num(body.shippingCost) : oldShip;
+        order.orderItems = order.orderItems || order.items || [];
+        for (const l of lines) {
+            if (l.variant) l.variant.quantity = num(l.variant.quantity) - l.qty;
+            else l.product.quantity = num(l.product.quantity) - l.qty;
+            order.orderItems.push({
+                id: Date.now() + Math.floor(Math.random() * 1000),
+                orderId: order.id,
+                productId: l.product.id,
+                productVariantId: l.variant?.id || null,
+                productName: l.product.productName,
+                sku: l.variant?.sku || l.product.sku,
+                quantity: l.qty,
+                unitPrice: l.unitPrice,
+                price: l.unitPrice,
+                lineTotal: l.total,
+                total: l.total,
+                image: Array.isArray(l.product.images) ? l.product.images[0] : null,
+                product: { id: l.product.id, productName: l.product.productName, slug: l.product.slug, sku: l.product.sku, images: l.product.images, price: l.product.price },
+                productVariant: l.variant || null,
+            });
+        }
+        order.items = order.orderItems;
+        order.totalAmount = num(order.totalAmount) + added;
+        order.subtotal = order.subTotal = num(order.subtotal ?? order.subTotal) + added;
+        order.shippingCost = order.deliveryCharge = newShip;
+        order.grandTotal = num(order.grandTotal || order.totalAmount) + added + (newShip - oldShip);
+        order.dueAmount = Math.max(0, order.grandTotal - num(order.paidAmount));
+        const agent = "SoftXBD Admin";
+        const noteLine = `[Upsell by ${agent}] +৳${added}: ${lines.map((l) => `${l.product.productName} × ${l.qty}`).join(", ")}`;
+        order.note = order.note ? `${order.note}\n${noteLine}` : noteLine;
+        order.updatedAt = new Date().toISOString();
+        for (const task of (db.followUps || []).filter((t) => Number(t.orderId) === Number(order.id))) {
+            task.totalAmount = order.grandTotal;
+            task.cartItems = [...(task.cartItems || []), ...lines.map((l) => ({ productId: l.product.id, productName: l.product.productName, quantity: l.qty, price: l.unitPrice, upsell: true }))];
+            task.logs = [{ id: Date.now(), disposition: "Upsell Added", note: noteLine, agentName: agent, createdAt: order.updatedAt }, ...(task.logs || [])];
+        }
+        save(db);
+        return { success: true, message: `Added ${lines.length} product${lines.length > 1 ? "s" : ""} to the order`, data: order };
     }
 
     // ---- orders: courier lock like the real server ----

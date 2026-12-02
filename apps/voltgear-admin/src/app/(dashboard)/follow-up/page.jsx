@@ -6,6 +6,8 @@ import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { useFollowUps } from "@/hooks/useFollowUps";
 import { usePermission } from "@/context/PermissionProvider";
 import { ProtectedRoute } from "@/ProtectedRoute/ProtectedRoute";
+import { useStoreSetting } from "@/hooks/useStoreSetting";
+import OrderUpsellPanel from "@/components/modal/OrderModal/OrderUpsellPanel";
 import toast from "react-hot-toast";
 import {
   PhoneCall,
@@ -84,6 +86,9 @@ function FollowUpContent() {
   const searchParams = useSearchParams();
   const { hasPermission, user } = usePermission();
   const agentDisplayName = user?.name || user?.email || "Agent";
+  // store name for messages and exports (Branding settings)
+  const { settings: storeSettings } = useStoreSetting();
+  const storeName = storeSettings?.siteTitle || "our store";
   const canLog = hasPermission("follow_up.log");
   const canConvert = hasPermission("follow_up.convert");
   const canCancel =
@@ -102,6 +107,7 @@ function FollowUpContent() {
     convertOrder,
     cancelOrder,
     syncFollowUps,
+    mutate: mutateFollowUps,
   } = useFollowUps();
 
   const [syncing, setSyncing] = useState(false);
@@ -198,7 +204,7 @@ function FollowUpContent() {
       setExportingExcel(true);
       const ExcelJS = (await import("exceljs")).default;
       const workbook = new ExcelJS.Workbook();
-      workbook.creator = "VoltGear BD Admin";
+      workbook.creator = `${storeName} Admin`;
       workbook.created = new Date();
 
       const sheetName =
@@ -259,7 +265,7 @@ function FollowUpContent() {
         const items = Array.isArray(task.cartItems) ? task.cartItems : [];
         const productText =
           items.map((i) => `${i.productName || "Product"} x${i.quantity || 1}`).join(", ") ||
-          "Gadget Order";
+          "Order";
         const bucketMeta = EXCEL_BUCKET_COLORS[task.bucket] || {
           fill: "FFF1F5F9",
           font: "FF334155",
@@ -349,7 +355,7 @@ function FollowUpContent() {
       const link = document.createElement("a");
       const dateStr = new Date().toISOString().slice(0, 10);
       link.href = url;
-      link.download = `VoltGear_FollowUps_${activeBucket}_${dateStr}.xlsx`;
+      link.download = `${storeName.replace(/[^A-Za-z0-9]+/g, "_")}_FollowUps_${activeBucket}_${dateStr}.xlsx`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -469,7 +475,7 @@ function FollowUpContent() {
       Array.isArray(task.cartItems) && task.cartItems[0]?.productName
         ? task.cartItems[0].productName
         : "আপনার পছন্দের প্রোডাক্ট";
-    const msg = `আসসালামু আলাইকুম ${task.customerName}, আপনি VoltGear BD ওয়েবসাইটে "${firstProd}" অর্ডার করতে চেয়েছিলেন। অর্ডারটি কনফার্ম করতে বা কোনো তথ্য জানতে চাইলে রিপ্লাই করুন—আমরা স্পেশাল ডেলিভারি সাপোর্ট দিচ্ছি!`;
+    const msg = `আসসালামু আলাইকুম ${task.customerName}, আপনি ${storeName} ওয়েবসাইটে "${firstProd}" অর্ডার করতে চেয়েছিলেন। অর্ডারটি কনফার্ম করতে বা কোনো তথ্য জানতে চাইলে রিপ্লাই করুন—আমরা স্পেশাল ডেলিভারি সাপোর্ট দিচ্ছি!`;
     return `https://wa.me/${bdPhone}?text=${encodeURIComponent(msg)}`;
   };
 
@@ -779,7 +785,7 @@ function FollowUpContent() {
                       {/* Order / Cart Details */}
                       <td className="py-3 px-4 min-w-[210px] max-w-[260px]">
                         <div className="font-semibold text-gray-800 truncate">
-                          {items[0]?.productName || "Gadget Order"}
+                          {items[0]?.productName || "Order"}
                           {items.length > 1 ? ` (+${items.length - 1} more)` : ""}
                         </div>
                         <div className="font-bold text-gray-900 mt-0.5 whitespace-nowrap">
@@ -938,7 +944,7 @@ function FollowUpContent() {
                     type="button"
                     onClick={() => {
                       navigator.clipboard?.writeText(
-                        `Use coupon VOLT10 for 10% OFF at VoltGear BD!`
+                        `Use coupon VOLT10 for 10% OFF at ${storeName}!`
                       );
                       toast.success("Coupon reminder copied for SMS!");
                     }}
@@ -980,6 +986,21 @@ function FollowUpContent() {
                   </div>
                 )}
               </div>
+
+              {/* Upsell: add more products to the customer's order during the call */}
+              {selectedTask.orderId && (
+                <OrderUpsellPanel
+                  key={selectedTask.orderId}
+                  orderId={selectedTask.orderId}
+                  compact
+                  onAdded={(order) => {
+                    if (order?.grandTotal !== undefined) {
+                      setSelectedTask((cur) => (cur ? { ...cur, totalAmount: Number(order.grandTotal) } : cur));
+                    }
+                    mutateFollowUps?.();
+                  }}
+                />
+              )}
 
               {/* 2. Call Log & Disposition */}
               {canLog && (

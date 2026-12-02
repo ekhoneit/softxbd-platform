@@ -6,6 +6,7 @@ import BaseModal from "../BaseModal";
 import { apiClient } from "@/lib/apiClient";
 import toast from "react-hot-toast";
 import CourierSettlementPanel from "./CourierSettlementPanel";
+import OrderUpsellPanel from "./OrderUpsellPanel";
 
 import { ORDER_STATUS_OPTIONS, normalizeOrderStatus, formatOrderStatusDisplay, isOrderWithCourier, COURIER_ONLY_STATUSES, getManualStatusOptions } from "@/app/(dashboard)/online-order/page";
 
@@ -115,7 +116,7 @@ const OrderManageModal = ({ isOpen, onClose, order, onSuccess }) => {
         <BaseModal
             isOpen={isOpen}
             onClose={handleClose}
-            title="Update Order Status"
+            title="Manage Order"
             size="md"
         >
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
@@ -145,6 +146,9 @@ const OrderManageModal = ({ isOpen, onClose, order, onSuccess }) => {
                         </div>
                     </div>
                 </div>
+
+                {/* Upsell: add more products while the order is still with us */}
+                <OrderUpsellPanel order={order} onAdded={() => onSuccess()} />
 
                 {/* What the courier paid (returns with / without delivery fee) */}
                 <CourierSettlementPanel order={order} onSaved={() => { onSuccess(); onClose(); }} />
