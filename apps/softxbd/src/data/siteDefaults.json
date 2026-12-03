@@ -364,8 +364,8 @@
       ]
     },
     {
-      "name": "CreativeBox HRMS",
-      "client": "CreativeBox",
+      "name": "HRMS Core Pro",
+      "client": "",
       "category": "HRMS সফটওয়্যার",
       "url": "https://app.creativeboxbd.com",
       "image": "https://res.cloudinary.com/ec9wdbgm/image/upload/v1796283393/softxbd/works/l8djrbjnzdkdsosvcogp.jpg",
@@ -403,11 +403,6 @@
       "name": "Aurelle Jewellery",
       "image": "",
       "url": "https://aurellejewellery.online"
-    },
-    {
-      "name": "CreativeBox",
-      "image": "",
-      "url": "https://app.creativeboxbd.com"
     }
   ]
 }
