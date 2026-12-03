@@ -171,7 +171,7 @@ export default function AdminShell({ user, counts, children }) {
             </div>
           </div>
         </header>
-        <main className="px-4 sm:px-6 lg:px-8 py-6 lg:py-8 max-w-[1280px]">{children}</main>
+        <main className="px-4 sm:px-6 lg:px-8 2xl:px-10 py-6 lg:py-8 w-full max-w-[1680px] mx-auto">{children}</main>
       </div>
     </div>
   );

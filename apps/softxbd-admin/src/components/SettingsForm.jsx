@@ -62,7 +62,7 @@ export default function SettingsForm({ initial }) {
 
   return (
     <div>
-      <div className="sticky top-16 z-20 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3 mb-5 bg-bg/90 backdrop-blur border-b border-line flex flex-wrap items-center justify-between gap-3">
+      <div className="sticky top-16 z-20 -mx-4 sm:-mx-6 lg:-mx-8 2xl:-mx-10 px-4 sm:px-6 lg:px-8 2xl:px-10 py-3 mb-5 bg-bg/90 backdrop-blur border-b border-line flex flex-wrap items-center justify-between gap-3">
         <div className="flex gap-1 rounded-md border border-line bg-surface p-1" role="tablist">
           {[
             ["copy", "Page text"],
