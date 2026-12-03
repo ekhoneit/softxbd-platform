@@ -67,25 +67,25 @@ export async function generateMetadata() {
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: "VoltGear BD | 100% Pure Organic & Herbal Care in Bangladesh",
+      default: "VoltGear BD | Authentic Gadgets & Electronics in Bangladesh",
       template: "%s | VoltGear BD",
     },
     description:
-      "VoltGear BD is Bangladesh's trusted herbal & ayurvedic destination. Shop 100% authentic natural health supplements, sugar care, organic food, dietary nutrition & herbal wellness solutions with cash on delivery and fast nationwide shipping.",
+      "VoltGear BD sells 100% authentic gadgets and electronics in Bangladesh: earbuds, headphones, smartwatches, smart speakers, laptops and chargers, with cash on delivery and fast nationwide shipping.",
     keywords: [
       "voltgear bd",
       "voltgear bd",
       "demogear.softx.bd",
       "voltgear bd online shop",
-      "herbal products in bangladesh",
-      "ayurvedic medicine bangladesh",
-      "diabetes sugar care herbal",
-      "dia 3 herbal care",
-      "natural supplements bd",
-      "organic food bangladesh",
-      "herbal wellness online bd",
-      "pure herbal shop bangladesh",
-      "cash on delivery herbal products",
+      "gadgets in bangladesh",
+      "electronics shop bangladesh",
+      "earbuds price in bangladesh",
+      "smartwatch price in bd",
+      "smart speakers bangladesh",
+      "laptops in bangladesh",
+      "chargers and power banks bd",
+      "authentic gadgets bd",
+      "cash on delivery gadgets",
       "fast delivery bangladesh",
     ],
     authors: [{ name: "VoltGear BD", url: SITE_URL }],
@@ -111,23 +111,23 @@ export async function generateMetadata() {
       locale: "en_BD",
       url: SITE_URL,
       siteName: "VoltGear BD",
-      title: "VoltGear BD | 100% Pure Organic & Herbal Care in Bangladesh",
+      title: "VoltGear BD | Authentic Gadgets & Electronics in Bangladesh",
       description:
-        "Discover 100% authentic herbal wellness products, natural health supplements, diabetes care, and organic nutrition with express nationwide delivery across Bangladesh.",
+        "Shop authentic earbuds, smartwatches, smart speakers, laptops and chargers with official warranty, cash on delivery and fast delivery across Bangladesh.",
       images: [
         {
           url: "/voltgear-logo.svg",
           width: 1200,
           height: 630,
-          alt: "VoltGear BD - Pure Herbal & Natural Wellness in Bangladesh",
+          alt: "VoltGear BD - Authentic Gadgets & Electronics in Bangladesh",
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: "VoltGear BD | 100% Pure Organic & Herbal Care in Bangladesh",
+      title: "VoltGear BD | Authentic Gadgets & Electronics in Bangladesh",
       description:
-        "Discover 100% authentic herbal wellness products, natural health supplements, diabetes care, and organic nutrition with express nationwide delivery across Bangladesh.",
+        "Shop authentic earbuds, smartwatches, smart speakers, laptops and chargers with official warranty, cash on delivery and fast delivery across Bangladesh.",
       images: ["/voltgear-logo.svg"],
     },
     icons: {
@@ -163,9 +163,9 @@ export default async function RootLayout({ children }) {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
-        name: "VoltGear BD | 100% Pure Organic & Herbal Care in Bangladesh",
+        name: "VoltGear BD | Authentic Gadgets & Electronics in Bangladesh",
         description:
-          "VoltGear BD is Bangladesh's trusted herbal & ayurvedic destination offering 100% authentic natural health supplements, diabetes care, and organic food with fast delivery nationwide.",
+          "VoltGear BD sells 100% authentic gadgets and electronics with official warranty, cash on delivery and fast delivery across Bangladesh.",
         potentialAction: {
           "@type": "SearchAction",
           target: `${SITE_URL}/search?q={search_term_string}`,

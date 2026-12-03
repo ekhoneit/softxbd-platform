@@ -37,12 +37,12 @@ export default async function NotFound() {
 
     // Default fallback categories if database returns empty
     const displayCategories = categories.length > 0 ? categories : [
-        { id: 1, name: "Diabetes Care" },
-        { id: 2, name: "Natural Supplement" },
-        { id: 3, name: "Healthy Foods" },
-        { id: 4, name: "Immunity Booster" },
-        { id: 5, name: "Herbal Remedies" },
-        { id: 6, name: "Daily Wellness" }
+        { id: 1, name: "Earbuds & Headphones" },
+        { id: 2, name: "Smartwatches & Bands" },
+        { id: 3, name: "Smart Speakers" },
+        { id: 4, name: "Laptops & Ultrabooks" },
+        { id: 5, name: "Chargers & Power" },
+        { id: 6, name: "Mobile Accessories" }
     ];
 
     return (
