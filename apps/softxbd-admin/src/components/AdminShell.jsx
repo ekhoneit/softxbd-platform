@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  LayoutDashboard, Type, LayoutGrid, Tag, MonitorPlay, PlayCircle, Star, Inbox, Users, UserCog,
+  LayoutDashboard, Type, LayoutGrid, Tag, MonitorPlay, PlayCircle, Star, Inbox, Users, UserCog, Briefcase, Building2,
   LogOut, ExternalLink, Menu, X,
 } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
@@ -20,6 +20,8 @@ const NAV = [
       { href: "/blocks", label: "Homepage blocks", icon: LayoutGrid },
       { href: "/pricing", label: "Pricing", icon: Tag },
       { href: "/demos", label: "Demo websites", icon: MonitorPlay },
+      { href: "/works", label: "Our works", icon: Briefcase },
+      { href: "/clients", label: "Trusted by", icon: Building2 },
       { href: "/tutorials", label: "Video tutorials", icon: PlayCircle },
       { href: "/reviews", label: "Reviews", icon: Star },
     ],

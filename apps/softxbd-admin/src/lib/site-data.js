@@ -7,13 +7,15 @@ const byOrder = [{ sortOrder: "asc" }, { id: "asc" }];
 
 /** Everything softx.bd needs, in one object (only rows marked "show on website"). */
 export async function buildPublicSite() {
-  const [settings, items, plans, demos, tutorials, testimonials] = await Promise.all([
+  const [settings, items, plans, demos, tutorials, testimonials, projects, logos] = await Promise.all([
     prisma.setting.findMany(),
     prisma.item.findMany({ where: { active: true }, orderBy: byOrder }),
     prisma.plan.findMany({ where: { active: true }, orderBy: byOrder }),
     prisma.demo.findMany({ where: { active: true }, orderBy: byOrder }),
     prisma.tutorial.findMany({ where: { active: true }, orderBy: byOrder }),
     prisma.testimonial.findMany({ where: { active: true }, orderBy: byOrder }),
+    prisma.project.findMany({ where: { active: true }, orderBy: byOrder }),
+    prisma.clientLogo.findMany({ where: { active: true }, orderBy: byOrder }),
   ]);
   const setting = Object.fromEntries(settings.map((s) => [s.key, s.value]));
   const groups = Object.fromEntries(Object.keys(ITEM_GROUPS).map((g) => [g, []]));
@@ -29,6 +31,8 @@ export async function buildPublicSite() {
     demos: demos.map(strip),
     tutorials: tutorials.map(strip),
     testimonials: testimonials.map(strip),
+    projects: projects.map(strip),
+    logos: logos.map(strip),
     updatedAt: new Date().toISOString(),
   };
 }

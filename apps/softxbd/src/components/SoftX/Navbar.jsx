@@ -8,6 +8,7 @@ import ThemeToggle from "./ThemeToggle";
 
 const NAV = [
   { label: "লাইভ ডেমো", href: "#demos" },
+  { label: "আমাদের কাজ", href: "#works" },
   { label: "কেন SoftX", href: "#why" },
   { label: "ফিচার", href: "#features" },
   { label: "টিউটোরিয়াল", href: "#tutorials" },

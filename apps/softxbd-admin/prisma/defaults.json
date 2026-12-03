@@ -66,45 +66,137 @@
       "subtitle": "কী বিক্রি করেন আর এখন অর্ডার কীভাবে পান, জানান। আমরা একটা প্ল্যান আর সময়সূচি নিয়ে উত্তর দেব।",
       "formTitle": "মেসেজ পাঠান",
       "successMessage": "ধন্যবাদ! আমরা শিগগিরই যোগাযোগ করব।"
+    },
+    "projects": {
+      "title": "আমাদের কাজ",
+      "subtitle": "যেসব ব্র্যান্ডের ওয়েবসাইট আর সফটওয়্যার আমরা বানিয়েছি। প্রতিটিই এখন লাইভ, ক্লিক করে ঘুরে দেখুন।"
+    },
+    "trusted": {
+      "title": "যারা আমাদের ওপর ভরসা রাখেন"
     }
   },
   "items": {
     "hero_points": [
-      { "title": "নিজের ডোমেইন আর ব্র্যান্ড" },
-      { "title": "ক্যাশ অন ডেলিভারি চেকআউট" },
-      { "title": "Steadfast ও Pathao যুক্ত" },
-      { "title": "Meta Pixel, Conversion API ও GTM" }
+      {
+        "title": "নিজের ডোমেইন আর ব্র্যান্ড"
+      },
+      {
+        "title": "ক্যাশ অন ডেলিভারি চেকআউট"
+      },
+      {
+        "title": "Steadfast ও Pathao যুক্ত"
+      },
+      {
+        "title": "Meta Pixel, Conversion API ও GTM"
+      }
     ],
     "what_you_get": [
-      { "icon": "Store", "title": "অনলাইন স্টোর", "description": "প্রোডাক্ট পেজ, কালেকশন, কার্ট আর COD চেকআউট, আপনার নিজের ডোমেইনে।" },
-      { "icon": "ClipboardList", "title": "অর্ডার ম্যানেজমেন্ট", "description": "কনফার্ম, প্যাক আর শিপ। কুরিয়ার স্ট্যাটাস নিজে থেকেই আপডেট হয়।" },
-      { "icon": "PhoneCall", "title": "ফলো-আপ কল", "description": "অসম্পূর্ণ চেকআউট আর পেন্ডিং অর্ডার এক কল লিস্টে।" },
-      { "icon": "Wallet", "title": "হিসাব আর লাভ", "description": "খরচ, বেতন, রিটার্ন আর আসল লাভ-ক্ষতির রিপোর্ট।" }
+      {
+        "icon": "Store",
+        "title": "অনলাইন স্টোর",
+        "description": "প্রোডাক্ট পেজ, কালেকশন, কার্ট আর COD চেকআউট, আপনার নিজের ডোমেইনে।"
+      },
+      {
+        "icon": "ClipboardList",
+        "title": "অর্ডার ম্যানেজমেন্ট",
+        "description": "কনফার্ম, প্যাক আর শিপ। কুরিয়ার স্ট্যাটাস নিজে থেকেই আপডেট হয়।"
+      },
+      {
+        "icon": "PhoneCall",
+        "title": "ফলো-আপ কল",
+        "description": "অসম্পূর্ণ চেকআউট আর পেন্ডিং অর্ডার এক কল লিস্টে।"
+      },
+      {
+        "icon": "Wallet",
+        "title": "হিসাব আর লাভ",
+        "description": "খরচ, বেতন, রিটার্ন আর আসল লাভ-ক্ষতির রিপোর্ট।"
+      }
     ],
     "stats": [
-      { "title": "কুরিয়ার", "description": "Steadfast ও Pathao বুকিং যুক্ত" },
-      { "title": "ট্র্যাকিং", "description": "Meta Pixel, Conversion API ও GTM" },
-      { "title": "যা পাবেন", "description": "স্টোরফ্রন্ট, অ্যাডমিন প্যানেল, POS ও হিসাব" }
+      {
+        "title": "কুরিয়ার",
+        "description": "Steadfast ও Pathao বুকিং যুক্ত"
+      },
+      {
+        "title": "ট্র্যাকিং",
+        "description": "Meta Pixel, Conversion API ও GTM"
+      },
+      {
+        "title": "যা পাবেন",
+        "description": "স্টোরফ্রন্ট, অ্যাডমিন প্যানেল, POS ও হিসাব"
+      }
     ],
     "why": [
-      { "icon": "MapPin", "title": "বাংলাদেশের বিক্রির ধরন মেনে বানানো", "description": "ক্যাশ অন ডেলিভারি, ০১ নম্বর, Steadfast ও Pathao, ঢাকার ভেতরে-বাইরে আলাদা ডেলিভারি চার্জ।" },
-      { "icon": "Layers", "title": "সবকিছু এক প্যানেলে", "description": "অর্ডার, প্যাকেজিং, কুরিয়ার, ফলো-আপ কল, স্টক আর হিসাব। পাঁচটা আলাদা অ্যাপের দরকার নেই।" },
-      { "icon": "BarChart3", "title": "মাপা যায় এমন অ্যাড", "description": "Meta Pixel আর Conversion API প্রতিটি পারচেজ পাঠায়, তাই অ্যাডের টাকা যায় যেটা কাজ করে সেখানে।" },
-      { "icon": "LifeBuoy", "title": "লঞ্চের পরেও পাশে থাকি", "description": "ভিডিও টিউটোরিয়াল, স্টাফ ট্রেনিং আর সাপোর্ট, যাতে আপনার টিম নিশ্চিন্তে স্টোর চালাতে পারে।" }
+      {
+        "icon": "MapPin",
+        "title": "বাংলাদেশের বিক্রির ধরন মেনে বানানো",
+        "description": "ক্যাশ অন ডেলিভারি, ০১ নম্বর, Steadfast ও Pathao, ঢাকার ভেতরে-বাইরে আলাদা ডেলিভারি চার্জ।"
+      },
+      {
+        "icon": "Layers",
+        "title": "সবকিছু এক প্যানেলে",
+        "description": "অর্ডার, প্যাকেজিং, কুরিয়ার, ফলো-আপ কল, স্টক আর হিসাব। পাঁচটা আলাদা অ্যাপের দরকার নেই।"
+      },
+      {
+        "icon": "BarChart3",
+        "title": "মাপা যায় এমন অ্যাড",
+        "description": "Meta Pixel আর Conversion API প্রতিটি পারচেজ পাঠায়, তাই অ্যাডের টাকা যায় যেটা কাজ করে সেখানে।"
+      },
+      {
+        "icon": "LifeBuoy",
+        "title": "লঞ্চের পরেও পাশে থাকি",
+        "description": "ভিডিও টিউটোরিয়াল, স্টাফ ট্রেনিং আর সাপোর্ট, যাতে আপনার টিম নিশ্চিন্তে স্টোর চালাতে পারে।"
+      }
     ],
     "steps": [
-      { "title": "ব্যবসার কথা বলুন", "description": "কী বিক্রি করেন, এখন অর্ডার কীভাবে আসে, কোন কুরিয়ার ব্যবহার করেন।" },
-      { "title": "আমরা স্টোর সেটআপ করি", "description": "আপনার লোগো, রং, ডোমেইন, প্রোডাক্ট, কুরিয়ার আর Meta ট্র্যাকিং।" },
-      { "title": "টিমকে ট্রেনিং দিই", "description": "অর্ডার, প্যাকেজিং আর কলের জন্য স্টাফ রোল, সাথে ভিডিও গাইড।" },
-      { "title": "লঞ্চ করুন, বাড়ুন", "description": "নিজের সাইটে অ্যাড চালান, অর্ডার, রিটার্ন আর লাভ এক জায়গায় দেখুন।" }
+      {
+        "title": "ব্যবসার কথা বলুন",
+        "description": "কী বিক্রি করেন, এখন অর্ডার কীভাবে আসে, কোন কুরিয়ার ব্যবহার করেন।"
+      },
+      {
+        "title": "আমরা স্টোর সেটআপ করি",
+        "description": "আপনার লোগো, রং, ডোমেইন, প্রোডাক্ট, কুরিয়ার আর Meta ট্র্যাকিং।"
+      },
+      {
+        "title": "টিমকে ট্রেনিং দিই",
+        "description": "অর্ডার, প্যাকেজিং আর কলের জন্য স্টাফ রোল, সাথে ভিডিও গাইড।"
+      },
+      {
+        "title": "লঞ্চ করুন, বাড়ুন",
+        "description": "নিজের সাইটে অ্যাড চালান, অর্ডার, রিটার্ন আর লাভ এক জায়গায় দেখুন।"
+      }
     ],
     "features": [
-      { "icon": "Zap", "title": "দ্রুত স্টোরফ্রন্ট", "description": "Next.js আর Cloudflare এজ ক্যাশিং, তাই ফেসবুক অ্যাড থেকে আসা ভিজিটরের জন্য পেজ দ্রুত খোলে।" },
-      { "icon": "BarChart3", "title": "Meta Pixel, CAPI ও GTM", "description": "ডিডুপ্লিকেশনসহ সার্ভার-সাইড Conversion API। PageView থেকে Purchase পর্যন্ত প্রথম দিন থেকেই ট্র্যাক হয়।" },
-      { "icon": "Truck", "title": "Steadfast ও Pathao", "description": "এক ক্লিকে কুরিয়ার বুকিং, পার্সেল ট্র্যাকিং, COD হিসাব মেলানো আর ডুপ্লিকেট অর্ডার ধরা।" },
-      { "icon": "LayoutGrid", "title": "ল্যান্ডিং পেজ বিল্ডার", "description": "অর্ডার বাম্প, কাউন্টডাউন টাইমার আর ভ্যারিয়েন্টসহ এক প্রোডাক্টের অ্যাড পেজ।" },
-      { "icon": "ShieldCheck", "title": "POS, স্টক আর হিসাব", "description": "স্টাফ রোল ও পারমিশন, একাধিক ওয়্যারহাউসের স্টক, লাভ-ক্ষতির রিপোর্ট আর ব্র্যান্ডেড PDF ইনভয়েস।" },
-      { "icon": "Layers", "title": "আপনার ব্র্যান্ড, আপনার ডোমেইন", "description": "নিজস্ব ডিজাইন, নিজের লোগো আর ডোমেইন, SEO সাইটম্যাপ। কোনো টেমপ্লেটে আটকে থাকা নেই।" }
+      {
+        "icon": "Zap",
+        "title": "দ্রুত স্টোরফ্রন্ট",
+        "description": "Next.js আর Cloudflare এজ ক্যাশিং, তাই ফেসবুক অ্যাড থেকে আসা ভিজিটরের জন্য পেজ দ্রুত খোলে।"
+      },
+      {
+        "icon": "BarChart3",
+        "title": "Meta Pixel, CAPI ও GTM",
+        "description": "ডিডুপ্লিকেশনসহ সার্ভার-সাইড Conversion API। PageView থেকে Purchase পর্যন্ত প্রথম দিন থেকেই ট্র্যাক হয়।"
+      },
+      {
+        "icon": "Truck",
+        "title": "Steadfast ও Pathao",
+        "description": "এক ক্লিকে কুরিয়ার বুকিং, পার্সেল ট্র্যাকিং, COD হিসাব মেলানো আর ডুপ্লিকেট অর্ডার ধরা।"
+      },
+      {
+        "icon": "LayoutGrid",
+        "title": "ল্যান্ডিং পেজ বিল্ডার",
+        "description": "অর্ডার বাম্প, কাউন্টডাউন টাইমার আর ভ্যারিয়েন্টসহ এক প্রোডাক্টের অ্যাড পেজ।"
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "POS, স্টক আর হিসাব",
+        "description": "স্টাফ রোল ও পারমিশন, একাধিক ওয়্যারহাউসের স্টক, লাভ-ক্ষতির রিপোর্ট আর ব্র্যান্ডেড PDF ইনভয়েস।"
+      },
+      {
+        "icon": "Layers",
+        "title": "আপনার ব্র্যান্ড, আপনার ডোমেইন",
+        "description": "নিজস্ব ডিজাইন, নিজের লোগো আর ডোমেইন, SEO সাইটম্যাপ। কোনো টেমপ্লেটে আটকে থাকা নেই।"
+      }
     ],
     "faq": []
   },
@@ -114,7 +206,13 @@
       "price": "৳১৮,০০০",
       "period": "একবারের সেটআপ",
       "description": "প্রথম অনলাইন স্টোর খুলছেন এমন নতুন ব্র্যান্ডের জন্য।",
-      "features": ["Next.js স্টোরফ্রন্ট আর অ্যাডমিন প্যানেল", "প্রোডাক্ট, ক্যাটাগরি আর কালেকশন", "কার্ট, COD চেকআউট আর PDF ইনভয়েস", "Meta Pixel ও GTM", "Cloudflare সেটআপ"],
+      "features": [
+        "Next.js স্টোরফ্রন্ট আর অ্যাডমিন প্যানেল",
+        "প্রোডাক্ট, ক্যাটাগরি আর কালেকশন",
+        "কার্ট, COD চেকআউট আর PDF ইনভয়েস",
+        "Meta Pixel ও GTM",
+        "Cloudflare সেটআপ"
+      ],
       "popular": false,
       "ctaLabel": "স্টার্টার নিন"
     },
@@ -123,7 +221,13 @@
       "price": "৳৩২,০০০",
       "period": "একবারের সেটআপ",
       "description": "ফেসবুক আর টিকটক অ্যাড দিয়ে বাড়ছে এমন ব্র্যান্ডের জন্য।",
-      "features": ["স্টার্টারের সবকিছু", "ডিডুপ্লিকেশনসহ Meta Conversion API", "Steadfast ও Pathao ইন্টিগ্রেশন", "অর্ডার বাম্পসহ ল্যান্ডিং পেজ বিল্ডার", "হিসাব, POS আর লাভ-ক্ষতির রিপোর্ট"],
+      "features": [
+        "স্টার্টারের সবকিছু",
+        "ডিডুপ্লিকেশনসহ Meta Conversion API",
+        "Steadfast ও Pathao ইন্টিগ্রেশন",
+        "অর্ডার বাম্পসহ ল্যান্ডিং পেজ বিল্ডার",
+        "হিসাব, POS আর লাভ-ক্ষতির রিপোর্ট"
+      ],
       "popular": true,
       "ctaLabel": "গ্রোথ নিন"
     },
@@ -132,7 +236,13 @@
       "price": "কাস্টম",
       "period": "প্রজেক্ট অনুযায়ী দাম",
       "description": "একাধিক ব্রাঞ্চ, ERP ইন্টিগ্রেশন আর সাপোর্ট চুক্তি।",
-      "features": ["নিজস্ব ডিজাইন সিস্টেম", "মাল্টি-ভেন্ডর বা মাল্টি-ওয়্যারহাউস সিঙ্ক", "কাস্টম পেমেন্ট গেটওয়ে আর ERP API", "অগ্রাধিকার ইঞ্জিনিয়ারিং সাপোর্ট", "ডেডিকেটেড ক্লাউড সার্ভার"],
+      "features": [
+        "নিজস্ব ডিজাইন সিস্টেম",
+        "মাল্টি-ভেন্ডর বা মাল্টি-ওয়্যারহাউস সিঙ্ক",
+        "কাস্টম পেমেন্ট গেটওয়ে আর ERP API",
+        "অগ্রাধিকার ইঞ্জিনিয়ারিং সাপোর্ট",
+        "ডেডিকেটেড ক্লাউড সার্ভার"
+      ],
       "popular": false,
       "ctaLabel": "কোটেশন চান"
     }
@@ -146,7 +256,12 @@
       "storefrontUrl": "https://demogear.softx.bd",
       "adminUrl": "https://demogear-admin.softx.bd",
       "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
-      "highlights": ["স্টোরফ্রন্ট আর অ্যাডমিন প্যানেল", "Steadfast ও Pathao কুরিয়ার ফ্লো", "প্যাকেজিং আর ফলো-আপ কল লিস্ট", "ইনভয়েস, স্টক আর লাভ-ক্ষতি"],
+      "highlights": [
+        "স্টোরফ্রন্ট আর অ্যাডমিন প্যানেল",
+        "Steadfast ও Pathao কুরিয়ার ফ্লো",
+        "প্যাকেজিং আর ফলো-আপ কল লিস্ট",
+        "ইনভয়েস, স্টক আর লাভ-ক্ষতি"
+      ],
       "loginEmail": "admin@softx.bd",
       "loginPassword": "softx1234",
       "status": "live"
@@ -208,5 +323,91 @@
       "youtubeUrl": ""
     }
   ],
-  "testimonials": []
+  "testimonials": [],
+  "projects": [
+    {
+      "name": "Ekhone",
+      "client": "Ekhone",
+      "category": "ইলেকট্রনিক্স ও গ্যাজেট ই-কমার্স",
+      "url": "https://ekhone.xyz",
+      "image": "https://res.cloudinary.com/ec9wdbgm/image/upload/v1796283387/softxbd/works/s3zhacmthvbrzoxuemsm.jpg",
+      "description": "মোবাইল, স্মার্টওয়াচ, অ্যাক্সেসরিজ আর ঘরের জিনিসের অনলাইন স্টোর, সাথে অর্ডার আর কুরিয়ার সামলানোর অ্যাডমিন প্যানেল।",
+      "tags": [
+        "ই-কমার্স",
+        "অ্যাডমিন প্যানেল",
+        "COD"
+      ]
+    },
+    {
+      "name": "Glow Korean Beauty",
+      "client": "Glow Korean Beauty",
+      "category": "কোরিয়ান স্কিনকেয়ার ও কসমেটিকস",
+      "url": "https://glowkoreanbeautybd.com",
+      "image": "https://res.cloudinary.com/ec9wdbgm/image/upload/v1796283391/softxbd/works/fx3hwvjjcwz4r5obu2wf.jpg",
+      "description": "কোরিয়ান স্কিনকেয়ার আর হেয়ার কেয়ারের অনলাইন স্টোর, নিজস্ব রং আর ব্র্যান্ডিংসহ।",
+      "tags": [
+        "ই-কমার্স",
+        "বিউটি",
+        "অ্যাডমিন প্যানেল"
+      ]
+    },
+    {
+      "name": "Aurelle Jewellery",
+      "client": "Aurelle Jewellery",
+      "category": "জুয়েলারি",
+      "url": "https://aurellejewellery.online",
+      "image": "https://res.cloudinary.com/ec9wdbgm/image/upload/v1796283395/softxbd/works/sqnpxhqtpy7noltgnys7.jpg",
+      "description": "নেকলেস, কানের দুল, আংটি আর ব্রাইডাল সেটের অনলাইন জুয়েলারি স্টোর।",
+      "tags": [
+        "ই-কমার্স",
+        "জুয়েলারি"
+      ]
+    },
+    {
+      "name": "CreativeBox HRMS",
+      "client": "CreativeBox",
+      "category": "HRMS সফটওয়্যার",
+      "url": "https://app.creativeboxbd.com",
+      "image": "https://res.cloudinary.com/ec9wdbgm/image/upload/v1796283393/softxbd/works/l8djrbjnzdkdsosvcogp.jpg",
+      "description": "কর্মী, হাজিরা আর অফিস পরিচালনার এন্টারপ্রাইজ HRMS প্ল্যাটফর্ম।",
+      "tags": [
+        "HRMS",
+        "ওয়েব অ্যাপ"
+      ]
+    },
+    {
+      "name": "VoltGear BD",
+      "client": "SoftX ডেমো",
+      "category": "ইলেকট্রনিক্স ও টেক",
+      "url": "https://demogear.softx.bd",
+      "image": "https://res.cloudinary.com/ec9wdbgm/image/upload/v1796283389/softxbd/works/npfvcvckic5x2fksgeer.jpg",
+      "description": "ল্যাপটপ, ইয়ারবাড আর স্মার্ট গ্যাজেটের ডেমো স্টোর, পুরো অ্যাডমিন প্যানেলসহ। যে কেউ চালিয়ে দেখতে পারেন।",
+      "tags": [
+        "ডেমো স্টোর",
+        "ই-কমার্স"
+      ]
+    }
+  ],
+  "logos": [
+    {
+      "name": "Ekhone",
+      "image": "",
+      "url": "https://ekhone.xyz"
+    },
+    {
+      "name": "Glow Korean Beauty",
+      "image": "",
+      "url": "https://glowkoreanbeautybd.com"
+    },
+    {
+      "name": "Aurelle Jewellery",
+      "image": "",
+      "url": "https://aurellejewellery.online"
+    },
+    {
+      "name": "CreativeBox",
+      "image": "",
+      "url": "https://app.creativeboxbd.com"
+    }
+  ]
 }

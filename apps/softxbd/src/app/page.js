@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Check, Star, Plus, Mail, Phone, MapPin, MessageCircle, Quote } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Star, Plus, Mail, Phone, MapPin, MessageCircle, Quote } from "lucide-react";
 import SoftXNavbar from "@/components/SoftX/Navbar";
 import VideoTutorialsSection from "@/components/SoftX/VideoTutorialsSection";
 import LiveDemoPreview from "@/components/SoftX/LiveDemoPreview";
@@ -41,7 +41,7 @@ function SectionHead({ index, label, title, subtitle, dark = false }) {
 }
 
 export default async function SoftXHomePage() {
-  const { site, copy, items, plans, demos, tutorials, testimonials } = await getSite();
+  const { site, copy, items, plans, demos, tutorials, testimonials, projects = [], logos = [] } = await getSite();
   const liveDemo = demos.find((d) => d.status === "live" && d.storefrontUrl);
   const year = bn(new Date().getFullYear());
   const whatsappHref = site.whatsapp ? `https://wa.me/${String(site.whatsapp).replace(/\D/g, "")}` : null;
@@ -153,12 +153,92 @@ export default async function SoftXHomePage() {
         </section>
       )}
 
+      {/* ---------------- TRUSTED BY ---------------- */}
+      {logos.length > 0 && (
+        <section className="border-b border-line bg-page" aria-label={copy.trusted?.title}>
+          <div className={`${WRAP} py-8 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-10`}>
+            <p className="shrink-0 text-[14px] text-muted lg:w-48">{copy.trusted?.title}</p>
+            <ul className="flex flex-wrap items-center gap-x-10 gap-y-5">
+              {logos.map((l) => {
+                const inner = l.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={l.image} alt={l.name} loading="lazy" className="h-8 sm:h-9 w-auto max-w-[150px] object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition dark:invert dark:hue-rotate-180" />
+                ) : (
+                  <span className="text-[18px] font-semibold tracking-[-0.01em] text-ink/55 hover:text-ink transition-colors">{l.name}</span>
+                );
+                return (
+                  <li key={l.id}>
+                    {l.url ? <a href={l.url} target="_blank" rel="noopener noreferrer" title={l.name}>{inner}</a> : inner}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* ---------------- LIVE DEMO ---------------- */}
       {demos.length > 0 && (
         <section id="demos" className="py-20 sm:py-24 scroll-mt-16 bg-page">
           <div className={WRAP}>
             <SectionHead index={idx(n++)} label="লাইভ ডেমো" title={copy.demos.title} subtitle={copy.demos.subtitle} />
             <LiveDemoPreview demos={demos} note={copy.demos.note} />
+          </div>
+        </section>
+      )}
+
+      {/* ---------------- OUR WORKS ---------------- */}
+      {projects.length > 0 && (
+        <section id="works" className="py-20 sm:py-24 bg-mist border-y border-line scroll-mt-16">
+          <div className={WRAP}>
+            <SectionHead index={idx(n++)} label="আমাদের কাজ" title={copy.projects?.title} subtitle={copy.projects?.subtitle} />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {projects.map((p) => {
+                const host = p.url ? p.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : "";
+                const Card = p.url ? "a" : "div";
+                return (
+                  <Card
+                    key={p.id}
+                    {...(p.url ? { href: p.url, target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group flex flex-col rounded-[6px] border border-line bg-surface overflow-hidden hover:border-ink/30 transition-colors"
+                  >
+                    <div className="h-9 px-3 flex items-center gap-2 border-b border-line bg-mist">
+                      <span className="flex gap-1" aria-hidden="true">
+                        <span className="w-2 h-2 rounded-full bg-line" />
+                        <span className="w-2 h-2 rounded-full bg-line" />
+                        <span className="w-2 h-2 rounded-full bg-line" />
+                      </span>
+                      {host && <span className="ml-1 truncate font-mono text-[11.5px] text-muted">{host}</span>}
+                    </div>
+                    <div className="relative aspect-[16/10] overflow-hidden bg-mist">
+                      {p.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={p.image} alt={`${p.name} ওয়েবসাইট`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+                      ) : (
+                        <div className="absolute inset-0 sx-grid opacity-60" aria-hidden="true" />
+                      )}
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <h3 className="text-[18px] font-semibold text-ink">{p.name}</h3>
+                          {p.category && <p className="text-[14px] text-muted mt-0.5">{p.category}</p>}
+                        </div>
+                        {p.url && <ArrowUpRight size={18} className="shrink-0 mt-1 text-muted group-hover:text-brand transition-colors" aria-hidden="true" />}
+                      </div>
+                      {p.description && <p className="mt-3 text-[15px] text-ink/75 leading-relaxed">{p.description}</p>}
+                      {p.tags?.length > 0 && (
+                        <ul className="mt-4 pt-4 border-t border-line flex flex-wrap gap-1.5">
+                          {p.tags.map((t) => (
+                            <li key={t} className="h-6 px-2 inline-flex items-center rounded-[3px] bg-mist border border-line text-[12.5px] text-muted">{t}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </Card>
+                );
+              })}
+            </div>
           </div>
         </section>
       )}

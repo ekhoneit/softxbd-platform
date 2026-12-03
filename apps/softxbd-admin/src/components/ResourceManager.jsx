@@ -1,10 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Plus, Pencil, Trash2, GripVertical, ArrowUp, ArrowDown, ExternalLink, Lock, Tag, MonitorPlay, PlayCircle, Star, LayoutGrid } from "lucide-react";
+import { Plus, Pencil, Trash2, GripVertical, ArrowUp, ArrowDown, ExternalLink, Lock, Tag, MonitorPlay, PlayCircle, Star, LayoutGrid, Briefcase, Building2 } from "lucide-react";
 
 // server pages pass the empty-state icon by name (components cannot cross to the client)
-const EMPTY_ICONS = { Tag, MonitorPlay, PlayCircle, Star, LayoutGrid };
+const EMPTY_ICONS = { Tag, MonitorPlay, PlayCircle, Star, LayoutGrid, Briefcase, Building2 };
 import toast from "react-hot-toast";
 import { RESOURCES } from "@/lib/resources";
 import { Button, Badge, Drawer, ConfirmDialog, EmptyState, Toggle, api } from "./ui";
@@ -171,10 +171,22 @@ export default function ResourceManager({ resource, initialRows, group, fieldsOv
                       {row.youtubeUrl ? <Badge tone="success">Video added</Badge> : <Badge tone="warning">No video link</Badge>}
                     </>
                   )}
+                  {resource === "projects" && (
+                    <>
+                      {row.category && <span>{row.category}</span>}
+                      {row.url && <span className="truncate font-mono text-[12px]">{row.url.replace(/^https?:\/\//, "")}</span>}
+                    </>
+                  )}
+                  {resource === "logos" && (row.image ? <Badge tone="success">Logo added</Badge> : <Badge tone="warning">No logo, name shown</Badge>)}
                   {resource === "items" && row.description && <span className="truncate max-w-[520px]">{String(row.description).replace(/<[^>]+>/g, " ")}</span>}
                 </div>
               </button>
 
+              {(resource === "projects" || resource === "logos") && row.url && (
+                <a href={row.url} target="_blank" rel="noopener noreferrer" className="hidden md:inline-flex h-8 w-8 items-center justify-center rounded-md text-muted hover:text-ink hover:bg-surface-2" title="Open website">
+                  <ExternalLink size={15} />
+                </a>
+              )}
               {resource === "demos" && row.storefrontUrl && (
                 <a href={row.storefrontUrl} target="_blank" rel="noopener noreferrer" className="hidden md:inline-flex h-8 w-8 items-center justify-center rounded-md text-muted hover:text-ink hover:bg-surface-2" title="Open storefront">
                   <ExternalLink size={15} />

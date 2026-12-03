@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, CircleCheck, Loader2 } from "lucide-react";
 
-const API = (process.env.NEXT_PUBLIC_SOFTX_API_URL || "").replace(/\/$/, "");
+const API = (process.env.NEXT_PUBLIC_SOFTX_API_URL || "https://admin.softx.bd").replace(/\/$/, "");
 
 const INPUT =
   "w-full h-12 px-3.5 rounded-[4px] bg-white/[0.06] border border-white/15 text-[16px] text-white placeholder:text-white/35 focus:outline-none focus:border-accent focus:bg-white/[0.08] transition-colors";

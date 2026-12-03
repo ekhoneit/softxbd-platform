@@ -24,7 +24,9 @@ const SITE_FIELDS = [
 const COPY_SECTIONS = {
   hero: ["Hero (top of the page)", { badge: "Small label above the title", titleLead: "Title, first line", titleHighlight: "Title, blue line", subtitle: "Text under the title", primaryCta: "Main button", secondaryCta: "Second button" }],
   heroPanel: ["Hero card", { title: "Card title", subtitle: "Card note" }],
+  trusted: ["Trusted by (logo strip)", { title: "Title" }],
   demos: ["Live demo", { title: "Title", subtitle: "Text", note: "Note under the preview" }],
+  projects: ["Our works", { title: "Title", subtitle: "Text" }],
   why: ["Why SoftX", { eyebrow: "Small label", title: "Title", body: "Text" }],
   steps: ["How we work", { title: "Title", subtitle: "Text" }],
   tutorials: ["Video tutorials", { title: "Title", subtitle: "Text" }],

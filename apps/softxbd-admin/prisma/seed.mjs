@@ -54,6 +54,8 @@ async function seedContent() {
     ["demo", defaults.demos],
     ["tutorial", defaults.tutorials],
     ["testimonial", defaults.testimonials],
+    ["project", defaults.projects || []],
+    ["clientLogo", defaults.logos || []],
   ];
   for (const [model, list] of lists) {
     if (!list.length || (await prisma[model].count()) > 0) continue;

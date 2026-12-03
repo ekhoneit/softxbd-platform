@@ -3,7 +3,7 @@ import defaults from "@/data/siteDefaults.json";
 
 // Content comes from the admin panel (admin.softx.bd). If it cannot be reached,
 // the site still renders with the bundled default content.
-const API = (process.env.SOFTX_API_URL || process.env.NEXT_PUBLIC_SOFTX_API_URL || "").replace(/\/$/, "");
+const API = (process.env.SOFTX_API_URL || process.env.NEXT_PUBLIC_SOFTX_API_URL || "https://admin.softx.bd").replace(/\/$/, "");
 
 const withIds = (list) => (list || []).map((row, i) => ({ id: row.id ?? `d${i}`, ...row }));
 
@@ -16,12 +16,13 @@ export function defaultSite() {
     demos: withIds(defaults.demos),
     tutorials: withIds(defaults.tutorials),
     testimonials: withIds(defaults.testimonials),
+    projects: withIds(defaults.projects),
+    logos: withIds(defaults.logos),
     fromDefaults: true,
   };
 }
 
 export async function getSite() {
-  if (!API) return defaultSite();
   try {
     const res = await fetch(`${API}/api/public/site`, {
       next: { tags: ["site"], revalidate: 300 },
@@ -35,6 +36,8 @@ export async function getSite() {
       site: { ...base.site, ...(data.site || {}) },
       copy: Object.fromEntries(Object.keys({ ...base.copy, ...(data.copy || {}) }).map((k) => [k, { ...(base.copy[k] || {}), ...(data.copy?.[k] || {}) }])),
       items: { ...Object.fromEntries(Object.keys(base.items).map((k) => [k, []])), ...(data.items || {}) },
+      projects: data.projects || [],
+      logos: data.logos || [],
     };
   } catch (error) {
     console.warn("[softx] admin API not reachable, using default content:", error.message);
