@@ -108,7 +108,16 @@ export default function LiveDemoPreview({ demos = [], note }) {
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
+                    {demo.thumbnail && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={demo.thumbnail}
+                        alt=""
+                        loading="lazy"
+                        className={`h-12 w-12 shrink-0 rounded-[4px] border border-line bg-surface object-contain p-1 ${locked ? "opacity-50 grayscale" : ""}`}
+                      />
+                    )}
+                    <div className="min-w-0 flex-1">
                       <p className={`text-[16px] font-semibold ${locked ? "text-ink/55" : "text-ink"}`}>{demo.brandName}</p>
                       <p className="text-[14px] mt-0.5 text-muted">{demo.category}</p>
                     </div>
