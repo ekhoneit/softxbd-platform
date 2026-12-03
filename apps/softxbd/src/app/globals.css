@@ -1,63 +1,138 @@
 @import "tailwindcss";
 
+/* Dark mode follows a "dark" class on <html> (set before paint in the layout) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- SoftX colours (light) ---------- */
 :root {
+  --sx-brand: #0a55f5;
+  --sx-brand-dark: #0841c2;
+  --sx-brand-soft: #eaf1ff;
+  --sx-page: #ffffff;
+  --sx-surface: #ffffff;
+  --sx-mist: #f3f5f8;
+  --sx-ink: #0d1526;
+  --sx-muted: #576174;
+  --sx-line: #dde2ea;
+  --sx-deep: #0d1526; /* dark sections stay dark in both modes */
+  --sx-deep-2: #131d33;
+  --sx-accent: #8fb3ff;
+  color-scheme: light;
+
+  /* legacy demo pages */
   --background: #f8fafc;
   --foreground: #0f172a;
-  --softx-primary: #2563eb;
-  --softx-primary-hover: #1d4ed8;
-  --softx-navy: #0f172a;
-  --softx-surface: #ffffff;
-  --softx-tint: #eff6ff;
-  --softx-border: #e2e8f0;
-  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* ---------- SoftX colours (dark) ---------- */
+.dark {
+  --sx-brand: #3b7bff;
+  --sx-brand-dark: #2f66db;
+  --sx-brand-soft: #10204a;
+  --sx-page: #070b14;
+  --sx-surface: #0c1322;
+  --sx-mist: #0a101d;
+  --sx-ink: #e6ebf4;
+  --sx-muted: #94a0b7;
+  --sx-line: #1b2640;
+  --sx-deep: #050912;
+  --sx-deep-2: #0c1426;
+  --sx-accent: #8fb3ff;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-brand: var(--sx-brand);
+  --color-brand-dark: var(--sx-brand-dark);
+  --color-brand-soft: var(--sx-brand-soft);
+  --color-page: var(--sx-page);
+  --color-surface: var(--sx-surface);
+  --color-mist: var(--sx-mist);
+  --color-ink: var(--sx-ink);
+  --color-muted: var(--sx-muted);
+  --color-line: var(--sx-line);
+  --color-deep: var(--sx-deep);
+  --color-deep-2: var(--sx-deep-2);
+  --color-accent: var(--sx-accent);
+  /* Hind Siliguri for everything: Bangla and English, Light (300) to Bold (700) */
+  --font-sans: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-bangla: "Hind Siliguri", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--sx-page);
+  color: var(--sx-ink);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Custom sleek scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+::selection {
+  background: color-mix(in srgb, var(--sx-brand) 22%, transparent);
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
-
-/* SoftX marketing site tokens */
-@theme {
-  --color-ink: #0d1526;
-  --color-brand: #0a55f5;
-  --color-brand-dark: #0841c2;
-  --color-mist: #f3f5f8;
-  --color-line: #dde2ea;
-  --color-muted: #576174;
-  --font-plex: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-plexmono: "IBM Plex Mono", ui-monospace, monospace;
+/* Thin scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--sx-muted) 45%, transparent) transparent;
 }
 
 .sx-site :focus-visible {
-  outline: 2px solid var(--color-brand);
+  outline: 2px solid var(--sx-brand);
   outline-offset: 2px;
+}
+
+/* Bangla needs a little more room above and below the line than Latin */
+.sx-site h1,
+.sx-site h2,
+.sx-site h3 {
+  text-wrap: balance;
+}
+
+/* Blueprint grid behind the hero */
+.sx-grid {
+  background-image:
+    linear-gradient(var(--sx-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sx-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* FAQ marker */
+.sx-faq summary::-webkit-details-marker {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .sx-site * {
     transition: none !important;
+    animation: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Rich text written in the admin (TinyMCE) */
+.sx-rich > * + * {
+  margin-top: 0.75em;
+}
+.sx-rich ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.sx-rich ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.sx-rich li + li {
+  margin-top: 0.3em;
+}
+.sx-rich a {
+  color: var(--sx-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sx-rich strong,
+.sx-rich b {
+  font-weight: 600;
+  color: var(--sx-ink);
 }

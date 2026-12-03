@@ -1,0 +1,194 @@
+// SoftX website + admin (admin.softx.bd). Postgres schema "softxbd" (set in DATABASE_URL).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Better Auth (email + password, no email verification)
+// ---------------------------------------------------------------------------
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  role          String    @default("admin") // admin | editor
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+// ---------------------------------------------------------------------------
+// Website content (everything on softx.bd comes from here)
+// ---------------------------------------------------------------------------
+
+// Key/value JSON: "site" (brand, contact, SEO), "copy" (section headings and texts)
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+
+  @@map("settings")
+}
+
+// Small repeatable blocks, grouped by section:
+// hero_points, stats, what_you_get, why, steps, features, faq
+model Item {
+  id          Int      @id @default(autoincrement())
+  group       String
+  icon        String?
+  title       String
+  description String?
+  sortOrder   Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([group, sortOrder])
+  @@map("items")
+}
+
+model Plan {
+  id          Int      @id @default(autoincrement())
+  name        String
+  price       String
+  period      String?
+  description String?
+  features    String[]
+  popular     Boolean  @default(false)
+  ctaLabel    String?
+  sortOrder   Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("plans")
+}
+
+// Demo websites shown in the live preview (storefront + admin panel)
+model Demo {
+  id            Int      @id @default(autoincrement())
+  name          String
+  brandName     String
+  category      String?
+  description   String?
+  storefrontUrl String?
+  adminUrl      String?
+  thumbnail     String?
+  highlights    String[]
+  loginEmail    String?
+  loginPassword String?
+  status        String   @default("live") // live | soon
+  sortOrder     Int      @default(0)
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("demos")
+}
+
+model Tutorial {
+  id          Int      @id @default(autoincrement())
+  title       String
+  category    String?
+  duration    String?
+  description String?
+  youtubeUrl  String?
+  sortOrder   Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("tutorials")
+}
+
+model Testimonial {
+  id        Int      @id @default(autoincrement())
+  name      String
+  role      String?
+  company   String?
+  image     String?
+  rating    Int      @default(5)
+  text      String
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("testimonials")
+}
+
+// Messages from the contact form on softx.bd
+model Lead {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String
+  email     String?
+  business  String?
+  message   String?
+  source    String?
+  status    String   @default("new") // new | contacted | won | lost
+  note      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@map("leads")
+}

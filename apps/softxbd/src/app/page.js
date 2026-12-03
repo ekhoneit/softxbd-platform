@@ -1,440 +1,429 @@
 import Link from "next/link";
 import Image from "next/image";
-import {
-  ArrowRight,
-  Check,
-  Zap,
-  BarChart3,
-  Truck,
-  LayoutGrid,
-  ShieldCheck,
-  Layers,
-  Store,
-  ClipboardList,
-  PhoneCall,
-  Wallet,
-  MapPin,
-  LifeBuoy,
-} from "lucide-react";
+import { ArrowRight, Check, Star, Plus, Mail, Phone, MapPin, MessageCircle, Quote } from "lucide-react";
 import SoftXNavbar from "@/components/SoftX/Navbar";
 import VideoTutorialsSection from "@/components/SoftX/VideoTutorialsSection";
 import LiveDemoPreview from "@/components/SoftX/LiveDemoPreview";
-import demosCatalog from "@/data/demosCatalog.json";
+import ContactForm from "@/components/SoftX/ContactForm";
+import Icon from "@/components/SoftX/Icon";
+import RichText from "@/components/SoftX/RichText";
+import { getSite } from "@/lib/site";
+
+// Everything on this page is managed from the admin panel (admin.softx.bd).
+// The page is cached and refreshed the moment something is saved there.
 
 const WRAP = "max-w-[1200px] mx-auto px-5 sm:px-8";
-const H2 =
-  "text-[30px] sm:text-[38px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink";
+const H2 = "text-[30px] sm:text-[40px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink";
+const LEAD = "text-[17px] text-muted leading-[1.75]";
 const BTN_PRIMARY =
-  "inline-flex items-center justify-center gap-2 h-12 px-5 rounded-[4px] bg-brand hover:bg-brand-dark text-white text-[15px] font-medium transition-colors";
+  "inline-flex items-center justify-center gap-2 h-12 px-5 rounded-[4px] bg-brand hover:bg-brand-dark text-white text-[16px] font-medium transition-colors";
 const BTN_SECONDARY =
-  "inline-flex items-center justify-center gap-2 h-12 px-5 rounded-[4px] border border-ink/20 hover:border-ink bg-white text-ink text-[15px] font-medium transition-colors";
+  "inline-flex items-center justify-center gap-2 h-12 px-5 rounded-[4px] border border-ink/20 hover:border-ink bg-surface text-ink text-[16px] font-medium transition-colors";
 
-export default function SoftXHomePage() {
-  const { demos, company } = demosCatalog;
-  const frontendUrl =
-    process.env.NEXT_PUBLIC_VOLTGEAR_FRONTEND_URL || "https://demogear.softx.bd";
-  const adminUrl =
-    process.env.NEXT_PUBLIC_VOLTGEAR_ADMIN_URL || "https://demogear-admin.softx.bd";
+const bn = (n) => String(n).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
+const idx = (i) => bn(String(i + 1).padStart(2, "0"));
 
-  const features = [
-    {
-      icon: Zap,
-      title: "Fast storefront",
-      desc: "Next.js App Router with Cloudflare edge caching, so pages load quickly for visitors coming from Facebook ads.",
-    },
-    {
-      icon: BarChart3,
-      title: "Meta Pixel, CAPI and GTM",
-      desc: "Server-side Conversion API with deduplication. PageView, ViewContent, AddToCart, InitiateCheckout and Purchase are tracked from day one.",
-    },
-    {
-      icon: Truck,
-      title: "Steadfast and Pathao",
-      desc: "Book couriers in one click, track consignments, reconcile COD payments and catch duplicate orders.",
-    },
-    {
-      icon: LayoutGrid,
-      title: "Landing page builder",
-      desc: "Build single-product ad pages with order bumps, countdown timers and variant selection.",
-    },
-    {
-      icon: ShieldCheck,
-      title: "POS, inventory and accounts",
-      desc: "Staff roles and permissions, stock across warehouses, profit and loss reports, and branded PDF invoices.",
-    },
-    {
-      icon: Layers,
-      title: "Your brand, your domain",
-      desc: "Custom design, your own logo and domain, SEO sitemaps. No template lock-in.",
-    },
-  ];
+/** "০২ / লাইভ ডেমো" label + heading + text, the same rhythm in every section */
+function SectionHead({ index, label, title, subtitle, dark = false }) {
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 mb-12">
+      <div className="lg:col-span-7">
+        <p className={`text-[14px] font-medium ${dark ? "text-accent" : "text-brand"}`}>
+          <span className="font-mono text-[13px]">{index}</span> <span className={dark ? "text-white/30" : "text-muted/60"}>/</span> {label}
+        </p>
+        <h2 className={`mt-3 ${dark ? "text-[30px] sm:text-[40px] leading-[1.25] font-semibold text-white" : H2}`}>{title}</h2>
+      </div>
+      {subtitle && (
+        <p className={`lg:col-span-5 self-end ${dark ? "text-[17px] text-white/65 leading-[1.75]" : LEAD}`}>{subtitle}</p>
+      )}
+    </div>
+  );
+}
 
-  const plans = [
-    {
-      name: "Starter",
-      price: "৳18,000",
-      period: "one-time setup",
-      desc: "For new brands opening their first online store.",
-      popular: false,
-      items: [
-        "Next.js storefront and admin panel",
-        "Products, categories and collections",
-        "Cart, COD checkout and PDF invoices",
-        "Meta Pixel and GTM",
-        "Cloudflare setup",
-      ],
-    },
-    {
-      name: "Growth",
-      price: "৳32,000",
-      period: "one-time setup",
-      desc: "For brands scaling with Facebook and TikTok ads.",
-      popular: true,
-      items: [
-        "Everything in Starter",
-        "Meta Conversion API with deduplication",
-        "Steadfast and Pathao integration",
-        "Landing page builder with order bumps",
-        "Accounting, POS and P&L reports",
-      ],
-    },
-    {
-      name: "Enterprise",
-      price: "Custom",
-      period: "quoted per project",
-      desc: "Multi-branch setups, ERP integrations and a support agreement.",
-      popular: false,
-      items: [
-        "Custom design system",
-        "Multi-vendor or multi-warehouse sync",
-        "Custom payment gateway and ERP APIs",
-        "Priority engineering support",
-        "Dedicated cloud infrastructure",
-      ],
-    },
-  ];
+export default async function SoftXHomePage() {
+  const { site, copy, items, plans, demos, tutorials, testimonials } = await getSite();
+  const liveDemo = demos.find((d) => d.status === "live" && d.storefrontUrl);
+  const year = bn(new Date().getFullYear());
+  const whatsappHref = site.whatsapp ? `https://wa.me/${String(site.whatsapp).replace(/\D/g, "")}` : null;
+  let n = 0; // running section number
 
   return (
-    <div className="sx-site min-h-screen flex flex-col bg-white text-ink font-plex antialiased">
-      <SoftXNavbar />
+    <div className="sx-site min-h-screen flex flex-col bg-page text-ink font-sans antialiased">
+      <SoftXNavbar storefrontUrl={liveDemo?.storefrontUrl} adminUrl={liveDemo?.adminUrl} />
 
-      {/* HERO */}
+      {/* ---------------- HERO ---------------- */}
       <section className="relative bg-mist border-b border-line overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.55]"
+          className="sx-grid pointer-events-none absolute inset-0 opacity-70"
           style={{
-            backgroundImage:
-              "linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-            maskImage: "radial-gradient(ellipse at 70% 20%, black 10%, transparent 70%)",
-            WebkitMaskImage: "radial-gradient(ellipse at 70% 20%, black 10%, transparent 70%)",
+            maskImage: "radial-gradient(ellipse at 72% 18%, black 8%, transparent 68%)",
+            WebkitMaskImage: "radial-gradient(ellipse at 72% 18%, black 8%, transparent 68%)",
           }}
         />
         <div className={`${WRAP} relative py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center`}>
           <div className="lg:col-span-7">
-            <p className="inline-flex items-center gap-2 h-8 px-3 rounded-[4px] bg-white border border-line text-[13px] text-ink">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand" aria-hidden="true" />
-              E-commerce websites for Bangladeshi brands
-            </p>
-            <h1 className="mt-6 text-[40px] sm:text-[54px] lg:text-[60px] leading-[1.05] font-semibold tracking-[-0.03em] text-ink">
-              Stop taking orders in the inbox.{" "}
-              <span className="text-brand">Sell from your own website.</span>
+            {copy.hero.badge && (
+              <p className="inline-flex items-center gap-2 h-8 px-3 rounded-[4px] bg-surface border border-line text-[14px] text-ink">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand" aria-hidden="true" />
+                {copy.hero.badge}
+              </p>
+            )}
+            <h1 className="mt-6 text-[38px] sm:text-[52px] lg:text-[58px] leading-[1.22] font-semibold tracking-[-0.01em] text-ink">
+              {copy.hero.titleLead}{" "}
+              <span className="text-brand">{copy.hero.titleHighlight}</span>
             </h1>
-            <p className="mt-6 text-[17px] sm:text-[18px] text-muted leading-relaxed max-w-xl">
-              We build your online store and the admin panel that runs your whole
-              business: orders, packaging, Steadfast and Pathao booking, follow-up
-              calls, stock and profit. Set up for Facebook ads from day one.
-            </p>
+            <p className="mt-6 text-[18px] sm:text-[19px] font-light text-muted leading-[1.8] max-w-xl">{copy.hero.subtitle}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#contact" className={BTN_PRIMARY}>
-                Get your website
-                <ArrowRight size={17} />
+                {copy.hero.primaryCta}
+                <ArrowRight size={18} />
               </a>
-              <a href="#demos" className={BTN_SECONDARY}>
-                See a live store
-              </a>
+              {demos.length > 0 && (
+                <a href="#demos" className={BTN_SECONDARY}>
+                  {copy.hero.secondaryCta}
+                </a>
+              )}
             </div>
-            <ul className="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 max-w-xl">
-              {[
-                "Your own domain and brand",
-                "Cash on delivery checkout",
-                "Steadfast and Pathao built in",
-                "Meta Pixel, Conversion API and GTM",
-              ].map((t) => (
-                <li key={t} className="flex gap-2 text-[15px] text-ink">
-                  <Check size={18} className="text-brand shrink-0 mt-0.5" aria-hidden="true" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* What you get: one store, one back office */}
-          <div className="lg:col-span-5">
-            <div className="rounded-[6px] border border-line bg-white shadow-[0_24px_48px_-28px_rgba(13,21,38,0.35)]">
-              <div className="px-5 py-4 border-b border-line flex items-center justify-between">
-                <p className="text-sm font-semibold text-ink">What you get</p>
-                <span className="text-[12px] text-muted">One setup, ready to sell</span>
-              </div>
-              <ol className="divide-y divide-line">
-                {[
-                  [Store, "Online store", "Product pages, collections, cart and COD checkout on your domain."],
-                  [ClipboardList, "Order management", "Confirm, pack and ship. Courier status updates by itself."],
-                  [PhoneCall, "Follow-up calls", "Failed checkouts and pending orders in one call list."],
-                  [Wallet, "Accounts and profit", "Expenses, salaries, returns and a real profit and loss."],
-                ].map(([Icon, title, desc], i) => (
-                  <li key={title} className="px-5 py-4 flex gap-4">
-                    <span className="w-9 h-9 shrink-0 rounded-[4px] bg-brand/10 text-brand flex items-center justify-center">
-                      <Icon size={18} aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="text-[15px] font-semibold text-ink">
-                        <span className="text-muted font-normal mr-1.5">{String(i + 1).padStart(2, "0")}</span>
-                        {title}
-                      </p>
-                      <p className="mt-0.5 text-[14px] text-muted leading-relaxed">{desc}</p>
-                    </div>
+            {items.hero_points?.length > 0 && (
+              <ul className="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 max-w-xl">
+                {items.hero_points.map((p) => (
+                  <li key={p.id} className="flex gap-2 text-[16px] text-ink">
+                    <Check size={19} className="text-brand shrink-0 mt-0.5" aria-hidden="true" />
+                    {p.title}
                   </li>
                 ))}
-              </ol>
-            </div>
+              </ul>
+            )}
           </div>
+
+          {/* Console-style card: what the client gets */}
+          {items.what_you_get?.length > 0 && (
+            <div className="lg:col-span-5">
+              <div className="rounded-[6px] border border-line bg-surface shadow-[0_24px_48px_-28px_rgba(13,21,38,0.4)]">
+                <div className="h-11 px-4 flex items-center gap-3 border-b border-line">
+                  <div className="flex gap-1.5" aria-hidden="true">
+                    <span className="w-2.5 h-2.5 rounded-full bg-line" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-line" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-line" />
+                  </div>
+                  <span className="font-mono text-[12px] text-muted truncate">admin.yourbrand.com</span>
+                  <span className="ml-auto inline-flex items-center gap-1.5 text-[12.5px] text-brand">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand" aria-hidden="true" /> {copy.heroPanel.title}
+                  </span>
+                </div>
+                <ol className="divide-y divide-line">
+                  {items.what_you_get.map((it, i) => (
+                    <li key={it.id} className="px-5 py-4 flex gap-4">
+                      <span className="w-10 h-10 shrink-0 rounded-[4px] bg-brand-soft text-brand flex items-center justify-center">
+                        <Icon name={it.icon} size={19} aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-[16px] font-semibold text-ink">
+                          <span className="font-mono text-[12px] text-muted font-normal mr-2">{idx(i)}</span>
+                          {it.title}
+                        </p>
+                        {it.description && <p className="mt-0.5 text-[15px] text-muted leading-relaxed">{it.description}</p>}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                {copy.heroPanel.subtitle && (
+                  <div className="px-5 py-3 border-t border-line bg-mist text-[14px] text-muted flex items-center gap-2">
+                    <span className="font-mono text-[12px] text-brand">$</span> {copy.heroPanel.subtitle}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* SPEC STRIP */}
-      <section className="border-b border-line">
-        <dl className={`${WRAP} grid grid-cols-1 sm:grid-cols-3`}>
-          {[
-            ["Courier", "Steadfast and Pathao booking built in"],
-            ["Tracking", "Meta Pixel, Conversion API and GTM"],
-            ["You get", "Storefront, admin panel, POS and accounts"],
-          ].map(([term, def], i) => (
-            <div
-              key={term}
-              className={`py-6 sm:py-8 ${i > 0 ? "border-t sm:border-t-0 sm:border-l border-line sm:pl-8" : ""}`}
-            >
-              <dt className="text-sm text-muted">{term}</dt>
-              <dd className="mt-1 text-base font-medium text-ink">{def}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      {/* ---------------- SPEC STRIP ---------------- */}
+      {items.stats?.length > 0 && (
+        <section className="border-b border-line bg-page">
+          <dl className={`${WRAP} grid grid-cols-1 sm:grid-cols-3`}>
+            {items.stats.map((s, i) => (
+              <div key={s.id} className={`py-6 sm:py-8 ${i > 0 ? "border-t sm:border-t-0 sm:border-l border-line sm:pl-8" : ""}`}>
+                <dt className="text-[14px] text-muted">{s.title}</dt>
+                <dd className="mt-1.5 text-[17px] font-medium text-ink">{s.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
-      {/* LIVE DEMO */}
-      <section id="demos" className="py-20 sm:py-24 scroll-mt-16">
-        <div className={WRAP}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-10">
-            <h2 className={`lg:col-span-6 ${H2}`}>See a store we built, working live</h2>
-            <p className="lg:col-span-5 lg:col-start-8 text-base text-muted leading-relaxed self-end">
-              This is not a screenshot. Switch between the storefront your customers
-              see and the admin panel your team uses. More demo stores are on the way.
-            </p>
+      {/* ---------------- LIVE DEMO ---------------- */}
+      {demos.length > 0 && (
+        <section id="demos" className="py-20 sm:py-24 scroll-mt-16 bg-page">
+          <div className={WRAP}>
+            <SectionHead index={idx(n++)} label="লাইভ ডেমো" title={copy.demos.title} subtitle={copy.demos.subtitle} />
+            <LiveDemoPreview demos={demos} note={copy.demos.note} />
           </div>
-          <LiveDemoPreview demos={demos} frontendUrl={frontendUrl} adminUrl={adminUrl} />
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* WHY SOFTX */}
-      <section id="why" className="py-20 sm:py-28 bg-ink text-white scroll-mt-16">
-        <div className={WRAP}>
+      {/* ---------------- WHY SOFTX ---------------- */}
+      <section id="why" className="relative py-20 sm:py-28 bg-deep text-white scroll-mt-16 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+            maskImage: "radial-gradient(ellipse at 20% 30%, black 10%, transparent 65%)",
+            WebkitMaskImage: "radial-gradient(ellipse at 20% 30%, black 10%, transparent 65%)",
+          }}
+        />
+        <div className={`${WRAP} relative`}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5">
-              <p className="text-sm font-medium text-[#8fb3ff]">Why we built SoftX</p>
-              <h2 className="mt-3 text-[30px] sm:text-[38px] leading-[1.15] font-semibold tracking-[-0.02em]">
-                Bangladeshi brands deserve better than inbox orders and spreadsheets.
-              </h2>
-              <p className="mt-5 text-base text-white/70 leading-relaxed">
-                Most online sellers here run on a Facebook page, a notebook and a
-                courier app. Orders get lost, the same customer is called twice and
-                nobody knows the real profit after returns. Our goal is simple: give
-                every growing brand its own website and one place to run the business,
-                built the way Bangladesh actually sells.
+              <p className="text-[14px] font-medium text-accent">
+                <span className="font-mono text-[13px]">{idx(n++)}</span> <span className="text-white/30">/</span> {copy.why.eyebrow}
               </p>
+              <h2 className="mt-3 text-[30px] sm:text-[38px] leading-[1.3] font-semibold">{copy.why.title}</h2>
+              <p className="mt-5 text-[17px] text-white/65 leading-[1.8] font-light">{copy.why.body}</p>
             </div>
-            <div className="lg:col-span-6 lg:col-start-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8">
-              {[
-                [MapPin, "Made for how Bangladesh sells", "Cash on delivery, 01-numbers, Steadfast and Pathao, Dhaka and outside-Dhaka delivery charges."],
-                [Layers, "Everything in one panel", "Orders, packaging, courier, follow-up calls, stock and accounts. No more five different apps."],
-                [BarChart3, "Ads you can measure", "Meta Pixel and Conversion API send every purchase, so your ad budget goes to what works."],
-                [LifeBuoy, "We stay after launch", "Video tutorials, staff training and support, so your team runs the store with confidence."],
-              ].map(([Icon, title, desc]) => (
-                <div key={title} className="py-6 border-t border-white/15">
-                  <Icon size={22} strokeWidth={1.75} className="text-[#8fb3ff]" aria-hidden="true" />
-                  <h3 className="mt-3 text-lg font-semibold">{title}</h3>
-                  <p className="mt-2 text-[15px] text-white/65 leading-relaxed">{desc}</p>
+            {items.why?.length > 0 && (
+              <div className="lg:col-span-6 lg:col-start-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8">
+                {items.why.map((w) => (
+                  <div key={w.id} className="py-6 border-t border-white/15">
+                    <Icon name={w.icon} size={22} strokeWidth={1.75} className="text-accent" aria-hidden="true" />
+                    <h3 className="mt-3 text-[19px] font-semibold">{w.title}</h3>
+                    {w.description && <p className="mt-2 text-[16px] text-white/65 leading-relaxed">{w.description}</p>}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- HOW WE WORK ---------------- */}
+      {items.steps?.length > 0 && (
+        <section className="py-20 sm:py-24 border-b border-line bg-page">
+          <div className={WRAP}>
+            <SectionHead index={idx(n++)} label="কাজের ধাপ" title={copy.steps.title} subtitle={copy.steps.subtitle} />
+            <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8">
+              {items.steps.map((s, i) => (
+                <li key={s.id} className="py-7 border-t-2 border-ink">
+                  <p className="font-mono text-[14px] text-brand">{idx(i)}</p>
+                  <h3 className="mt-3 text-[19px] font-semibold text-ink">{s.title}</h3>
+                  {s.description && <p className="mt-2 text-[16px] text-muted leading-relaxed">{s.description}</p>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
+      {/* ---------------- FEATURES ---------------- */}
+      {items.features?.length > 0 && (
+        <section id="features" className="py-20 sm:py-28 bg-mist border-b border-line scroll-mt-16">
+          <div className={WRAP}>
+            <SectionHead index={idx(n++)} label="ফিচার" title={copy.features.title} subtitle={copy.features.subtitle} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-line">
+              {items.features.map((f) => (
+                <div key={f.id} className="p-7 border-r border-b border-line bg-surface/60 hover:bg-surface transition-colors">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-[4px] border border-line text-brand bg-surface">
+                    <Icon name={f.icon} size={20} strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-5 text-[19px] font-semibold text-ink">{f.title}</h3>
+                  {f.description && <p className="mt-2 text-[16px] text-muted leading-relaxed">{f.description}</p>}
                 </div>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* HOW WE WORK */}
-      <section className="py-20 sm:py-24 border-b border-line">
-        <div className={WRAP}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-12">
-            <h2 className={`lg:col-span-6 ${H2}`}>From first call to first order</h2>
-            <p className="lg:col-span-5 lg:col-start-8 text-base text-muted leading-relaxed self-end">
-              You focus on products and ads. We handle the website, the setup and
-              training your team.
-            </p>
+      {/* ---------------- VIDEO TUTORIALS ---------------- */}
+      {tutorials.length > 0 && (
+        <section id="tutorials" className="py-20 sm:py-28 bg-page border-b border-line scroll-mt-16">
+          <div className={WRAP}>
+            <SectionHead index={idx(n++)} label="ভিডিও টিউটোরিয়াল" title={copy.tutorials.title} subtitle={copy.tutorials.subtitle} />
+            <VideoTutorialsSection tutorials={tutorials} />
           </div>
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8">
-            {[
-              ["Tell us about your business", "What you sell, how orders come in today and which courier you use."],
-              ["We set up your store", "Your logo, colours, domain, products, courier and Meta tracking."],
-              ["Train your team", "Staff roles for orders, packaging and calls, with video guides."],
-              ["Launch and grow", "Run ads to your own site and see orders, returns and profit in one place."],
-            ].map(([title, desc], i) => (
-              <li key={title} className="py-7 border-t-2 border-ink">
-                <p className="text-sm font-plexmono text-brand">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-3 text-lg font-semibold text-ink">{title}</h3>
-                <p className="mt-2 text-[15px] text-muted leading-relaxed">{desc}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <VideoTutorialsSection />
-
-      {/* FEATURES */}
-      <section id="features" className="py-20 sm:py-28 bg-mist border-t border-line">
-        <div className={WRAP}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-12">
-            <h2 className={`lg:col-span-6 ${H2}`}>What comes with every store</h2>
-            <p className="lg:col-span-5 lg:col-start-8 text-base text-muted leading-relaxed self-end">
-              The parts a brand selling through ads actually needs, set up and
-              connected before launch.
-            </p>
+      {/* ---------------- REVIEWS ---------------- */}
+      {testimonials.length > 0 && (
+        <section id="reviews" className="py-20 sm:py-28 bg-mist border-b border-line scroll-mt-16">
+          <div className={WRAP}>
+            <SectionHead index={idx(n++)} label="রিভিউ" title={copy.testimonials.title} subtitle={copy.testimonials.subtitle} />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {testimonials.map((t) => (
+                <figure key={t.id} className="flex flex-col rounded-[6px] border border-line bg-surface p-6">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex gap-0.5" aria-label={`৫-এর মধ্যে ${bn(t.rating)}`}>
+                      {[1, 2, 3, 4, 5].map((s) => (
+                        <Star key={s} size={16} className={s <= t.rating ? "fill-amber-400 text-amber-400" : "text-line"} aria-hidden="true" />
+                      ))}
+                    </span>
+                    <Quote size={22} className="text-line" aria-hidden="true" />
+                  </div>
+                  <blockquote className="mt-4 flex-1 text-[16.5px] text-ink leading-[1.8]">{t.text}</blockquote>
+                  <figcaption className="mt-6 pt-5 border-t border-line flex items-center gap-3">
+                    {t.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={t.image} alt="" className="h-11 w-11 rounded-full object-cover border border-line" loading="lazy" />
+                    ) : (
+                      <span className="h-11 w-11 rounded-full bg-brand-soft text-brand flex items-center justify-center text-[17px] font-semibold">{t.name.slice(0, 1)}</span>
+                    )}
+                    <span className="min-w-0">
+                      <span className="block text-[16px] font-semibold text-ink truncate">{t.name}</span>
+                      {(t.role || t.company) && <span className="block text-[14px] text-muted truncate">{[t.role, t.company].filter(Boolean).join(", ")}</span>}
+                    </span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
+        </section>
+      )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10">
-            {features.map((f) => {
-              const Icon = f.icon;
-              return (
-                <div key={f.title} className="py-7 border-t border-line">
-                  <Icon size={22} strokeWidth={1.75} className="text-brand" />
-                  <h3 className="mt-4 text-lg font-semibold text-ink">{f.title}</h3>
-                  <p className="mt-2 text-[15px] text-muted leading-relaxed">{f.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* PRICING */}
-      <section id="pricing" className="py-20 sm:py-28 border-t border-line">
-        <div className={WRAP}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-12">
-            <h2 className={`lg:col-span-6 ${H2}`}>Pricing</h2>
-            <p className="lg:col-span-5 lg:col-start-8 text-base text-muted leading-relaxed self-end">
-              One-time setup fee. Most stores are ready to launch within days.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 border border-line rounded-[6px] overflow-hidden">
-            {plans.map((plan, i) => (
-              <div
-                key={plan.name}
-                className={`flex flex-col p-7 sm:p-8 ${i > 0 ? "border-t md:border-t-0 md:border-l border-line" : ""} ${
-                  plan.popular ? "bg-white shadow-[inset_0_3px_0_var(--color-brand)]" : "bg-white"
-                }`}
-              >
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-lg font-semibold text-ink">{plan.name}</h3>
-                  {plan.popular && (
-                    <span className="text-sm font-medium text-brand">Recommended</span>
-                  )}
-                </div>
-                <p className="mt-1 text-[15px] text-muted">{plan.desc}</p>
-                <p className="mt-6 text-[40px] leading-none font-semibold tracking-[-0.02em] text-ink">
-                  {plan.price}
-                </p>
-                <p className="mt-2 text-sm text-muted">{plan.period}</p>
-
-                <ul className="mt-7 pt-6 border-t border-line space-y-3 flex-1">
-                  {plan.items.map((item) => (
-                    <li key={item} className="flex gap-2.5 text-[15px] text-ink">
-                      <Check size={18} className="text-brand shrink-0 mt-0.5" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-
-                <a
-                  href="#contact"
-                  className={`mt-8 ${plan.popular ? BTN_PRIMARY : BTN_SECONDARY} w-full`}
+      {/* ---------------- PRICING ---------------- */}
+      {plans.length > 0 && (
+        <section id="pricing" className="py-20 sm:py-28 bg-page border-b border-line scroll-mt-16">
+          <div className={WRAP}>
+            <SectionHead index={idx(n++)} label="প্রাইস" title={copy.pricing.title} subtitle={copy.pricing.subtitle} />
+            <div className={`grid grid-cols-1 ${plans.length >= 3 ? "md:grid-cols-3" : plans.length === 2 ? "md:grid-cols-2" : ""} border border-line rounded-[6px] overflow-hidden`}>
+              {plans.map((plan, i) => (
+                <div
+                  key={plan.id}
+                  className={`flex flex-col p-7 sm:p-8 bg-surface ${i > 0 ? "border-t md:border-t-0 md:border-l border-line" : ""} ${
+                    plan.popular ? "shadow-[inset_0_3px_0_var(--sx-brand)]" : ""
+                  }`}
                 >
-                  {plan.price === "Custom" ? "Ask for a quote" : `Choose ${plan.name}`}
-                </a>
-              </div>
-            ))}
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="text-[20px] font-semibold text-ink">{plan.name}</h3>
+                    {plan.popular && <span className="text-[14px] font-medium text-brand">{copy.pricing.popularLabel}</span>}
+                  </div>
+                  {plan.description && <p className="mt-1 text-[16px] text-muted">{plan.description}</p>}
+                  <p className="mt-6 text-[40px] leading-none font-semibold text-ink">{plan.price}</p>
+                  {plan.period && <p className="mt-3 text-[15px] text-muted">{plan.period}</p>}
+                  {plan.features?.length > 0 && (
+                    <ul className="mt-7 pt-6 border-t border-line space-y-3 flex-1">
+                      {plan.features.map((item) => (
+                        <li key={item} className="flex gap-2.5 text-[16px] text-ink">
+                          <Check size={19} className="text-brand shrink-0 mt-0.5" aria-hidden="true" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <a href={`?plan=${encodeURIComponent(plan.name)}#contact`} className={`mt-8 ${plan.popular ? BTN_PRIMARY : BTN_SECONDARY} w-full`}>
+                    {plan.ctaLabel || "যোগাযোগ করুন"}
+                  </a>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* CONTACT */}
-      <section id="contact" className="bg-ink text-white">
-        <div className={`${WRAP} py-20 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10`}>
-          <div className="lg:col-span-6">
-            <h2 className="text-[30px] sm:text-[38px] leading-[1.15] font-semibold tracking-[-0.02em]">
-              Tell us about your store
-            </h2>
-            <p className="mt-4 text-base text-white/70 leading-relaxed max-w-md">
-              Send us what you sell and how you get orders today. We will reply
-              with a plan and a timeline.
+      {/* ---------------- FAQ ---------------- */}
+      {items.faq?.length > 0 && (
+        <section id="faq" className="py-20 sm:py-24 bg-mist border-b border-line scroll-mt-16">
+          <div className={`${WRAP} grid grid-cols-1 lg:grid-cols-12 gap-10`}>
+            <div className="lg:col-span-4">
+              <p className="text-[14px] font-medium text-brand">
+                <span className="font-mono text-[13px]">{idx(n++)}</span> <span className="text-muted/60">/</span> প্রশ্নোত্তর
+              </p>
+              <h2 className={`mt-3 ${H2}`}>{copy.faq.title}</h2>
+              {copy.faq.subtitle && <p className={`mt-4 ${LEAD}`}>{copy.faq.subtitle}</p>}
+            </div>
+            <div className="lg:col-span-8 border-t border-line">
+              {items.faq.map((q) => (
+                <details key={q.id} className="sx-faq group border-b border-line">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-[18px] font-medium text-ink">
+                    {q.title}
+                    <Plus size={20} className="shrink-0 mt-1 text-muted transition-transform group-open:rotate-45" aria-hidden="true" />
+                  </summary>
+                  <RichText text={q.description} className="pb-6 -mt-1 text-[16px] text-muted leading-[1.8] max-w-3xl" />
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ---------------- CONTACT ---------------- */}
+      <section id="contact" className="bg-deep text-white scroll-mt-16 border-t border-white/10">
+        <div className={`${WRAP} py-20 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14`}>
+          <div className="lg:col-span-5">
+            <p className="text-[14px] font-medium text-accent">
+              <span className="font-mono text-[13px]">{idx(n++)}</span> <span className="text-white/30">/</span> যোগাযোগ
             </p>
+            <h2 className="mt-3 text-[30px] sm:text-[40px] leading-[1.25] font-semibold">{copy.contact.title}</h2>
+            <p className="mt-4 text-[17px] text-white/65 leading-[1.8] max-w-md">{copy.contact.subtitle}</p>
+            <dl className="mt-9 divide-y divide-white/10 border-y border-white/10">
+              {site.phone && (
+                <div className="py-4 flex items-center gap-4">
+                  <dt className="flex items-center gap-2 w-28 text-white/50 text-[15px]"><Phone size={16} /> ফোন</dt>
+                  <dd><a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className="text-[16px] hover:underline underline-offset-4">{site.phone}</a></dd>
+                </div>
+              )}
+              {whatsappHref && (
+                <div className="py-4 flex items-center gap-4">
+                  <dt className="flex items-center gap-2 w-28 text-white/50 text-[15px]"><MessageCircle size={16} /> হোয়াটসঅ্যাপ</dt>
+                  <dd><a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="text-[16px] hover:underline underline-offset-4">মেসেজ করুন</a></dd>
+                </div>
+              )}
+              {site.email && (
+                <div className="py-4 flex items-center gap-4">
+                  <dt className="flex items-center gap-2 w-28 text-white/50 text-[15px]"><Mail size={16} /> ইমেইল</dt>
+                  <dd><a href={`mailto:${site.email}`} className="text-[16px] hover:underline underline-offset-4">{site.email}</a></dd>
+                </div>
+              )}
+              {site.address && (
+                <div className="py-4 flex items-center gap-4">
+                  <dt className="flex items-center gap-2 w-28 text-white/50 text-[15px]"><MapPin size={16} /> অফিস</dt>
+                  <dd className="text-[16px]">{site.address}</dd>
+                </div>
+              )}
+            </dl>
           </div>
-          <dl className="lg:col-span-5 lg:col-start-8 divide-y divide-white/15 border-y border-white/15">
-            <div className="py-4 flex justify-between gap-6">
-              <dt className="text-white/60">Email</dt>
-              <dd>
-                <a href={`mailto:${company.email}`} className="hover:underline underline-offset-4">
-                  {company.email}
-                </a>
-              </dd>
-            </div>
-            <div className="py-4 flex justify-between gap-6">
-              <dt className="text-white/60">Phone</dt>
-              <dd>
-                <a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`} className="hover:underline underline-offset-4">
-                  {company.phone}
-                </a>
-              </dd>
-            </div>
-            <div className="py-4 flex justify-between gap-6">
-              <dt className="text-white/60">Office</dt>
-              <dd>{company.location}</dd>
-            </div>
-          </dl>
+          <div className="lg:col-span-7">
+            <ContactForm title={copy.contact.formTitle} successMessage={copy.contact.successMessage} />
+          </div>
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="mt-auto bg-white border-t border-line">
-        <div className={`${WRAP} py-10 flex flex-col md:flex-row md:items-center justify-between gap-6`}>
-          <Link href="/" className="shrink-0">
-            <Image
-              src="/softx-logo.png"
-              alt="SoftX Easy Software Solution"
-              width={145}
-              height={40}
-              className="h-8 w-auto object-contain"
-            />
-          </Link>
-          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted" aria-label="Footer">
-            <a href={frontendUrl} target="_blank" rel="noopener noreferrer" className="hover:text-ink">Demo store</a>
-            <a href={adminUrl} target="_blank" rel="noopener noreferrer" className="hover:text-ink">Demo admin panel</a>
-            <a href="#pricing" className="hover:text-ink">Pricing</a>
-            <a href="#contact" className="hover:text-ink">Contact</a>
+      {/* ---------------- FOOTER ---------------- */}
+      <footer className="mt-auto bg-page border-t border-line">
+        <div className={`${WRAP} py-10 grid gap-8 md:grid-cols-[1.2fr_1fr_auto] md:items-start`}>
+          <div>
+            <Link href="/" className="inline-block" aria-label="SoftX">
+              <Image src="/softx-logo.png" alt="SoftX Easy Software Solution" width={145} height={40} className="h-8 w-auto object-contain dark:invert dark:hue-rotate-180" />
+            </Link>
+            {site.footerNote && <p className="mt-3 text-[15px] text-muted max-w-sm leading-relaxed">{site.footerNote}</p>}
+          </div>
+          <nav className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[15px] text-muted" aria-label="ফুটার">
+            {liveDemo?.storefrontUrl && <a href={liveDemo.storefrontUrl} target="_blank" rel="noopener noreferrer" className="hover:text-ink">ডেমো স্টোর</a>}
+            {liveDemo?.adminUrl && <a href={liveDemo.adminUrl} target="_blank" rel="noopener noreferrer" className="hover:text-ink">ডেমো অ্যাডমিন</a>}
+            <a href="#features" className="hover:text-ink">ফিচার</a>
+            <a href="#pricing" className="hover:text-ink">প্রাইস</a>
+            <a href="#tutorials" className="hover:text-ink">টিউটোরিয়াল</a>
+            <a href="#contact" className="hover:text-ink">যোগাযোগ</a>
           </nav>
-          <p className="text-sm text-muted">
-            © {new Date().getFullYear()} SoftX ({company.domain})
-          </p>
+          <div className="flex flex-col gap-3 md:items-end">
+            <div className="flex gap-2">
+              {[
+                [site.facebook, "Facebook"],
+                [site.youtube, "YouTube"],
+                [site.linkedin, "LinkedIn"],
+              ]
+                .filter(([href]) => href)
+                .map(([href, label]) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="h-9 px-3 inline-flex items-center rounded-[4px] border border-line text-[14px] text-muted hover:text-ink hover:border-ink/30">
+                    {label}
+                  </a>
+                ))}
+            </div>
+            <p className="text-[14px] text-muted">© {year} {site.brandName} ({site.domain})</p>
+          </div>
         </div>
       </footer>
     </div>

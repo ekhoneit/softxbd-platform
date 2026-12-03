@@ -1,44 +1,51 @@
 import "./globals.css";
+import Script from "next/script";
 import { Toaster } from "react-hot-toast";
+import { getSite } from "@/lib/site";
 
-export const metadata = {
-  title: "SoftXBD | Enterprise E-Commerce Software & Storefront Solutions",
-  description:
-    "Launch high-converting, blazing-fast e-commerce websites with full admin panel, inventory, POS, courier & analytics. Built by SoftXBD (softx.bd).",
-  icons: {
-    icon: [{ url: "/softx-favicon.png?v=3", type: "image/png" }],
-    shortcut: "/softx-favicon.png?v=3",
-    apple: "/softx-favicon.png?v=3",
-  },
+export async function generateMetadata() {
+  const { site } = await getSite();
+  return {
+    title: site.seoTitle,
+    description: site.seoDescription,
+    metadataBase: new URL(`https://${site.domain || "softx.bd"}`),
+    openGraph: { title: site.seoTitle, description: site.seoDescription, locale: "bn_BD", type: "website" },
+    icons: {
+      icon: [{ url: "/softx-favicon.png?v=3", type: "image/png" }],
+      shortcut: "/softx-favicon.png?v=3",
+      apple: "/softx-favicon.png?v=3",
+    },
+  };
+}
+
+export const viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#070b14" },
+  ],
 };
+
+// Saved choice, else the device setting. Runs before paint so there is no flash.
+const themeScript = `(function(){try{var t=localStorage.getItem('sx-theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark')}catch(e){}})()`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="h-full scroll-smooth antialiased">
+    <html lang="bn" className="h-full scroll-smooth antialiased" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 font-sans">
+      <body className="min-h-full flex flex-col font-sans">
+        <Script id="sx-theme" strategy="beforeInteractive">{themeScript}</Script>
         <Toaster
           position="top-right"
           toastOptions={{
-            duration: 3000,
-            style: {
-              borderRadius: "6px",
-              background: "#0F172A",
-              color: "#F8FAFC",
-              fontSize: "13px",
-              fontWeight: 600,
-            },
+            duration: 3500,
+            style: { borderRadius: "6px", background: "#0d1526", color: "#f8fafc", fontSize: "15px" },
           }}
         />
         {children}
