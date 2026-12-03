@@ -16,4 +16,4 @@ npm run seed           # first admin + website content (never overwrites)
 npm run dev            # http://localhost:3012
 ```
 
-`npm run seed` prints the admin email and password. Set `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` to choose them.
+`npm run seed` sets the admin login: `owner@softx.bd` / `softx1234` (running it again resets that password). Set `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` to use others.

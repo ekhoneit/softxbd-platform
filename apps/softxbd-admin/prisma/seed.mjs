@@ -1,28 +1,41 @@
 // Seed the softxbd schema: first admin account + website content.
-// Safe to run again: it never overwrites anything that already exists.
+// Safe to run again: website content is never overwritten; the admin password is reset to the seed one.
 //   npm run seed
-//   SEED_ADMIN_EMAIL=you@softx.bd SEED_ADMIN_PASSWORD=... npm run seed
+//   default admin: owner@softx.bd / softx1234 (override with SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD)
 import { readFileSync } from "node:fs";
-import { randomUUID, randomBytes } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { PrismaClient } from "@prisma/client";
 import { hashPassword } from "better-auth/crypto";
 
 const prisma = new PrismaClient();
 const defaults = JSON.parse(readFileSync(new URL("./defaults.json", import.meta.url), "utf8"));
 
+// Admin login set by the seed. Running the seed again puts this password back.
+const ADMIN_EMAIL = (process.env.SEED_ADMIN_EMAIL || "owner@softx.bd").toLowerCase();
+const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD || "softx1234";
+
 async function seedAdmin() {
-  const email = (process.env.SEED_ADMIN_EMAIL || "owner@softx.bd").toLowerCase();
-  const existing = await prisma.user.findUnique({ where: { email } });
-  if (existing) return console.log(`admin: ${email} already exists (password unchanged)`);
-  const password = process.env.SEED_ADMIN_PASSWORD || `Sx-${randomBytes(6).toString("base64url")}`;
+  const hash = await hashPassword(ADMIN_PASSWORD);
+  const existing = await prisma.user.findUnique({ where: { email: ADMIN_EMAIL }, include: { accounts: true } });
+  if (existing) {
+    const credential = existing.accounts.find((a) => a.providerId === "credential");
+    if (credential) {
+      await prisma.account.update({ where: { id: credential.id }, data: { password: hash } });
+    } else {
+      await prisma.account.create({ data: { id: randomUUID(), accountId: existing.id, providerId: "credential", userId: existing.id, password: hash } });
+    }
+    await prisma.user.update({ where: { id: existing.id }, data: { role: "admin" } });
+    console.log(`admin updated -> email: ${ADMIN_EMAIL}  password: ${ADMIN_PASSWORD}`);
+    return;
+  }
   const id = randomUUID();
   await prisma.user.create({
     data: {
-      id, name: process.env.SEED_ADMIN_NAME || "SoftX Admin", email, role: "admin", emailVerified: true,
-      accounts: { create: { id: randomUUID(), accountId: id, providerId: "credential", password: await hashPassword(password) } },
+      id, name: process.env.SEED_ADMIN_NAME || "SoftX Admin", email: ADMIN_EMAIL, role: "admin", emailVerified: true,
+      accounts: { create: { id: randomUUID(), accountId: id, providerId: "credential", password: hash } },
     },
   });
-  console.log(`admin created -> email: ${email}  password: ${password}`);
+  console.log(`admin created -> email: ${ADMIN_EMAIL}  password: ${ADMIN_PASSWORD}`);
 }
 
 async function seedContent() {
