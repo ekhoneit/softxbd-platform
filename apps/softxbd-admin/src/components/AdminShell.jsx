@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import toast from "react-hot-toast";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard, Type, LayoutGrid, Tag, MonitorPlay, PlayCircle, Star, Inbox, Users, UserCog, Briefcase, Building2,
+  Package, Contact, LifeBuoy, MessagesSquare,
   LogOut, ExternalLink, Menu, X,
 } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
@@ -24,6 +26,15 @@ const NAV = [
       { href: "/clients", label: "Trusted by", icon: Building2 },
       { href: "/tutorials", label: "Video tutorials", icon: PlayCircle },
       { href: "/reviews", label: "Reviews", icon: Star },
+    ],
+  },
+  {
+    section: "Clients",
+    items: [
+      { href: "/chat", label: "Live chat", icon: MessagesSquare, badgeKey: "unreadChats" },
+      { href: "/orders", label: "Orders", icon: Package, badgeKey: "newOrders" },
+      { href: "/accounts", label: "Clients", icon: Contact },
+      { href: "/tickets", label: "Tickets", icon: LifeBuoy, badgeKey: "openTickets" },
     ],
   },
   { section: "Sales", items: [{ href: "/leads", label: "Leads", icon: Inbox, badgeKey: "newLeads" }] },
@@ -100,14 +111,44 @@ function SidebarContent({ user, counts, onNavigate }) {
   );
 }
 
-export default function AdminShell({ user, counts, children }) {
+export default function AdminShell({ user, counts: initialCounts, children }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [counts, setCounts] = useState(initialCounts || {});
+  const lastUnread = useRef(null);
+
+  // Heartbeat: marks this agent online (live chat is shared between online agents),
+  // hands waiting chats out, and refreshes the sidebar badges.
+  useEffect(() => {
+    let stop = false;
+    const beat = async () => {
+      try {
+        const res = await fetch("/api/admin/presence", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+        if (!res.ok || stop) return;
+        const { data } = await res.json();
+        setCounts((c) => ({ ...c, ...data }));
+        if (lastUnread.current !== null && data.unreadChats > lastUnread.current && !window.location.pathname.startsWith("/chat")) {
+          toast("New live chat message", { icon: "💬" });
+        }
+        lastUnread.current = data.unreadChats;
+        document.title = document.title.replace(/^\(\d+\) /, "");
+        if (data.unreadChats > 0) document.title = `(${data.unreadChats}) ${document.title}`;
+      } catch {}
+    };
+    beat();
+    const t = setInterval(beat, 30000);
+    return () => {
+      stop = true;
+      clearInterval(t);
+    };
+  }, []);
   const [signingOut, setSigningOut] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
   const websiteUrl = process.env.NEXT_PUBLIC_WEBSITE_URL || "https://softx.bd";
 
-  useEffect(() => setMobileOpen(false), [pathname]);
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   const signOut = async () => {
     setSigningOut(true);

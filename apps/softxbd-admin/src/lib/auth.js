@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
@@ -19,7 +20,7 @@ export const auth = betterAuth({
   },
   user: {
     additionalFields: {
-      role: { type: "string", defaultValue: "admin", input: false },
+      role: { type: "string", defaultValue: "client", input: false },
     },
   },
   session: {
@@ -28,5 +29,7 @@ export const auth = betterAuth({
     cookieCache: { enabled: true, maxAge: 5 * 60 },
   },
   rateLimit: { enabled: true, window: 60, max: 30 },
+  // same id format as the softx.bd portal (softx.bd/portal/<uuid>)
+  advanced: { database: { generateId: () => randomUUID() } },
   plugins: [nextCookies()],
 });

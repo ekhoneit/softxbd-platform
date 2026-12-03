@@ -30,6 +30,14 @@ export default function LoginForm({ next = "/" }) {
       );
       return;
     }
+    // clients share the user table: they belong in the portal, not here
+    const { data } = await authClient.getSession();
+    if (data?.user && !["admin", "editor"].includes(data.user.role)) {
+      await authClient.signOut();
+      setLoading(false);
+      setError("This is a client account. Clients sign in at softx.bd/portal.");
+      return;
+    }
     router.replace(next);
     router.refresh();
   };

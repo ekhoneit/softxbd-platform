@@ -9,6 +9,7 @@
 ## Dokploy Deployment
 Create 3 Applications from this repository:
 1. **softxbd** — Build Path: `/apps/softxbd`, Port: `3000`, Env: `SOFTX_API_URL=https://admin.softx.bd`, `NEXT_PUBLIC_SOFTX_API_URL=https://admin.softx.bd`, `REVALIDATE_SECRET=<same as admin>`
+   Client portal (softx.bd/portal) also needs: `DATABASE_URL` / `DIRECT_URL` (same as admin, `schema=softxbd`), `BETTER_AUTH_SECRET` (its own), `BETTER_AUTH_URL=https://softx.bd`. The admin app owns the Prisma schema; `apps/softxbd/prisma/schema.prisma` is a copy.
 2. **voltgear-frontend** — Build Path: `/apps/voltgear-frontend`, Port: `3000`, Env: `NEXT_PUBLIC_DEMO_MODE=true`
 3. **voltgear-admin** — Build Path: `/apps/voltgear-admin`, Port: `3000`, Env: `NEXT_PUBLIC_DEMO_MODE=true`
 4. **softxbd-admin** — Build Path: `/apps/softxbd-admin`, Port: `3000`, Domain: `admin.softx.bd`. Env: see `apps/softxbd-admin/.env.example`

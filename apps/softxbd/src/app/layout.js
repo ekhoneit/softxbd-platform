@@ -2,6 +2,7 @@ import "./globals.css";
 import Script from "next/script";
 import { Toaster } from "react-hot-toast";
 import { getSite } from "@/lib/site";
+import ChatWidget from "@/components/SoftX/ChatWidget";
 
 export async function generateMetadata() {
   const { site } = await getSite();
@@ -51,6 +52,7 @@ export default function RootLayout({ children }) {
           }}
         />
         {children}
+        <ChatWidget />
       </body>
     </html>
   );

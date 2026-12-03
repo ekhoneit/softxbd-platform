@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, UserRound } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 const NAV = [
@@ -32,9 +32,9 @@ export default function SoftXNavbar({ storefrontUrl, adminUrl }) {
           />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-7" aria-label="মূল মেনু">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="মূল মেনু">
           {NAV.map((item) => (
-            <a key={item.href} href={item.href} className="text-[15px] text-muted hover:text-ink transition-colors">
+            <a key={item.href} href={item.href} className="text-[15px] text-muted hover:text-ink transition-colors whitespace-nowrap">
               {item.label}
             </a>
           ))}
@@ -42,8 +42,11 @@ export default function SoftXNavbar({ storefrontUrl, adminUrl }) {
 
         <div className="hidden lg:flex items-center gap-3">
           <ThemeToggle />
+          <Link href="/portal" className="inline-flex items-center gap-1.5 h-10 px-3 rounded-[4px] border border-line text-[15px] font-medium text-ink hover:border-ink/30 transition-colors">
+            <UserRound size={16} /> লগইন
+          </Link>
           {adminUrl && (
-            <a href={adminUrl} target="_blank" rel="noopener noreferrer" className="text-[15px] font-medium text-ink hover:text-brand transition-colors px-1">
+            <a href={adminUrl} target="_blank" rel="noopener noreferrer" className="hidden xl:inline text-[15px] font-medium text-ink hover:text-brand transition-colors px-1 whitespace-nowrap">
               অ্যাডমিন ডেমো
             </a>
           )}
@@ -81,7 +84,10 @@ export default function SoftXNavbar({ storefrontUrl, adminUrl }) {
               </a>
             ))}
           </nav>
-          <div className="pt-4 grid grid-cols-2 gap-3">
+          <Link href="/portal" onClick={() => setOpen(false)} className="mt-4 h-11 flex items-center justify-center gap-2 rounded-[4px] border border-line text-ink text-[15px] font-medium">
+            <UserRound size={16} /> লগইন / অ্যাকাউন্ট খুলুন
+          </Link>
+          <div className="pt-3 grid grid-cols-2 gap-3">
             {storefrontUrl && (
               <a href={storefrontUrl} target="_blank" rel="noopener noreferrer" className="h-11 flex items-center justify-center rounded-[4px] bg-brand text-white text-[15px] font-medium">
                 লাইভ স্টোর

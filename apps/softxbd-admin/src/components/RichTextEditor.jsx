@@ -10,7 +10,9 @@ const API_KEY = process.env.NEXT_PUBLIC_TINYMCE_API_KEY;
 export default function RichTextEditor({ id, value, onChange }) {
   const [dark, setDark] = useState(false);
   const [ready, setReady] = useState(false);
-  useEffect(() => setDark(document.documentElement.classList.contains("dark")), []);
+  useEffect(() => {
+    setDark(document.documentElement.classList.contains("dark"));
+  }, []);
 
   if (!API_KEY) {
     return <Textarea id={id} value={value || ""} onChange={(e) => onChange(e.target.value)} rows={6} />;

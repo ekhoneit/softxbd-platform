@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 export default async function Page() {
   const me = await requireUser();
   const users = await prisma.user.findMany({
+    where: { role: { in: ["admin", "editor"] } },
     orderBy: { createdAt: "asc" },
     select: { id: true, name: true, email: true, role: true, createdAt: true, sessions: { select: { updatedAt: true }, orderBy: { updatedAt: "desc" }, take: 1 } },
   });

@@ -1,0 +1,330 @@
+// COPY of apps/softxbd-admin/prisma/schema.prisma (the admin app owns the schema and runs db push).
+// Keep both files identical.
+// SoftX website + admin (admin.softx.bd). Postgres schema "softxbd" (set in DATABASE_URL).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Better Auth (email + password, no email verification)
+// ---------------------------------------------------------------------------
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  role          String    @default("client") // admin | editor (admin panel) | client (portal on softx.bd)
+  phone         String?
+  company       String?
+  chatAvailable Boolean   @default(true) // agents: take new live chats
+  lastSeenAt    DateTime? // agents: last heartbeat from the admin panel
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  orders        Order[]
+  tickets       Ticket[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+// ---------------------------------------------------------------------------
+// Website content (everything on softx.bd comes from here)
+// ---------------------------------------------------------------------------
+
+// Key/value JSON: "site" (brand, contact, SEO), "copy" (section headings and texts)
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+
+  @@map("settings")
+}
+
+// Small repeatable blocks, grouped by section:
+// hero_points, stats, what_you_get, why, steps, features, faq
+model Item {
+  id          Int      @id @default(autoincrement())
+  group       String
+  icon        String?
+  title       String
+  description String?
+  sortOrder   Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([group, sortOrder])
+  @@map("items")
+}
+
+model Plan {
+  id          Int      @id @default(autoincrement())
+  name        String
+  price       String
+  period      String?
+  description String?
+  features    String[]
+  popular     Boolean  @default(false)
+  ctaLabel    String?
+  sortOrder   Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("plans")
+}
+
+// Demo websites shown in the live preview (storefront + admin panel)
+model Demo {
+  id            Int      @id @default(autoincrement())
+  name          String
+  brandName     String
+  category      String?
+  description   String?
+  storefrontUrl String?
+  adminUrl      String?
+  thumbnail     String?
+  highlights    String[]
+  loginEmail    String?
+  loginPassword String?
+  status        String   @default("live") // live | soon
+  sortOrder     Int      @default(0)
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("demos")
+}
+
+model Tutorial {
+  id          Int      @id @default(autoincrement())
+  title       String
+  category    String?
+  duration    String?
+  description String?
+  youtubeUrl  String?
+  sortOrder   Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("tutorials")
+}
+
+model Testimonial {
+  id        Int      @id @default(autoincrement())
+  name      String
+  role      String?
+  company   String?
+  image     String?
+  rating    Int      @default(5)
+  text      String
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("testimonials")
+}
+
+// Messages from the contact form on softx.bd
+model Lead {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String
+  email     String?
+  business  String?
+  message   String?
+  source    String?
+  status    String   @default("new") // new | contacted | won | lost
+  note      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@map("leads")
+}
+
+// "Our works": projects we built, with a screenshot and a link
+model Project {
+  id          Int      @id @default(autoincrement())
+  name        String
+  client      String?
+  category    String?
+  url         String?
+  image       String?
+  description String?
+  tags        String[]
+  sortOrder   Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("projects")
+}
+
+// "Trusted by": client logos (name shown as text until a logo is uploaded)
+model ClientLogo {
+  id        Int      @id @default(autoincrement())
+  name      String
+  image     String?
+  url       String?
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("client_logos")
+}
+
+// ---------------------------------------------------------------------------
+// Client portal (softx.bd/portal): orders, support tickets, live chat
+// ---------------------------------------------------------------------------
+
+// A client's order. Placed by the client from Pricing (pending) or by an admin.
+model Order {
+  id          String   @id @default(uuid())
+  number      Int      @unique @default(autoincrement())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  planName    String?
+  items       Json     @default("[]") // [{ name, qty, price }]
+  amount      Int      @default(0) // total in taka
+  paid        Int      @default(0)
+  payments    Json     @default("[]") // [{ amount, method, note, date }]
+  status      String   @default("pending") // pending | confirmed | in_progress | delivered | cancelled
+  clientNote  String?
+  adminNote   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId, createdAt])
+  @@map("orders")
+}
+
+model Ticket {
+  id            String          @id @default(uuid())
+  number        Int             @unique @default(autoincrement())
+  userId        String
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subject       String
+  status        String          @default("open") // open (waiting for us) | answered (waiting for client) | closed
+  priority      String          @default("normal") // normal | high
+  orderId       String?
+  agentId       String?
+  agentName     String?
+  lastMessageAt DateTime        @default(now())
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  messages      TicketMessage[]
+
+  @@index([userId, lastMessageAt])
+  @@index([status, lastMessageAt])
+  @@map("tickets")
+}
+
+model TicketMessage {
+  id         Int      @id @default(autoincrement())
+  ticketId   String
+  ticket     Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  authorId   String?
+  authorName String
+  fromAgent  Boolean  @default(false)
+  body       String
+  createdAt  DateTime @default(now())
+
+  @@index([ticketId, createdAt])
+  @@map("ticket_messages")
+}
+
+// Live chat from the widget on softx.bd. Guests keep access with a secret token.
+model ChatConversation {
+  id               String        @id @default(uuid())
+  token            String        @unique
+  visitorName      String
+  visitorPhone     String?
+  userId           String?
+  agentId          String?
+  agentName        String?
+  status           String        @default("open") // open | closed
+  unreadForAgent   Int           @default(0)
+  unreadForVisitor Int           @default(0)
+  lastMessageAt    DateTime      @default(now())
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  messages         ChatMessage[]
+
+  @@index([agentId, status])
+  @@index([status, lastMessageAt])
+  @@map("chat_conversations")
+}
+
+model ChatMessage {
+  id             Int              @id @default(autoincrement())
+  conversationId String
+  conversation   ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender         String // visitor | agent | system
+  authorName     String
+  body           String
+  createdAt      DateTime         @default(now())
+
+  @@index([conversationId, id])
+  @@map("chat_messages")
+}

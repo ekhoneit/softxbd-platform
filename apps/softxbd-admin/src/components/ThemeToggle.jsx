@@ -5,7 +5,9 @@ import { Moon, Sun } from "lucide-react";
 
 export default function ThemeToggle({ className = "" }) {
   const [dark, setDark] = useState(false);
-  useEffect(() => setDark(document.documentElement.classList.contains("dark")), []);
+  useEffect(() => {
+    setDark(document.documentElement.classList.contains("dark"));
+  }, []);
   const toggle = () => {
     const next = !dark;
     setDark(next);

@@ -8,9 +8,9 @@ export const metadata = { title: "Sign in" };
 
 export default async function LoginPage({ searchParams }) {
   const session = await getSession().catch(() => null);
-  const { next } = await searchParams;
+  const { next, error } = await searchParams;
   const target = typeof next === "string" && next.startsWith("/") && !next.startsWith("//") ? next : "/";
-  if (session?.user) redirect(target);
+  if (session?.user && ["admin", "editor"].includes(session.user.role)) redirect(target);
 
   return (
     <div className="min-h-screen grid lg:grid-cols-[1.05fr_1fr]">
@@ -75,6 +75,11 @@ export default async function LoginPage({ searchParams }) {
             </div>
             <h2 className="text-[26px] font-semibold text-ink">Sign in</h2>
             <p className="mt-1 text-[15px] text-muted">Use the email and password your admin gave you.</p>
+            {error === "not-staff" && (
+              <p role="alert" className="mt-6 rounded-md border border-warning/30 bg-warning/10 px-3 py-2 text-[13px] text-warning">
+                This is a client account. Clients sign in at softx.bd/portal.
+              </p>
+            )}
             <LoginForm next={target} />
           </div>
         </div>

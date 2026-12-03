@@ -9,6 +9,7 @@ export async function GET(request) {
   const { response } = await requireApiUser(request);
   if (response) return response;
   const users = await prisma.user.findMany({
+    where: { role: { in: ["admin", "editor"] } },
     orderBy: { createdAt: "asc" },
     select: { id: true, name: true, email: true, role: true, createdAt: true, sessions: { select: { updatedAt: true }, orderBy: { updatedAt: "desc" }, take: 1 } },
   });

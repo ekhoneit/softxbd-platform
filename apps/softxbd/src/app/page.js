@@ -393,7 +393,7 @@ export default async function SoftXHomePage() {
                       ))}
                     </ul>
                   )}
-                  <a href={`?plan=${encodeURIComponent(plan.name)}#contact`} className={`mt-8 ${plan.popular ? BTN_PRIMARY : BTN_SECONDARY} w-full`}>
+                  <a href={`/portal/order?plan=${encodeURIComponent(plan.id)}`} className={`mt-8 ${plan.popular ? BTN_PRIMARY : BTN_SECONDARY} w-full`}>
                     {plan.ctaLabel || "যোগাযোগ করুন"}
                   </a>
                 </div>
