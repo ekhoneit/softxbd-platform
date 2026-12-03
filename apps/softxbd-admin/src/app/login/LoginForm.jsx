@@ -21,7 +21,13 @@ export default function LoginForm({ next = "/" }) {
     const { error: err } = await authClient.signIn.email({ email: email.trim(), password, rememberMe: true });
     if (err) {
       setLoading(false);
-      setError(err.status === 429 ? "Too many attempts. Wait a minute and try again." : "Email or password is wrong.");
+      setError(
+        err.status === 429
+          ? "Too many attempts. Wait a minute and try again."
+          : err.status === 401 || err.status === 400
+            ? "Email or password is wrong."
+            : `The server could not sign you in (${err.status || "network error"}). Check the server logs and settings.`
+      );
       return;
     }
     router.replace(next);
