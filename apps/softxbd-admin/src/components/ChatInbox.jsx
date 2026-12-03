@@ -7,6 +7,8 @@ import { Badge, Button, Card, Select, Toggle, api } from "./ui";
 
 const LIST_MS = 4000;
 const THREAD_MS = 3000;
+// short form of the chat's unique id, shown so two people with the same name are never mixed up
+const chatCode = (id) => `#${String(id).slice(0, 8).toUpperCase()}`;
 const time = (d) => new Date(d).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 const ago = (d) => {
   const m = Math.round((Date.now() - new Date(d)) / 60000);
@@ -40,24 +42,40 @@ export default function ChatInbox({ me, agents, initialAvailable }) {
     return () => clearInterval(t);
   }, [loadList]);
 
+  // The chat on screen. Answers that arrive for another chat (after switching) are dropped,
+  // and messages are merged by id, so nothing is shown twice or in the wrong chat.
+  const activeRef = useRef(null);
+  const loading = useRef(false);
+  const generation = useRef(0); // bumps on every full reload; older answers are ignored
   const loadThread = useCallback(async (reset = false) => {
-    if (!activeId) return;
+    const id = activeId;
+    if (!id) return;
+    if (loading.current && !reset) return; // a poll is already on its way
+    if (reset) generation.current += 1;
+    const gen = generation.current;
+    loading.current = true;
     try {
-      const { data } = await api(`/api/admin/chats/${activeId}?after=${reset ? 0 : lastId.current}`);
-      setThread((cur) => ({
-        conversation: data.conversation,
-        client: data.client,
-        messages: reset ? data.messages : [...cur.messages, ...data.messages],
-      }));
-      if (data.messages.length) lastId.current = data.messages[data.messages.length - 1].id;
+      const { data } = await api(`/api/admin/chats/${id}?after=${reset ? 0 : lastId.current}`);
+      if (activeRef.current !== id || gen !== generation.current) return;
+      setThread((cur) => {
+        const base = reset || cur.conversation?.id !== id ? [] : cur.messages;
+        const seen = new Set(base.map((m) => m.id));
+        const fresh = data.messages.filter((m) => !seen.has(m.id));
+        return { conversation: data.conversation, client: data.client, messages: [...base, ...fresh] };
+      });
+      if (data.messages.length) lastId.current = Math.max(lastId.current, data.messages[data.messages.length - 1].id);
     } catch (e) {
-      toast.error(e.message);
+      if (activeRef.current === id) toast.error(e.message);
+    } finally {
+      if (gen === generation.current) loading.current = false;
     }
   }, [activeId]);
 
   useEffect(() => {
+    activeRef.current = activeId;
     if (!activeId) return;
     lastId.current = 0;
+    setThread({ conversation: null, messages: [], client: null });
     loadThread(true);
     const t = setInterval(() => loadThread(false), THREAD_MS);
     return () => clearInterval(t);
@@ -73,9 +91,12 @@ export default function ChatInbox({ me, agents, initialAvailable }) {
     const body = text.trim();
     if (!body) return;
     setText("");
+    const id = activeId;
     try {
-      await api(`/api/admin/chats/${activeId}`, { method: "POST", body: { message: body } });
-      await loadThread(false);
+      const { data } = await api(`/api/admin/chats/${id}`, { method: "POST", body: { message: body } });
+      if (activeRef.current === id && data?.id) {
+        setThread((cur) => (cur.messages.some((m) => m.id === data.id) ? cur : { ...cur, messages: [...cur.messages, data] }));
+      }
       loadList();
     } catch (err) {
       setText(body);
@@ -87,7 +108,8 @@ export default function ChatInbox({ me, agents, initialAvailable }) {
     try {
       await api(`/api/admin/chats/${activeId}`, { method: "POST", body });
       toast.success(done);
-      await loadThread(false);
+      lastId.current = 0;
+      await loadThread(true);
       loadList();
     } catch (e) {
       toast.error(e.message);
@@ -136,7 +158,7 @@ export default function ChatInbox({ me, agents, initialAvailable }) {
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-2 border border-line text-[14px] font-semibold text-ink uppercase">{c.visitorName.slice(0, 1)}</span>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center justify-between gap-2">
-                    <span className="truncate text-[14px] font-medium text-ink">{c.visitorName}</span>
+                    <span className="truncate text-[14px] font-medium text-ink">{c.visitorName} <span className="font-mono text-[11px] font-normal text-muted">{chatCode(c.id)}</span></span>
                     <span className="shrink-0 text-[11px] text-muted">{ago(c.lastMessageAt)}</span>
                   </span>
                   <span className="flex items-center justify-between gap-2">
@@ -163,7 +185,7 @@ export default function ChatInbox({ me, agents, initialAvailable }) {
             <div className="px-4 py-3 border-b border-line flex flex-wrap items-center gap-3">
               <div className="min-w-0 flex-1">
                 <p className="text-[15px] font-semibold text-ink flex items-center gap-2">
-                  {conv.visitorName} {thread.client ? <Badge tone="brand"><UserRound size={11} /> Client</Badge> : <Badge>Guest</Badge>}
+                  {conv.visitorName} <span className="font-mono text-[12px] font-normal text-muted" title={conv.id}>{chatCode(conv.id)}</span> {thread.client ? <Badge tone="brand"><UserRound size={11} /> Client</Badge> : <Badge>Guest</Badge>}
                   {conv.status === "closed" && <Badge>Closed</Badge>}
                 </p>
                 <p className="text-[12.5px] text-muted flex flex-wrap gap-x-3">
@@ -182,7 +204,7 @@ export default function ChatInbox({ me, agents, initialAvailable }) {
                   </Select>
                 )}
                 {conv.status === "open" ? (
-                  <Button size="sm" variant="secondary" onClick={() => act({ action: "close" }, "Chat closed")}><CircleX size={14} /> Close</Button>
+                  <Button size="sm" variant="danger" onClick={() => act({ action: "close" }, "Chat ended. The visitor sees it is closed.")}><CircleX size={14} /> End chat</Button>
                 ) : (
                   <Button size="sm" variant="secondary" onClick={() => act({ action: "reopen" }, "Chat reopened")}><RotateCcw size={14} /> Reopen</Button>
                 )}
@@ -204,6 +226,12 @@ export default function ChatInbox({ me, agents, initialAvailable }) {
               )}
               <div ref={endRef} />
             </div>
+            {conv.status === "closed" ? (
+              <div className="p-3 border-t border-line flex items-center justify-between gap-3 text-[13px] text-muted">
+                This chat has ended. The visitor can start a new chat from the website.
+                <Button size="sm" variant="secondary" onClick={() => act({ action: "reopen" }, "Chat reopened")}><RotateCcw size={14} /> Reopen</Button>
+              </div>
+            ) : (
             <form onSubmit={send} className="p-3 border-t border-line flex gap-2">
               <input
                 value={text}
@@ -214,6 +242,7 @@ export default function ChatInbox({ me, agents, initialAvailable }) {
               />
               <Button type="submit" disabled={!text.trim()}><Send size={15} /> Send</Button>
             </form>
+            )}
           </>
         )}
       </Card>

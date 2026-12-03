@@ -19,6 +19,7 @@ export default function ChatWidget() {
   const [chat, setChat] = useState(null); // { id, token }
   const [messages, setMessages] = useState([]);
   const [agentName, setAgentName] = useState(null);
+  const [status, setStatus] = useState("open");
   const [form, setForm] = useState({ name: "", phone: "", message: "" });
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
@@ -52,9 +53,14 @@ export default function ChatWidget() {
       }
       const { data } = await res.json();
       setAgentName(data.agentName);
+      setStatus(data.status);
       if (data.messages.length) {
-        lastId.current = data.messages[data.messages.length - 1].id;
-        setMessages((m) => [...m, ...data.messages]);
+        lastId.current = Math.max(lastId.current, data.messages[data.messages.length - 1].id);
+        // merge by id: a message can arrive both from polling and from our own send
+        setMessages((m) => {
+          const seen = new Set(m.map((x) => x.id));
+          return [...m, ...data.messages.filter((x) => !seen.has(x.id))];
+        });
         if (!open) setUnread((u) => u + data.messages.filter((x) => x.sender === "agent").length);
       }
     } catch {}
@@ -112,7 +118,7 @@ export default function ChatWidget() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.message);
       lastId.current = Math.max(lastId.current, json.data.id);
-      setMessages((m) => m.map((x) => (x.id === temp.id ? json.data : x)));
+      setMessages((m) => (m.some((x) => x.id === json.data.id) ? m.filter((x) => x.id !== temp.id) : m.map((x) => (x.id === temp.id ? json.data : x))));
     } catch {
       setMessages((m) => m.map((x) => (x.id === temp.id ? { ...x, failed: true, pending: false } : x)));
     }
@@ -122,6 +128,7 @@ export default function ChatWidget() {
     localStorage.removeItem(KEY);
     setChat(null);
     setMessages([]);
+    setStatus("open");
     lastId.current = 0;
     setForm((f) => ({ ...f, message: "" }));
   };
@@ -178,6 +185,16 @@ export default function ChatWidget() {
                   )
                 )}
               </div>
+              {status === "closed" ? (
+                <div className="p-4 border-t border-line bg-surface text-center">
+                  <p className="text-[14.5px] text-ink font-medium">চ্যাট শেষ হয়েছে</p>
+                  <p className="mt-0.5 text-[13px] text-muted">আরও কিছু জানার থাকলে নতুন চ্যাট শুরু করুন।</p>
+                  <button type="button" onClick={newChat} className="mt-3 h-10 px-4 rounded-[4px] bg-brand hover:bg-brand-dark text-white text-[14.5px] font-medium cursor-pointer">
+                    নতুন চ্যাট শুরু করুন
+                  </button>
+                </div>
+              ) : (
+                <>
               <form onSubmit={send} className="p-2.5 border-t border-line flex gap-2 bg-surface">
                 <input className="flex-1 h-11 px-3 rounded-[4px] border border-line bg-page text-[15px] text-ink focus:outline-none focus:border-brand" placeholder="মেসেজ লিখুন..." value={text} onChange={(e) => setText(e.target.value)} aria-label="মেসেজ" />
                 <button type="submit" disabled={!text.trim()} className="h-11 w-11 shrink-0 inline-flex items-center justify-center rounded-[4px] bg-brand hover:bg-brand-dark text-white cursor-pointer disabled:opacity-50" aria-label="পাঠান">
@@ -187,6 +204,8 @@ export default function ChatWidget() {
               <button type="button" onClick={newChat} className="py-1.5 text-[12.5px] text-muted hover:text-ink border-t border-line bg-surface cursor-pointer">
                 নতুন চ্যাট শুরু করুন
               </button>
+                </>
+              )}
             </>
           )}
         </div>
