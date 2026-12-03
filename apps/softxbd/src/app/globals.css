@@ -55,9 +55,9 @@
   --color-deep-2: var(--sx-deep-2);
   --color-accent: var(--sx-accent);
   /* Hind Siliguri for everything: Bangla and English, Light (300) to Bold (700) */
-  --font-sans: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-bangla: "Hind Siliguri", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-bangla: "Noto Sans Bengali", "Hind Siliguri", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans Bengali", "Hind Siliguri", ui-monospace, monospace;
 }
 
 body {

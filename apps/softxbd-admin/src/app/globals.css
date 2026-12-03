@@ -58,8 +58,8 @@
   --color-success: var(--sx-success);
   --color-warning: var(--sx-warning);
   --color-danger: var(--sx-danger);
-  --font-sans: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans Bengali", "Hind Siliguri", ui-monospace, monospace;
   --radius-md: 6px;
   --radius-lg: 8px;
   --radius-xl: 10px;
