@@ -49,7 +49,7 @@ export default function AuthForm({ mode, plan }) {
             : code.includes("INVALID_EMAIL") && !code.includes("PASSWORD")
               ? "ইমেইল ঠিকানাটি সঠিক নয়।"
               : signup
-                ? `অ্যাকাউন্ট খোলা যায়নি (${res.error.status || "নেটওয়ার্ক"})। আবার চেষ্টা করুন বা চ্যাটে জানান।`
+                ? "অ্যাকাউন্ট খোলা যায়নি। আবার চেষ্টা করুন বা চ্যাটে জানান।"
                 : "ইমেইল বা পাসওয়ার্ড ভুল।"
       );
       return;
