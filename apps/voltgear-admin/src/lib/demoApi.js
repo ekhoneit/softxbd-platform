@@ -1362,6 +1362,42 @@ export async function handleDemoApi(rawUrl, options = {}) {
     };
   }
   if (pathname.startsWith("/api/shipments")) {
+    // Fraud check demo: stable sample numbers derived from the phone number
+    if (pathname.startsWith("/api/shipments/fraud")) {
+      const local = (p) => {
+        let d = String(p || "").replace(/\D/g, "");
+        if (d.startsWith("88")) d = d.slice(2);
+        return d;
+      };
+      const sample = (phone) => {
+        const n = [...phone].reduce((s, c) => s * 31 + Number(c), 7) >>> 0;
+        const rows = [["steadfast", "Steadfast"], ["pathao", "Pathao"], ["redx", "RedX"], ["paperfly", "Paperfly"], ["carrybee", "Carrybee"]].map(([key, name], i) => {
+          const total = (n >> (i * 3)) % 9;
+          const cancelled = phone.endsWith("0") ? Math.ceil(total * 0.6) : (n >> (i * 2)) % 2 && total ? 1 : 0;
+          const delivered = total - cancelled;
+          return { key, name, status: "ok", total, delivered, cancelled, ratio: total ? Math.round((delivered / total) * 1000) / 10 : null };
+        });
+        const delivered = rows.reduce((s, r) => s + r.delivered, 0);
+        const cancelled = rows.reduce((s, r) => s + r.cancelled, 0);
+        const total = delivered + cancelled;
+        const ratio = total ? Math.round((delivered / total) * 1000) / 10 : null;
+        const risk = !total ? "new" : ratio >= 80 ? "low" : ratio >= 50 ? "medium" : "high";
+        return { rows, summary: { total, delivered, cancelled, ratio, risk, source: "couriers" } };
+      };
+      if (pathname === "/api/shipments/fraud-check/cached") {
+        const phones = (body?.phones || []).map(local).filter(Boolean);
+        return { success: true, data: Object.fromEntries(phones.map((p) => [p, { ...sample(p).summary, reports: 0, checkedAt: new Date().toISOString() }])) };
+      }
+      if (pathname.startsWith("/api/shipments/fraud-check/")) {
+        const phone = local(decodeURIComponent(pathname.split("/").pop()));
+        const s = sample(phone);
+        return {
+          success: true,
+          data: { phone, configured: true, couriers: s.rows, summary: s.summary, own: { orders: 0, delivered: 0, returned: 0, cancelled: 0, fake: 0, ratio: null }, reports: [], checkedAt: new Date().toISOString(), cached: false },
+        };
+      }
+      return { success: true, data: null, message: "Saved (demo)" };
+    }
     if (pathname === "/api/shipments/balance") {
       return { success: true, data: { balance: 24850 }, balance: 24850 };
     }
