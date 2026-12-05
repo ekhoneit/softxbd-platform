@@ -162,7 +162,7 @@ export default async function SoftXHomePage() {
               {logos.map((l) => {
                 const inner = l.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={l.image} alt={l.name} loading="lazy" className="h-8 sm:h-9 w-auto max-w-[150px] object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition dark:invert dark:hue-rotate-180" />
+                  <img src={l.image} alt={l.name} loading="lazy" className="h-8 sm:h-10 w-auto max-w-[160px] object-contain transition-transform hover:scale-105 dark:bg-white dark:rounded-md dark:px-2 dark:py-1" />
                 ) : (
                   <span className="text-[18px] font-semibold tracking-[-0.01em] text-ink/55 hover:text-ink transition-colors">{l.name}</span>
                 );
