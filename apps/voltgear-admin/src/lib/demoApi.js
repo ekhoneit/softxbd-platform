@@ -1386,7 +1386,7 @@ export async function handleDemoApi(rawUrl, options = {}) {
       };
       if (pathname === "/api/shipments/fraud-check/cached") {
         const phones = (body?.phones || []).map(local).filter(Boolean);
-        return { success: true, data: Object.fromEntries(phones.map((p) => [p, { ...sample(p).summary, reports: 0, checkedAt: new Date().toISOString() }])) };
+        return { success: true, data: { summaries: Object.fromEntries(phones.map((p) => [p, { ...sample(p).summary, reports: 0, checkedAt: new Date().toISOString() }])), pending: [] } };
       }
       if (pathname.startsWith("/api/shipments/fraud-check/")) {
         const phone = local(decodeURIComponent(pathname.split("/").pop()));
@@ -1395,6 +1395,15 @@ export async function handleDemoApi(rawUrl, options = {}) {
           success: true,
           data: { phone, configured: true, couriers: s.rows, summary: s.summary, own: { orders: 0, delivered: 0, returned: 0, cancelled: 0, fake: 0, ratio: null }, reports: [], checkedAt: new Date().toISOString(), cached: false },
         };
+      }
+      if (pathname.startsWith("/api/shipments/fraud-settings")) {
+        const connections = [["steadfast", "Steadfast", "Email", "demo@softx.bd"], ["pathao", "Pathao", "Email or phone", "demo@softx.bd"], ["redx", "RedX", "Phone", ""], ["paperfly", "Paperfly", "Username", ""], ["carrybee", "Carrybee", "Phone", ""]].map(([key, name, userLabel, username]) => ({
+          key, name, userLabel, username, hasPassword: Boolean(username), enabled: Boolean(username), source: username ? "admin" : null,
+          connected: Boolean(username), lastStatus: username ? "ok" : null, lastError: null, lastTestedAt: username ? new Date().toISOString() : null,
+        }));
+        if (method === "GET") return { success: true, data: connections };
+        if (method === "DELETE") return { success: true, data: connections };
+        return { success: true, message: "Connected (demo)", data: { result: { ok: true, message: "Connected (demo)" }, connections } };
       }
       return { success: true, data: null, message: "Saved (demo)" };
     }
