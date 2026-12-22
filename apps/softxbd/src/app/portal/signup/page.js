@@ -3,7 +3,7 @@ import { getClientSession } from "@/lib/portal";
 import AuthForm from "@/components/Portal/AuthForm";
 import AuthLayout from "../AuthLayout";
 
-export const metadata = { title: "অ্যাকাউন্ট খুলুন | SoftX ক্লায়েন্ট পোর্টাল", robots: { index: false } };
+export const metadata = { title: "অ্যাকাউন্ট খুলুন | EkhoneIT ক্লায়েন্ট পোর্টাল", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 export default async function SignupPage({ searchParams }) {

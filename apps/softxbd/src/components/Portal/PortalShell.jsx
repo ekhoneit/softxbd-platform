@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { LayoutDashboard, Package, LifeBuoy, UserRound, LogOut, Home } from "lucide-react";
 import ThemeToggle from "@/components/SoftX/ThemeToggle";
 import { authClient } from "@/lib/auth-client";
+import Logo from "@/components/SoftX/Logo";
 
 export default function PortalShell({ user, children }) {
   const pathname = usePathname();
@@ -29,8 +29,8 @@ export default function PortalShell({ user, children }) {
     <div className="sx-site min-h-screen bg-mist text-ink">
       <header className="sticky top-0 z-40 bg-page/90 backdrop-blur border-b border-line">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-8 h-16 flex items-center gap-4">
-          <Link href="/" className="shrink-0" aria-label="softx.bd">
-            <Image src="/softx-logo.png" alt="SoftX" width={130} height={36} className="h-8 w-auto object-contain dark:invert dark:hue-rotate-180" />
+          <Link href="/" className="shrink-0" aria-label="ekhoneit.com">
+            <Logo className="text-[22px]" />
           </Link>
           <span className="hidden sm:inline text-[14px] text-muted border-l border-line pl-4">ক্লায়েন্ট পোর্টাল</span>
           <div className="ml-auto flex items-center gap-2">

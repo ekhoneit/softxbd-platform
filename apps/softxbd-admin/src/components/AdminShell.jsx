@@ -58,7 +58,7 @@ function SidebarContent({ user, counts, onNavigate }) {
           <Image src="/softx-favicon.png" alt="" width={22} height={22} className="h-[22px] w-[22px] object-contain" />
         </span>
         <div className="leading-tight">
-          <p className="text-[15px] font-semibold">SoftX</p>
+          <p className="text-[15px] font-semibold">EkhoneIT</p>
           <p className="text-[11px] uppercase tracking-[0.16em] text-white/45">Admin console</p>
         </div>
       </div>
@@ -144,7 +144,7 @@ export default function AdminShell({ user, counts: initialCounts, children }) {
   const [signingOut, setSigningOut] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
-  const websiteUrl = process.env.NEXT_PUBLIC_WEBSITE_URL || "https://softx.bd";
+  const websiteUrl = process.env.NEXT_PUBLIC_WEBSITE_URL || "https://ekhoneit.com";
 
   useEffect(() => {
     setMobileOpen(false);
@@ -191,7 +191,7 @@ export default function AdminShell({ user, counts: initialCounts, children }) {
             </button>
             <div className="hidden sm:flex items-center gap-2 text-[13px] text-muted">
               <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
-              Changes go live on softx.bd as soon as you save
+              Changes go live on ekhoneit.com as soon as you save
             </div>
             <div className="flex items-center gap-2 ml-auto">
               <a

@@ -19,7 +19,7 @@ export default async function Page() {
       <PageHeader
         eyebrow="Website"
         title="Website text"
-        description="Every heading and paragraph on softx.bd, plus contact details and the Google title. Lists like features and steps are under Homepage blocks."
+        description="Every heading and paragraph on ekhoneit.com, plus contact details and the Google title. Lists like features and steps are under Homepage blocks."
       />
       <SettingsForm initial={initial} />
     </>

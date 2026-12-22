@@ -83,7 +83,7 @@ export default function LeadsBoard({ initial, isAdmin }) {
         <EmptyState
           icon={Inbox}
           title={filter === "all" ? "No messages yet" : `No ${STATUS[filter].label.toLowerCase()} leads`}
-          text="Messages sent from the contact form on softx.bd appear here."
+          text="Messages sent from the contact form on ekhoneit.com appear here."
         />
       ) : (
         <div className="space-y-2.5">

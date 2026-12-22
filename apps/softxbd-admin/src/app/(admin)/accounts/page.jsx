@@ -21,7 +21,7 @@ export default async function Page({ searchParams }) {
   });
   return (
     <>
-      <PageHeader eyebrow="Clients" title="Clients" description="Everyone who has an account in the client portal (softx.bd/portal). Click a client for orders, payments and tickets." />
+      <PageHeader eyebrow="Clients" title="Clients" description="Everyone who has an account in the client portal (ekhoneit.com/portal). Click a client for orders, payments and tickets." />
       <form className="mb-4 flex gap-2 max-w-md">
         <input name="q" defaultValue={term} placeholder="Search name, phone, email, business" className="flex-1 h-10 px-3 rounded-md border border-line-strong bg-surface text-[14px] text-ink focus:outline-none focus:border-brand" />
         <button className="h-10 px-4 rounded-md bg-brand text-white text-[14px] font-medium cursor-pointer">Search</button>
@@ -40,7 +40,7 @@ export default async function Page({ searchParams }) {
           </thead>
           <tbody className="divide-y divide-line">
             {clients.length === 0 && (
-              <tr><td colSpan={6} className="px-4 py-10 text-center text-muted">{term ? "No client matches." : "No clients yet. They sign up at softx.bd/portal."}</td></tr>
+              <tr><td colSpan={6} className="px-4 py-10 text-center text-muted">{term ? "No client matches." : "No clients yet. They sign up at ekhoneit.com/portal."}</td></tr>
             )}
             {clients.map((c) => {
               const live = c.orders.filter((o) => o.status !== "cancelled");

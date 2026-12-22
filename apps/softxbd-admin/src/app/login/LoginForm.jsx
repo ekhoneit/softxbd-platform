@@ -35,7 +35,7 @@ export default function LoginForm({ next = "/" }) {
     if (data?.user && !["admin", "editor"].includes(data.user.role)) {
       await authClient.signOut();
       setLoading(false);
-      setError("This is a client account. Clients sign in at softx.bd/portal.");
+      setError("This is a client account. Clients sign in at ekhoneit.com/portal.");
       return;
     }
     router.replace(next);
@@ -46,7 +46,7 @@ export default function LoginForm({ next = "/" }) {
     <form onSubmit={submit} className="mt-8 space-y-4" noValidate>
       <div>
         <Label htmlFor="email">Email</Label>
-        <Input id="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@softx.bd" />
+        <Input id="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@ekhoneit.com" />
       </div>
       <div>
         <Label htmlFor="password">Password</Label>

@@ -1,6 +1,6 @@
 import { buildPublicSite, corsHeaders } from "@/lib/site-data";
 
-// Public: everything softx.bd shows. softx.bd caches it and is told to refresh after each save.
+// Public: everything ekhoneit.com shows. ekhoneit.com caches it and is told to refresh after each save.
 export async function GET(request) {
   try {
     const data = await buildPublicSite();

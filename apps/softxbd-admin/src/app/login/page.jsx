@@ -32,15 +32,15 @@ export default async function LoginPage({ searchParams }) {
             <Image src="/softx-favicon.png" alt="" width={24} height={24} className="h-6 w-6 object-contain" />
           </span>
           <div className="leading-tight">
-            <p className="text-[16px] font-semibold">SoftX</p>
+            <p className="text-[16px] font-semibold">EkhoneIT</p>
             <p className="text-[11px] uppercase tracking-[0.18em] text-white/45">Admin console</p>
           </div>
         </div>
 
         <div className="relative max-w-md">
-          <p className="font-mono text-[12px] text-[#7fa6ff]">admin.softx.bd</p>
+          <p className="font-mono text-[12px] text-[#7fa6ff]">admin.ekhoneit.com</p>
           <h1 className="mt-4 text-[38px] leading-[1.12] font-semibold tracking-[-0.01em]">
-            softx.bd-র সবকিছু এক জায়গা থেকে চালান।
+            ekhoneit.com-র সবকিছু এক জায়গা থেকে চালান।
           </h1>
           <p className="mt-4 text-[16px] text-white/60 leading-relaxed">
             লেখা, প্রাইস, ডেমো স্টোর, ভিডিও টিউটোরিয়াল আর রিভিউ। সেভ করলেই ওয়েবসাইটে দেখা যায়।
@@ -59,7 +59,7 @@ export default async function LoginPage({ searchParams }) {
           </dl>
         </div>
 
-        <p className="relative text-[13px] text-white/35">© {new Date().getFullYear()} SoftX</p>
+        <p className="relative text-[13px] text-white/35">© {new Date().getFullYear()} EkhoneIT</p>
       </section>
 
       {/* Form */}
@@ -71,13 +71,13 @@ export default async function LoginPage({ searchParams }) {
           <div className="w-full max-w-[380px]">
             <div className="lg:hidden mb-8 flex items-center gap-3">
               <Image src="/softx-favicon.png" alt="" width={32} height={32} className="h-8 w-8 object-contain" />
-              <p className="text-[16px] font-semibold text-ink">SoftX Admin</p>
+              <p className="text-[16px] font-semibold text-ink">EkhoneIT Admin</p>
             </div>
             <h2 className="text-[26px] font-semibold text-ink">Sign in</h2>
             <p className="mt-1 text-[15px] text-muted">Use the email and password your admin gave you.</p>
             {error === "not-staff" && (
               <p role="alert" className="mt-6 rounded-md border border-warning/30 bg-warning/10 px-3 py-2 text-[13px] text-warning">
-                This is a client account. Clients sign in at softx.bd/portal.
+                This is a client account. Clients sign in at ekhoneit.com/portal.
               </p>
             )}
             <LoginForm next={target} />

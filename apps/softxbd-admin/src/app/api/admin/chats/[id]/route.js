@@ -27,7 +27,7 @@ export async function POST(request, { params }) {
   const conv = await prisma.chatConversation.findUnique({ where: { id } });
   if (!conv) return Response.json({ message: "Chat not found" }, { status: 404 });
   const body = await request.json().catch(() => ({}));
-  const system = (text) => prisma.chatMessage.create({ data: { conversationId: id, sender: "system", authorName: "SoftX", body: text } });
+  const system = (text) => prisma.chatMessage.create({ data: { conversationId: id, sender: "system", authorName: "EkhoneIT", body: text } });
 
   if (body.action === "take") {
     await prisma.$transaction([

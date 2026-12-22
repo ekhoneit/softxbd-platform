@@ -7,7 +7,7 @@ export async function getSession() {
   return auth.api.getSession({ headers: await headers() });
 }
 
-// Only staff may use the admin panel. Clients share the user table (portal on softx.bd).
+// Only staff may use the admin panel. Clients share the user table (portal on ekhoneit.com).
 export const STAFF_ROLES = ["admin", "editor"];
 export const isStaff = (user) => Boolean(user && STAFF_ROLES.includes(user.role));
 

@@ -10,7 +10,7 @@ const POLL_MS = 3000;
 
 const timeOf = (d) => new Date(d).toLocaleTimeString("bn-BD", { hour: "numeric", minute: "2-digit" });
 
-/** Live chat with the SoftX team. Messages go to an agent in the admin panel. */
+/** Live chat with the EkhoneIT team. Messages go to an agent in the admin panel. */
 export default function ChatWidget() {
   const pathname = usePathname();
   const { data: session } = authClient.useSession();
@@ -143,7 +143,7 @@ export default function ChatWidget() {
               <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-deep" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[15px] font-semibold leading-tight">SoftX সাপোর্ট</p>
+              <p className="text-[15px] font-semibold leading-tight">EkhoneIT সাপোর্ট</p>
               <p className="text-[12.5px] text-white/60 truncate">{agentName ? `${agentName} আপনার সাথে আছেন` : "সাধারণত কয়েক মিনিটে উত্তর দিই"}</p>
             </div>
             <button onClick={() => setOpen(false)} className="h-8 w-8 flex items-center justify-center rounded text-white/70 hover:text-white hover:bg-white/10 cursor-pointer" aria-label="চ্যাট বন্ধ করুন">

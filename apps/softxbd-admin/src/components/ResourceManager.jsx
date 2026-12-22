@@ -219,7 +219,7 @@ export default function ResourceManager({ resource, initialRows, group, fieldsOv
         open={Boolean(editing)}
         onClose={() => !saving && setEditing(null)}
         title={editing?.id === null ? `New ${def.label.toLowerCase()}` : `Edit ${def.label.toLowerCase()}`}
-        subtitle="Saved changes appear on softx.bd right away"
+        subtitle="Saved changes appear on ekhoneit.com right away"
         footer={
           <>
             <Button variant="secondary" onClick={() => setEditing(null)} disabled={saving}>Cancel</Button>

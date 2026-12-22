@@ -40,7 +40,7 @@ export async function POST(request) {
           { sender: "visitor", authorName: name, body: message },
           {
             sender: "system",
-            authorName: "SoftX",
+            authorName: "EkhoneIT",
             body: agent ? `${agent.name} আপনার সাথে কথা বলবেন।` : "আমাদের টিম শিগগিরই উত্তর দেবে। এই পেজ খোলা রাখুন অথবা পরে এসে দেখুন।",
           },
         ],

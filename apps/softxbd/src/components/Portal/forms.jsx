@@ -193,7 +193,7 @@ export function TicketThread({ ticket: initialTicket, messages: initialMessages 
           <li key={m.id} className={`rounded-[6px] border p-4 ${m.fromAgent ? "border-brand/25 bg-brand-soft/40" : "border-line bg-surface"}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-[15px] font-semibold text-ink">
-                {m.authorName} {m.fromAgent && <span className="ml-1 text-[12.5px] font-medium text-brand">SoftX টিম</span>}
+                {m.authorName} {m.fromAgent && <span className="ml-1 text-[12.5px] font-medium text-brand">EkhoneIT টিম</span>}
               </p>
               <span className="text-[13px] text-muted">{when(m.createdAt)}</span>
             </div>

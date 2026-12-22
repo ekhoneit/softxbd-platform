@@ -31,7 +31,7 @@ async function seedAdmin() {
   const id = randomUUID();
   await prisma.user.create({
     data: {
-      id, name: process.env.SEED_ADMIN_NAME || "SoftX Admin", email: ADMIN_EMAIL, role: "admin", emailVerified: true,
+      id, name: process.env.SEED_ADMIN_NAME || "EkhoneIT Admin", email: ADMIN_EMAIL, role: "admin", emailVerified: true,
       accounts: { create: { id: randomUUID(), accountId: id, providerId: "credential", password: hash } },
     },
   });

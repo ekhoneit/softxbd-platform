@@ -29,7 +29,7 @@ export const auth = betterAuth({
     cookieCache: { enabled: true, maxAge: 5 * 60 },
   },
   rateLimit: { enabled: true, window: 60, max: 30 },
-  // same id format as the softx.bd portal (softx.bd/portal/<uuid>)
+  // same id format as the ekhoneit.com portal (ekhoneit.com/portal/<uuid>)
   advanced: { database: { generateId: () => randomUUID() } },
   plugins: [nextCookies()],
 });

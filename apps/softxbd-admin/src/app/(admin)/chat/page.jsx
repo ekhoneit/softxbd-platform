@@ -14,7 +14,7 @@ export default async function Page() {
   ]);
   return (
     <>
-      <PageHeader eyebrow="Clients" title="Live chat" description="Chats from the button on softx.bd. They are shared automatically between agents who are online." />
+      <PageHeader eyebrow="Clients" title="Live chat" description="Chats from the button on ekhoneit.com. They are shared automatically between agents who are online." />
       <ChatInbox me={{ id: me.id, name: me.name, role: me.role }} agents={agents} initialAvailable={self?.chatAvailable ?? true} />
     </>
   );

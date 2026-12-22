@@ -178,7 +178,7 @@ export default function ChatInbox({ me, agents, initialAvailable }) {
           <div className="flex-1 flex flex-col items-center justify-center text-center p-8">
             <MessageCircle size={32} className="text-muted" />
             <p className="mt-3 text-[15px] font-medium text-ink">Pick a chat</p>
-            <p className="text-[13px] text-muted max-w-xs">Visitors write from the chat button on softx.bd. You get chats automatically while you are online and taking chats.</p>
+            <p className="text-[13px] text-muted max-w-xs">Visitors write from the chat button on ekhoneit.com. You get chats automatically while you are online and taking chats.</p>
           </div>
         ) : (
           <>

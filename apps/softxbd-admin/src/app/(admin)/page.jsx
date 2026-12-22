@@ -29,7 +29,7 @@ export default async function Dashboard() {
 
   const stats = [
     { label: "New leads", value: newLeads, note: `${weekLeads} this week · ${totalLeads} total`, href: "/leads", icon: Inbox, accent: true },
-    { label: "Live demos", value: liveDemos, note: "Clickable on softx.bd", href: "/demos", icon: MonitorPlay },
+    { label: "Live demos", value: liveDemos, note: "Clickable on ekhoneit.com", href: "/demos", icon: MonitorPlay },
     { label: "Video tutorials", value: tutorials, note: tutorialsNoVideo ? `${tutorialsNoVideo} without a video link` : "All have a video", href: "/tutorials", icon: PlayCircle },
     { label: "Reviews", value: reviews, note: reviews ? "Showing on the website" : "Section hidden until you add one", href: "/reviews", icon: Star },
   ];
@@ -49,10 +49,10 @@ export default async function Dashboard() {
       <PageHeader
         eyebrow="Overview"
         title={`Welcome back, ${user.name.split(" ")[0]}`}
-        description="What is happening on softx.bd, and what is left to finish."
+        description="What is happening on ekhoneit.com, and what is left to finish."
         actions={
-          <a href={process.env.NEXT_PUBLIC_WEBSITE_URL || "https://softx.bd"} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 h-10 px-4 rounded-md bg-brand text-white text-[14px] font-medium hover:bg-brand-strong">
-            Open softx.bd <ArrowUpRight size={15} />
+          <a href={process.env.NEXT_PUBLIC_WEBSITE_URL || "https://ekhoneit.com"} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 h-10 px-4 rounded-md bg-brand text-white text-[14px] font-medium hover:bg-brand-strong">
+            Open ekhoneit.com <ArrowUpRight size={15} />
           </a>
         }
       />
@@ -84,7 +84,7 @@ export default async function Dashboard() {
             <Link href="/leads" className="text-[13px] font-medium text-brand hover:underline">All leads</Link>
           </div>
           {recent.length === 0 ? (
-            <p className="px-5 py-10 text-center text-[14px] text-muted">No messages yet. They arrive here from the contact form on softx.bd.</p>
+            <p className="px-5 py-10 text-center text-[14px] text-muted">No messages yet. They arrive here from the contact form on ekhoneit.com.</p>
           ) : (
             <ul className="divide-y divide-line">
               {recent.map((l) => (

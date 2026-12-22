@@ -5,7 +5,7 @@ import { ITEM_GROUPS } from "./resources";
 
 const byOrder = [{ sortOrder: "asc" }, { id: "asc" }];
 
-/** Everything softx.bd needs, in one object (only rows marked "show on website"). */
+/** Everything ekhoneit.com needs, in one object (only rows marked "show on website"). */
 export async function buildPublicSite() {
   const [settings, items, plans, demos, tutorials, testimonials, projects, logos] = await Promise.all([
     prisma.setting.findMany(),
@@ -46,7 +46,7 @@ export function mergeCopy(base, saved) {
   return out;
 }
 
-/** Ask softx.bd to drop its cached copy so changes show right away. Never throws. */
+/** Ask ekhoneit.com to drop its cached copy so changes show right away. Never throws. */
 export async function refreshWebsite() {
   const url = process.env.FRONTEND_URL;
   const secret = process.env.REVALIDATE_SECRET;
@@ -70,7 +70,7 @@ const allowedOrigins = () =>
     .map((s) => s.trim())
     .filter(Boolean);
 
-/** CORS headers for the public API (softx.bd reads it server-side, the contact form posts from the browser). */
+/** CORS headers for the public API (ekhoneit.com reads it server-side, the contact form posts from the browser). */
 export function corsHeaders(request) {
   const origin = request.headers.get("origin");
   const list = allowedOrigins();

@@ -4,14 +4,14 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 import { prisma } from "./db";
 
-// Client accounts for the portal (softx.bd/portal). Email + password, no email
+// Client accounts for the portal (ekhoneit.com/portal). Email + password, no email
 // verification: an account works the moment it is created.
 // The role is always "client" here; staff accounts are made in the admin panel.
 export const auth = betterAuth({
   database: prismaAdapter(prisma, { provider: "postgresql" }),
   secret: process.env.BETTER_AUTH_SECRET,
   baseURL: process.env.BETTER_AUTH_URL,
-  trustedOrigins: [process.env.BETTER_AUTH_URL, "https://softx.bd", "https://www.softx.bd"].filter(Boolean),
+  trustedOrigins: [process.env.BETTER_AUTH_URL, "https://ekhoneit.com", "https://www.ekhoneit.com"].filter(Boolean),
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: false,

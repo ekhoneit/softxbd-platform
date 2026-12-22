@@ -9,7 +9,7 @@ export default async function Page() {
   const rows = await prisma.demo.findMany({ orderBy: [{ sortOrder: "asc" }, { id: "asc" }] });
   return (
     <>
-      <PageHeader eyebrow="Website" title="Demo websites" description="Each live demo shows its storefront and admin panel in the preview on softx.bd. Coming-soon demos are shown locked." />
+      <PageHeader eyebrow="Website" title="Demo websites" description="Each live demo shows its storefront and admin panel in the preview on ekhoneit.com. Coming-soon demos are shown locked." />
       <ResourceManager resource="demos" initialRows={rows} emptyIcon="MonitorPlay" emptyText="Add a demo with its storefront and admin URLs." />
     </>
   );

@@ -3,8 +3,8 @@ import Script from "next/script";
 import { Toaster } from "react-hot-toast";
 
 export const metadata = {
-  title: { default: "SoftX Admin", template: "%s | SoftX Admin" },
-  description: "Manage softx.bd",
+  title: { default: "EkhoneIT Admin", template: "%s | EkhoneIT Admin" },
+  description: "Manage ekhoneit.com",
   robots: { index: false, follow: false },
   icons: { icon: "/softx-favicon.png" },
 };

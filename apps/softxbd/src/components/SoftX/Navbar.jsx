@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Menu, X, ArrowUpRight, UserRound } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import Logo from "@/components/SoftX/Logo";
 
 const NAV = [
   { label: "লাইভ ডেমো", href: "#demos" },
   { label: "আমাদের কাজ", href: "#works" },
-  { label: "কেন SoftX", href: "#why" },
+  { label: "কেন EkhoneIT", href: "#why" },
   { label: "ফিচার", href: "#features" },
   { label: "টিউটোরিয়াল", href: "#tutorials" },
   { label: "প্রাইস", href: "#pricing" },
@@ -21,15 +21,8 @@ export default function SoftXNavbar({ storefrontUrl, adminUrl }) {
   return (
     <header className="sticky top-0 z-50 bg-page/90 backdrop-blur border-b border-line">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
-        <Link href="/" className="flex items-center shrink-0" aria-label="SoftX">
-          <Image
-            src="/softx-logo.png"
-            alt="SoftX Easy Software Solution"
-            width={150}
-            height={42}
-            className="h-9 w-auto object-contain dark:invert dark:hue-rotate-180"
-            priority
-          />
+        <Link href="/" className="flex items-center shrink-0" aria-label="EkhoneIT">
+          <Logo className="text-[24px]" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="মূল মেনু">

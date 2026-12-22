@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/db";
 import { corsHeaders } from "@/lib/site-data";
 
-// Contact form on softx.bd -> Leads in the admin panel.
+// Contact form on ekhoneit.com -> Leads in the admin panel.
 // Light spam protection: a hidden "website" field bots fill in, and a per-IP limit.
 const hits = new Map();
 const LIMIT = 5; // messages
@@ -53,7 +53,7 @@ export async function POST(request) {
       email: email || null,
       business: clean(body.business, 160) || null,
       message: clean(body.message, 2000) || null,
-      source: clean(body.source, 60) || "softx.bd",
+      source: clean(body.source, 60) || "ekhoneit.com",
     },
   });
   return Response.json({ success: true }, { status: 201, headers });

@@ -27,7 +27,7 @@ const COPY_SECTIONS = {
   trusted: ["Trusted by (logo strip)", { title: "Title" }],
   demos: ["Live demo", { title: "Title", subtitle: "Text", note: "Note under the preview" }],
   projects: ["Our works", { title: "Title", subtitle: "Text" }],
-  why: ["Why SoftX", { eyebrow: "Small label", title: "Title", body: "Text" }],
+  why: ["Why EkhoneIT", { eyebrow: "Small label", title: "Title", body: "Text" }],
   steps: ["How we work", { title: "Title", subtitle: "Text" }],
   tutorials: ["Video tutorials", { title: "Title", subtitle: "Text" }],
   features: ["Features", { title: "Title", subtitle: "Text" }],
@@ -54,7 +54,7 @@ export default function SettingsForm({ initial }) {
     try {
       const res = await api("/api/admin/settings", { method: "PUT", body: data });
       setSaved(JSON.stringify(data));
-      toast.success(res.refreshed ? "Saved. softx.bd is updated." : "Saved");
+      toast.success(res.refreshed ? "Saved. ekhoneit.com is updated." : "Saved");
     } catch (e) {
       toast.error(e.message);
     } finally {

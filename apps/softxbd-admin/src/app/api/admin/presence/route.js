@@ -18,7 +18,7 @@ export async function POST(request) {
     if (!agent) break;
     await prisma.$transaction([
       prisma.chatConversation.updateMany({ where: { id: c.id, agentId: null }, data: { agentId: agent.id, agentName: agent.name } }),
-      prisma.chatMessage.create({ data: { conversationId: c.id, sender: "system", authorName: "SoftX", body: `${agent.name} আপনার সাথে কথা বলবেন।` } }),
+      prisma.chatMessage.create({ data: { conversationId: c.id, sender: "system", authorName: "EkhoneIT", body: `${agent.name} আপনার সাথে কথা বলবেন।` } }),
     ]);
   }
 

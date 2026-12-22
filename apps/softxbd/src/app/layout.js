@@ -9,7 +9,7 @@ export async function generateMetadata() {
   return {
     title: site.seoTitle,
     description: site.seoDescription,
-    metadataBase: new URL(`https://${site.domain || "softx.bd"}`),
+    metadataBase: new URL(`https://${site.domain || "ekhoneit.com"}`),
     openGraph: { title: site.seoTitle, description: site.seoDescription, locale: "bn_BD", type: "website" },
     icons: {
       icon: [{ url: "/softx-favicon.png?v=3", type: "image/png" }],

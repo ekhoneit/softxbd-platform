@@ -1,9 +1,9 @@
 import "server-only";
 import defaults from "@/data/siteDefaults.json";
 
-// Content comes from the admin panel (admin.softx.bd). If it cannot be reached,
+// Content comes from the admin panel (admin.ekhoneit.com). If it cannot be reached,
 // the site still renders with the bundled default content.
-const API = (process.env.SOFTX_API_URL || process.env.NEXT_PUBLIC_SOFTX_API_URL || "https://admin.softx.bd").replace(/\/$/, "");
+const API = (process.env.SOFTX_API_URL || process.env.NEXT_PUBLIC_SOFTX_API_URL || "https://admin.ekhoneit.com").replace(/\/$/, "");
 
 const withIds = (list) => (list || []).map((row, i) => ({ id: row.id ?? `d${i}`, ...row }));
 

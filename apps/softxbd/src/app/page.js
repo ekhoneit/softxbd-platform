@@ -8,8 +8,9 @@ import ContactForm from "@/components/SoftX/ContactForm";
 import Icon from "@/components/SoftX/Icon";
 import RichText from "@/components/SoftX/RichText";
 import { getSite } from "@/lib/site";
+import Logo from "@/components/SoftX/Logo";
 
-// Everything on this page is managed from the admin panel (admin.softx.bd).
+// Everything on this page is managed from the admin panel (admin.ekhoneit.com).
 // The page is cached and refreshed the moment something is saved there.
 
 const WRAP = "max-w-[1200px] mx-auto px-5 sm:px-8";
@@ -243,7 +244,7 @@ export default async function SoftXHomePage() {
         </section>
       )}
 
-      {/* ---------------- WHY SOFTX ---------------- */}
+      {/* ---------------- WHY EKHONEIT ---------------- */}
       <section id="why" className="relative py-20 sm:py-28 bg-deep text-white scroll-mt-16 overflow-hidden">
         <div
           aria-hidden="true"
@@ -475,8 +476,8 @@ export default async function SoftXHomePage() {
       <footer className="mt-auto bg-page border-t border-line">
         <div className={`${WRAP} py-10 grid gap-8 md:grid-cols-[1.2fr_1fr_auto] md:items-start`}>
           <div>
-            <Link href="/" className="inline-block" aria-label="SoftX">
-              <Image src="/softx-logo.png" alt="SoftX Easy Software Solution" width={145} height={40} className="h-8 w-auto object-contain dark:invert dark:hue-rotate-180" />
+            <Link href="/" className="inline-block" aria-label="EkhoneIT">
+              <Logo className="text-[22px]" />
             </Link>
             {site.footerNote && <p className="mt-3 text-[15px] text-muted max-w-sm leading-relaxed">{site.footerNote}</p>}
           </div>

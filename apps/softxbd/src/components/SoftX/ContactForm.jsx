@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, CircleCheck, Loader2 } from "lucide-react";
 
-const API = (process.env.NEXT_PUBLIC_SOFTX_API_URL || "https://admin.softx.bd").replace(/\/$/, "");
+const API = (process.env.NEXT_PUBLIC_SOFTX_API_URL || "https://admin.ekhoneit.com").replace(/\/$/, "");
 
 const INPUT =
   "w-full h-12 px-3.5 rounded-[4px] bg-white/[0.06] border border-white/15 text-[16px] text-white placeholder:text-white/35 focus:outline-none focus:border-accent focus:bg-white/[0.08] transition-colors";
@@ -38,7 +38,7 @@ export default function ContactForm({ title, successMessage }) {
       const res = await fetch(`${API}/api/public/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, source: "softx.bd" }),
+        body: JSON.stringify({ ...form, source: "ekhoneit.com" }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.message || "মেসেজ পাঠানো যায়নি। আবার চেষ্টা করুন।");
