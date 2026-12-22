@@ -13,8 +13,10 @@ import VariantSelector from "./VariantSelector";
 import Container from "@/components/Shared/Container";
 import toast from "react-hot-toast";
 import { useCart } from "@/hooks/useCart";
+import { trackViewItem } from "@/utils/dataLayer";
 import { useWishlist } from "@/hooks/useWishlist";
 import { useContact } from "@/lib/dataFetch";
+import { CampaignPanel, liveCampaign } from "@/components/Deals/CampaignBits";
 import {
   calculateVariantPrice,
   formatPrice,
@@ -23,6 +25,7 @@ import {
   getColorName,
   isHexColor,
   formatVariantTypeString,
+  productStock,
 } from "@/lib/variantHelpers";
 
 export default function ProductDetailsClient({
@@ -147,6 +150,22 @@ export default function ProductDetailsClient({
 
   const hasItemDiscount = baseRegularPrice > discountedPrice;
 
+  // ViewContent / view_item once per product page (Meta Pixel + Conversions API, GTM)
+  const viewTrackedFor = useRef(null);
+  useEffect(() => {
+    if (!product?.id || viewTrackedFor.current === product.id) return;
+    viewTrackedFor.current = product.id;
+    trackViewItem({
+      id: product.id,
+      productName: product.productName || product.name,
+      price: discountedPrice,
+      regularPrice: baseRegularPrice,
+      category: product.subCategory?.category?.name || product.category?.categoryName || "Gadgets & Tech Gear",
+      brand: product.brand,
+      sku: product.sku,
+    });
+  }, [product?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const isPreOrder =
     String(product?.stockStatus || "").toUpperCase() === "PRE_ORDER";
   const isExplicitOutOfStock =
@@ -156,7 +175,7 @@ export default function ProductDetailsClient({
   const variantStatus = getSelectedVariantStatus();
   const availableQuantity = isVariantProduct
     ? (selectedVariant?.quantity ?? 0)
-    : (product?.quantity ?? 99);
+    : (product?.productType === "combo" ? productStock(product) : (product?.quantity ?? 99));
 
   const isOutOfStock = (() => {
     if (!product?.status) return true;
@@ -449,6 +468,16 @@ export default function ProductDetailsClient({
               </div>
             </div>
 
+            {/* Live campaign: name, saving, countdown */}
+            {liveCampaign(product) && (
+              <div className="mt-3">
+                <CampaignPanel
+                  campaign={liveCampaign(product)}
+                  saving={(selectedVariant?.pricing || product.pricing)?.campaignDiscount || 0}
+                />
+              </div>
+            )}
+
             {/* Pre-Order Note banner */}
             {isPreOrder && (
               <div className="p-3 bg-amber-50/80 border border-amber-200 rounded-xl text-amber-900 text-xs sm:text-sm flex items-center gap-2.5">
@@ -568,7 +597,7 @@ export default function ProductDetailsClient({
                   className="bg-[#25D366] hover:bg-[#1ebd5a] text-white py-3.5 px-4 rounded-xl font-bold flex items-center justify-center gap-2 transition-all text-xs sm:text-sm shadow-xs cursor-pointer active:scale-98"
                 >
                   <FaWhatsapp size={18} />
-                  <span>Order on WhatsApp</span>
+                  <span className="whitespace-nowrap"><span className="sm:hidden">WhatsApp Order</span><span className="hidden sm:inline">Order on WhatsApp</span></span>
                 </a>
 
                 {/* Call for Order */}
@@ -577,7 +606,7 @@ export default function ProductDetailsClient({
                   className="bg-[#102D50] hover:bg-[#0A1C33] text-white py-3.5 px-4 rounded-xl font-bold flex items-center justify-center gap-2 transition-all text-xs sm:text-sm shadow-xs cursor-pointer active:scale-98"
                 >
                   <FaPhoneAlt size={14} />
-                  <span>Call to Order</span>
+                  <span className="whitespace-nowrap">Call to Order</span>
                 </a>
               </div>
             </div>

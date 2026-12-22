@@ -1,6 +1,8 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import { fetchAllPages } from "@/lib/fetchAllPages";
+import { ServerPagination, DEFAULT_PAGE_SIZE } from "@/components/shared/pagination";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { ShoppingBag, Plus, ChevronDown, Eye, Wallet, Undo2, Search, ChevronLeft, ChevronRight, Receipt, AlertCircle, CheckCircle2, Boxes } from "lucide-react";
@@ -25,6 +27,7 @@ function PurchasesInner() {
     const [product, setProduct] = useState(null);
     const [search, setSearch] = useState("");
     const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
     const [summaryOpen, setSummaryOpen] = useState(false);
     const [detailId, setDetailId] = useState(openId ? Number(openId) : null);
     const [paying, setPaying] = useState(null);
@@ -33,7 +36,7 @@ function PurchasesInner() {
     const canManage = hasPermission(["purchase.manage", "manage_stock.update"]);
 
     const filters = { start: range.start, end: range.end, supplierId, status, productId: product?.productId, search: search.trim() };
-    const { purchases, totals, itemSummary, pagination, isLoading, mutate } = usePurchases({ ...filters, page, limit: 20 });
+    const { purchases, totals, itemSummary, pagination, isLoading, mutate } = usePurchases({ ...filters, page, limit: pageSize });
     const { suppliers, mutate: mutateSuppliers } = useSuppliers();
     const { payments, total: paymentTotal, mutate: mutatePayments } = useSupplierPayments({ start: range.start, end: range.end, supplierId });
 
@@ -44,17 +47,20 @@ function PurchasesInner() {
         if (openId) router.replace("/purchases");
     };
 
-    const exportRows = purchases.map((p) => ({
+    const toExportRow = (p) => ({
         "Purchase No": p.purchaseNo, Date: fmtDate(p.date), Supplier: p.supplier?.name, "Bill No": p.invoiceNo || "", Status: p.status,
         Items: p.items.map((i) => `${i.quantity} x ${i.productName}${i.variantLabel ? ` (${i.variantLabel})` : ""} @ ${i.unitCost}`).join("; "),
         Quantity: p.quantity, Subtotal: p.subtotal, "Other Cost": p.otherCost, Discount: p.discount, "Grand Total": p.grandTotal, Paid: p.paid, Returned: p.returned, Due: p.due,
-    }));
+    });
+    const exportRows = purchases.map(toExportRow);
+    const getAllRows = async () =>
+        (await fetchAllPages("/api/inventory/purchases", filters, (j) => ({ items: j?.data, pages: j?.pagination?.pages }))).map(toExportRow);
 
     return (
         <div className="pb-12 text-gray-800">
             <InventoryNavTabs />
             <PageHeader icon={ShoppingBag} title="Purchases" subtitle="Stock you buy from suppliers — received items go straight into stock">
-                <ExportButtons data={exportRows} fileName="purchases" sheetName="Purchases" showPrint={false} />
+                <ExportButtons data={exportRows} getData={getAllRows} fileName="purchases" sheetName="Purchases" showPrint={false} />
                 {canManage && <button type="button" onClick={() => setPaying({})} className={btn.outline}><Wallet size={15} /> Add Payment</button>}
                 {canManage && <Link href="/purchases/create" className={btn.primary}><Plus size={15} /> New Purchase</Link>}
             </PageHeader>
@@ -152,6 +158,7 @@ function PurchasesInner() {
                     <EmptyState icon={ShoppingBag} title="No purchases found" text="Record what you buy from suppliers to add stock and track dues." action={canManage && <Link href="/purchases/create" className={btn.primary}><Plus size={15} /> New Purchase</Link>} />
                 ) : (
                     <div className="overflow-x-auto">
+                        <ServerPagination placement="top" page={page} pageSize={pageSize} total={pagination.total} label="purchases" onPageChange={setPage} onPageSizeChange={(n) => { setPageSize(n); setPage(1); }} className="border-b border-gray-100 sticky left-0" />
                         <table className="w-full">
                             <thead className="bg-gray-50 border-b border-gray-100">
                                 <tr>
@@ -210,14 +217,8 @@ function PurchasesInner() {
                         </table>
                     </div>
                 )}
-                {pagination && pagination.pages > 1 && (
-                    <div className="flex items-center justify-between px-5 py-3 border-t border-gray-100 text-xs text-gray-500">
-                        <span>Page {pagination.page} of {pagination.pages} · {pagination.total} purchases</span>
-                        <div className="flex gap-1.5">
-                            <button type="button" disabled={page <= 1} onClick={() => setPage((p) => p - 1)} className="p-1.5 border border-gray-200 rounded hover:bg-gray-50 disabled:opacity-40 cursor-pointer"><ChevronLeft size={15} /></button>
-                            <button type="button" disabled={page >= pagination.pages} onClick={() => setPage((p) => p + 1)} className="p-1.5 border border-gray-200 rounded hover:bg-gray-50 disabled:opacity-40 cursor-pointer"><ChevronRight size={15} /></button>
-                        </div>
-                    </div>
+                {pagination?.total > 0 && (
+                    <ServerPagination page={page} pageSize={pageSize} total={pagination.total} label="purchases" onPageChange={setPage} onPageSizeChange={(n) => { setPageSize(n); setPage(1); }} className="border-t border-gray-100 px-5 py-3" hideSize />
                 )}
             </Card>
 

@@ -119,6 +119,8 @@ const SubCategoryTable = () => {
 
     /** Pagination Hook */
     const {
+        pageSize,
+        setPageSize,
         currentRecords,
         currentPage,
         setCurrentPage,
@@ -477,6 +479,7 @@ const SubCategoryTable = () => {
                 )}
 
                 {/* Table */}
+                <Pagination placement="top" pageSize={pageSize} onPageSizeChange={setPageSize} currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} totalRecords={totalRecords} indexOfFirstRecord={indexOfFirstRecord} indexOfLastRecord={indexOfLastRecord} className="border-b border-gray-100" />
                 <div className="overflow-x-auto border border-gray-200 rounded-lg bg-white shadow-sm">
                     <table className="w-full">
                         <thead className="bg-amber-50">
@@ -623,8 +626,10 @@ const SubCategoryTable = () => {
                 </div>
 
                 {/* Pagination */}
-                {totalPages > 1 && (
+                {totalRecords > 0 && (
                     <Pagination
+                            pageSize={pageSize}
+                            onPageSizeChange={setPageSize}
                         currentPage={currentPage}
                         totalPages={totalPages}
                         onPageChange={setCurrentPage}
@@ -632,6 +637,7 @@ const SubCategoryTable = () => {
                         indexOfFirstRecord={indexOfFirstRecord}
                         indexOfLastRecord={indexOfLastRecord}
                         className="border border-gray-200 px-6 py-4 rounded-lg bg-white"
+                        hideSize
                     />
                 )}
             </div>

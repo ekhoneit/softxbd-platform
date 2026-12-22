@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import { fetchAllPages } from "@/lib/fetchAllPages";
+import { ServerPagination, DEFAULT_PAGE_SIZE } from "@/components/shared/pagination";
 import {
     Receipt,
     Plus,
@@ -31,6 +33,7 @@ export default function TransactionsPage() {
     const [endDate, setEndDate] = useState("");
     const [search, setSearch] = useState("");
     const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
 
     // Modal
     const [selectedTrx, setSelectedTrx] = useState(null);
@@ -46,7 +49,7 @@ export default function TransactionsPage() {
         mutate: fetchTransactions
     } = useAccountingTransactions({
         page,
-        limit: 20,
+        limit: pageSize,
         type: typeFilter,
         accountHeadId: headFilter,
         paymentMethod: methodFilter,
@@ -205,7 +208,7 @@ export default function TransactionsPage() {
                         </div>
 
                         {/* Export */}
-                        <ExportButtons data={transactions} fileName="transactions" columns={exportColumns} />
+                        <ExportButtons data={transactions} getData={() => fetchAllPages("/api/accounting/transactions", { type: typeFilter, accountHeadId: headFilter, paymentMethod: methodFilter, startDate, endDate, search }, (j) => ({ items: j?.data?.transactions, pages: j?.data?.pagination?.totalPages }))} fileName="transactions" columns={exportColumns} />
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-gray-200">
@@ -278,6 +281,7 @@ export default function TransactionsPage() {
 
             {/* Table */}
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                <ServerPagination placement="top" page={page} pageSize={pageSize} total={pagination.totalItems} label="entries" onPageChange={setPage} onPageSizeChange={(n) => { setPageSize(n); setPage(1); }} className="border-b border-gray-100" />
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
@@ -364,30 +368,8 @@ export default function TransactionsPage() {
                 </div>
 
                 {/* Pagination */}
-                {pagination.totalPages > 1 && (
-                    <div className="flex items-center justify-between px-4 py-3 border-t border-gray-200 text-xs text-gray-500 bg-gray-50/50">
-                        <span>
-                            Page {pagination.currentPage} of {pagination.totalPages} ({pagination.totalItems} entries)
-                        </span>
-                        <div className="flex items-center gap-1">
-                            <button
-                                type="button"
-                                disabled={pagination.currentPage <= 1}
-                                onClick={() => setPage((p) => Math.max(1, p - 1))}
-                                className="p-1.5 rounded border border-gray-300 hover:bg-white disabled:opacity-40 transition-colors cursor-pointer"
-                            >
-                                <ChevronLeft size={16} />
-                            </button>
-                            <button
-                                type="button"
-                                disabled={pagination.currentPage >= pagination.totalPages}
-                                onClick={() => setPage((p) => p + 1)}
-                                className="p-1.5 rounded border border-gray-300 hover:bg-white disabled:opacity-40 transition-colors cursor-pointer"
-                            >
-                                <ChevronRight size={16} />
-                            </button>
-                        </div>
-                    </div>
+                {pagination.totalItems > 0 && (
+                    <ServerPagination page={page} pageSize={pageSize} total={pagination.totalItems} label="entries" onPageChange={setPage} onPageSizeChange={(n) => { setPageSize(n); setPage(1); }} className="border-t border-gray-200 px-4 py-3" hideSize />
                 )}
             </div>
 

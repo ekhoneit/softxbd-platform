@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Pagination from "@/components/shared/pagination";
+import { usePagination } from "@/hooks/usePagination";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import {
@@ -10,6 +12,7 @@ import {
 } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { ProtectedRoute } from "@/ProtectedRoute/ProtectedRoute";
+import ComboStockCard from "@/components/inventory/ComboStockCard";
 import { apiClient } from "@/lib/apiClient";
 import { useInventoryDashboard, useLedgerHealth, money, qty, rangeLabel } from "@/lib/inventory";
 import {
@@ -66,6 +69,7 @@ export default function InventoryDashboardPage() {
     const val = data?.value;
     const listTitle = statusFilter === "attention" ? "Products Needing Attention" : `${STATUS_CARDS.find((c) => c.key === statusFilter)?.title || ""} — List`;
 
+    const tablePg = usePagination(list);
     return (
         <ProtectedRoute requiredPermission={["inventory.view", "manage_stock.view"]}>
             <div className="pb-12 text-gray-800">
@@ -115,7 +119,7 @@ export default function InventoryDashboardPage() {
                                     </select>
                                 </div>
                             </div>
-                            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
+                            <div className="grid grid-cols-2 md:grid-cols-3 2xl:grid-cols-5 gap-4">
                                 {STATUS_CARDS.map((c) => (
                                     <StatCard
                                         key={c.key}
@@ -137,7 +141,7 @@ export default function InventoryDashboardPage() {
                                 <h2 className="text-lg font-bold font-philosopher text-gray-900">Stock Value</h2>
                                 <p className="text-xs text-gray-500">Units on hand × cost price (negative stock is not counted as an asset)</p>
                             </div>
-                            <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                            <div className="grid grid-cols-2 md:grid-cols-3 2xl:grid-cols-5 gap-4">
                                 <StatCard title="Stock Value (Cost)" value={money(val.stockValue)} hint="What your stock cost you" icon={Wallet} tone="brand" />
                                 <StatCard title="Retail Value" value={money(val.retailValue)} hint="At current selling price" icon={Tag} tone="blue" />
                                 <StatCard title="Potential Profit" value={money(val.potentialProfit)} hint="Retail value − cost" icon={TrendingUp} tone="green" />
@@ -145,6 +149,9 @@ export default function InventoryDashboardPage() {
                                 <StatCard title="Supplier Payable" value={money(data.purchases.supplierPayable)} hint="Owed to suppliers today" icon={Truck} tone="red" footer={<Link href="/suppliers" className="text-secound font-semibold hover:underline">View suppliers →</Link>} />
                             </div>
                         </section>
+
+                        {/* Combos: stock comes from the single products inside them */}
+                        <ComboStockCard />
 
                         {/* Movement summary */}
                         <section>
@@ -155,7 +162,7 @@ export default function InventoryDashboardPage() {
                                 </div>
                                 <DateRangePicker value={range} onChange={setRange} className="w-full sm:w-64" />
                             </div>
-                            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+                            <div className="grid grid-cols-2 md:grid-cols-3 2xl:grid-cols-6 gap-4">
                                 <StatCard title="Units Sold" value={qty(-mv.sold)} hint="Left stock with orders" icon={ArrowDownRight} tone="red" />
                                 <StatCard title="Orders Restored" value={qty(mv.restored, { sign: true })} hint="Cancelled / returned orders" icon={RotateCcw} tone="blue" />
                                 <StatCard title="Units Purchased" value={qty(mv.purchased, { sign: true })} hint={`${data.purchases.count} purchase(s) · ${money(data.purchases.amount)}`} icon={ArrowUpRight} tone="green" />
@@ -201,6 +208,7 @@ export default function InventoryDashboardPage() {
                                     <EmptyState icon={CheckCircle2} title={statusFilter === "attention" ? "All stock is healthy" : "No products in this list"} text="Nothing needs restocking right now." />
                                 ) : (
                                     <div className="overflow-x-auto">
+                                        <Pagination placement="top" currentPage={tablePg.currentPage} totalPages={tablePg.totalPages} onPageChange={tablePg.setCurrentPage} totalRecords={tablePg.totalRecords} indexOfFirstRecord={tablePg.indexOfFirstRecord} indexOfLastRecord={tablePg.indexOfLastRecord} pageSize={tablePg.pageSize} onPageSizeChange={tablePg.setPageSize} label="products" className="border-b border-gray-100 sticky left-0" />
                                         <table className="w-full">
                                             <thead className="bg-gray-50 border-b border-gray-100">
                                                 <tr>
@@ -213,7 +221,7 @@ export default function InventoryDashboardPage() {
                                                 </tr>
                                             </thead>
                                             <tbody className="divide-y divide-gray-100">
-                                                {list.slice(0, 200).map((r) => (
+                                                {tablePg.currentRecords.map((r) => (
                                                     <tr key={`${r.productId}-${r.productVariantId || 0}`} className="hover:bg-gray-50/70">
                                                         <td className={td}>
                                                             <div className="flex items-center gap-3">
@@ -242,7 +250,19 @@ export default function InventoryDashboardPage() {
                                                 ))}
                                             </tbody>
                                         </table>
-                                        {list.length > 200 && <p className="px-4 py-3 text-xs text-gray-500 border-t border-gray-100">Showing the first 200 — search to narrow down.</p>}
+                                        <Pagination
+                                            currentPage={tablePg.currentPage}
+                                            totalPages={tablePg.totalPages}
+                                            onPageChange={tablePg.setCurrentPage}
+                                            totalRecords={tablePg.totalRecords}
+                                            indexOfFirstRecord={tablePg.indexOfFirstRecord}
+                                            indexOfLastRecord={tablePg.indexOfLastRecord}
+                                            pageSize={tablePg.pageSize}
+                                            onPageSizeChange={tablePg.setPageSize}
+                                            label="products"
+                                            className="border-t border-gray-100 px-4 py-3"
+                                            hideSize
+                                        />
                                     </div>
                                 )}
                             </Card>

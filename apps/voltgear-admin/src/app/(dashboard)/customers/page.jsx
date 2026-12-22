@@ -6,7 +6,7 @@ import { toast } from "react-hot-toast";
 import Swal from "sweetalert2";
 import { useCustomers, useOrders } from "@/lib/dataFetch";
 import { useModal } from "@/hooks/useModal";
-import Pagination from "@/components/shared/pagination";
+import Pagination, { DEFAULT_PAGE_SIZE } from "@/components/shared/pagination";
 import { apiClient } from "@/lib/apiClient";
 import CustomerAddModal from "@/components/modal/CustomerModal/CustomerAddModal";
 import CustomerDetailDrawer from "@/components/modal/CustomerModal/CustomerDetailDrawer";
@@ -25,6 +25,7 @@ const Customers = () => {
     const [signupStartDate, setSignupStartDate] = useState("");
     const [signupEndDate, setSignupEndDate] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
+    const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
     const [isTogglingStatus, setIsTogglingStatus] = useState(null);
     const [isDeleting, setIsDeleting] = useState(null);
     const [isExporting, setIsExporting] = useState(false);
@@ -45,12 +46,12 @@ const Customers = () => {
     // Use the updated hook with pagination parameters
     const {
         data: customerData = [],
-        pagination,
+        pagination: serverPagination,
         isLoading,
         mutate
     } = useCustomers(
         currentPage,
-        RECORDS_PER_PAGE,
+        pageSize,
         searchTerm,
         statusFilter
     );
@@ -137,13 +138,29 @@ const Customers = () => {
         return true;
     }, [signupPeriod, signupStartDate, signupEndDate]);
 
-    const filteredCustomerData = useMemo(() => {
-        return customerData.filter(customer => {
-            const matchesSegment = segmentFilter === "all" || getCustomerSegment(customer) === segmentFilter;
-            const matchesPeriod = signupPeriod === "all" || isWithinPeriod(customer.createdAt);
-            return matchesSegment && matchesPeriod;
-        });
-    }, [customerData, segmentFilter, signupPeriod, isWithinPeriod, getCustomerSegment]);
+    // Every filter on the page, used for the export and for segment / signup filtering
+    const matchesCustomer = useCallback((c) => {
+        const term = searchTerm.trim().toLowerCase();
+        if (term && ![c.fullName, c.email, c.phone, c.customerCode].some((v) => v && String(v).toLowerCase().includes(term))) return false;
+        if (statusFilter !== "all" && Boolean(c.status) !== (statusFilter === "active")) return false;
+        if (segmentFilter !== "all" && getCustomerSegment(c) !== segmentFilter) return false;
+        if (signupPeriod !== "all" && !isWithinPeriod(c.createdAt)) return false;
+        return true;
+    }, [searchTerm, statusFilter, segmentFilter, signupPeriod, isWithinPeriod, getCustomerSegment]);
+
+    // Segment and signup period are not filtered by the server: filter the full list here,
+    // otherwise only the customers of the current page would be checked
+    const clientMode = segmentFilter !== "all" || signupPeriod !== "all";
+    const clientFiltered = useMemo(
+        () => (clientMode ? allCustomers.filter(matchesCustomer) : []),
+        [clientMode, allCustomers, matchesCustomer]
+    );
+    const filteredCustomerData = clientMode
+        ? clientFiltered.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+        : customerData;
+    const pagination = clientMode
+        ? { currentPage, limit: pageSize, totalItems: clientFiltered.length, totalPages: Math.max(1, Math.ceil(clientFiltered.length / pageSize)) }
+        : serverPagination;
 
     const recentSignups = useMemo(() => {
         const currentMonth = new Date().getMonth();
@@ -186,7 +203,7 @@ const Customers = () => {
 
     /** Toggle status */
     const handleToggleStatus = async (id) => {
-        const customerToUpdate = customerData.find((item) => item.id === id) || (drawerCustomer?.id === id ? drawerCustomer : null);
+        const customerToUpdate = customerData.find((item) => item.id === id) || allCustomers.find((item) => item.id === id) || (drawerCustomer?.id === id ? drawerCustomer : null);
         if (!customerToUpdate) return;
 
         setIsTogglingStatus(id);
@@ -219,7 +236,7 @@ const Customers = () => {
     };
 
     const handleDelete = async (id) => {
-        const customerToDelete = customerData.find((item) => item.id === id);
+        const customerToDelete = customerData.find((item) => item.id === id) || allCustomers.find((item) => item.id === id);
         if (!customerToDelete) return;
 
         const result = await Swal.fire({
@@ -472,8 +489,11 @@ const Customers = () => {
                 }
             });
 
+            // only the customers that match the filters on screen
+            exportData = exportData.filter(matchesCustomer);
+
             if (exportData.length === 0) {
-                toast.error("No customers available to export");
+                toast.error("No customers match the current filters");
                 setIsExporting(false);
                 return;
             }
@@ -763,6 +783,7 @@ const Customers = () => {
                     </div>
 
                     {/* Table */}
+                    <Pagination placement="top" pageSize={pageSize} onPageSizeChange={(n) => { setPageSize(n); setCurrentPage(1); }} currentPage={pagination.currentPage} totalPages={pagination.totalPages} onPageChange={setCurrentPage} totalRecords={pagination.totalItems} indexOfFirstRecord={indexOfFirstRecord} indexOfLastRecord={indexOfLastRecord} className="border-b border-gray-100" />
                     <div className="overflow-x-auto border border-gray-200 rounded-lg bg-white shadow-sm">
                         <table className="w-full">
                             <thead className="bg-gray-50">
@@ -980,8 +1001,10 @@ const Customers = () => {
                         </table>
                     </div>
 
-                    {pagination.totalPages > 1 && (
+                    {pagination.totalItems > 0 && (
                         <Pagination
+                            pageSize={pageSize}
+                            onPageSizeChange={(n) => { setPageSize(n); setCurrentPage(1); }}
                             currentPage={pagination.currentPage}
                             totalPages={pagination.totalPages}
                             onPageChange={setCurrentPage}
@@ -989,6 +1012,7 @@ const Customers = () => {
                             indexOfFirstRecord={indexOfFirstRecord}
                             indexOfLastRecord={indexOfLastRecord}
                             className="border border-gray-100 px-5 py-3 rounded-lg"
+                            hideSize
                         />
                     )}
                 </div>

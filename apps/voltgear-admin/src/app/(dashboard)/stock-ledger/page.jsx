@@ -1,6 +1,8 @@
 "use client";
 
 import { Suspense, useMemo, useState } from "react";
+import { fetchAllPages } from "@/lib/fetchAllPages";
+import { ServerPagination, DEFAULT_PAGE_SIZE } from "@/components/shared/pagination";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { BookOpenText, ArrowDownRight, ArrowUpRight, Scale, Layers, ChevronLeft, ChevronRight, ShieldCheck, ShieldAlert } from "lucide-react";
@@ -18,6 +20,7 @@ const refLink = (m) => {
     if (m.refType === "purchase") return `/purchases?open=${m.refId}`;
     if (m.refType === "purchase_return") return "/purchase-returns";
     if (m.refType === "adjustment") return "/stock-adjustment";
+    if (m.refType === "employee_sale") return "/employee-sales";
     return null;
 };
 
@@ -50,6 +53,7 @@ function LedgerInner() {
     const [range, setRange] = useState(initialRange(sp.get("productId") ? "all" : "last_30"));
     const [type, setType] = useState("all");
     const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
 
     const params = {
         productId: unit?.productId,
@@ -58,9 +62,9 @@ function LedgerInner() {
         end: range.end,
         type,
         page: unit ? undefined : page,
-        limit: unit ? undefined : 50,
+        limit: unit ? undefined : pageSize,
     };
-    const { data, isLoading } = useLedger(params);
+    const { data, isLoading, error, mutate } = useLedger(params);
     const isProduct = data?.mode === "product";
     const hasVarCol = isProduct && (combine || data.product.productType === "variant") && !data.product.variantLabel;
 
@@ -71,14 +75,16 @@ function LedgerInner() {
         return { productName: data.product.productName, variantLabel: combine ? "All variants" : data.product.variantLabel, sku: data.product.sku, image: data.product.image };
     }, [unit, combine, data, isProduct]);
 
-    const exportRows = useMemo(() => {
-        if (!data) return [];
-        return data.movements.map((m, i) => ({
+    const toExportRows = (movements) => movements.map((m, i) => ({
             SL: i + 1, Date: fmtDateTime(m.createdAt), Product: `${m.productName}${m.variantLabel ? ` — ${m.variantLabel}` : ""}`,
             Transaction: MOVE_TYPES[m.type]?.label || m.type, Reference: m.refLabel || "", By: m.createdBy || "",
             In: m.quantity > 0 ? m.quantity : "", Out: m.quantity < 0 ? -m.quantity : "", Balance: isProduct ? m.balance : m.balanceAfter,
         }));
-    }, [data, isProduct]);
+    const exportRows = data ? toExportRows(data.movements) : [];
+    // the movements journal is paged: the download fetches every page for the chosen filters
+    const getAllRows = isProduct
+        ? undefined
+        : async () => toExportRows(await fetchAllPages("/api/inventory/ledger", { start: range.start, end: range.end, type }, (j) => ({ items: j?.data?.movements, pages: j?.data?.pagination?.pages })));
 
     const setRangeAndReset = (r) => { setRange(r); setPage(1); };
 
@@ -86,7 +92,7 @@ function LedgerInner() {
         <div className="pb-12 text-gray-800">
             <InventoryNavTabs />
             <PageHeader icon={BookOpenText} title="Stock Ledger" subtitle="Every in / out movement of a product with a running balance">
-                {data && <ExportButtons data={exportRows} fileName={isProduct ? `stock-ledger-${data.product.productName}` : "stock-movements"} sheetName="Ledger" showPrint />}
+                {data && <ExportButtons data={exportRows} getData={getAllRows} fileName={isProduct ? `stock-ledger-${data.product.productName}` : "stock-movements"} sheetName="Ledger" showPrint />}
             </PageHeader>
 
             <Card className="mb-6" bodyClass="p-5">
@@ -119,7 +125,16 @@ function LedgerInner() {
                 </div>
             </Card>
 
-            {isLoading || !data ? (
+            {error && !data ? (
+                <Card>
+                    <EmptyState
+                        icon={ShieldAlert}
+                        title="Could not load the ledger"
+                        text={error?.message || "The server did not answer. Try again in a moment."}
+                        action={<button type="button" onClick={() => mutate()} className="px-4 py-2 rounded-md bg-secound text-white text-xs font-semibold hover:bg-secound-hover cursor-pointer">Try again</button>}
+                    />
+                </Card>
+            ) : isLoading || !data ? (
                 <Card><LoadingBlock text="Loading ledger…" /></Card>
             ) : isProduct ? (
                 <>
@@ -204,6 +219,7 @@ function LedgerInner() {
                             <EmptyState title="No stock movement in this period" />
                         ) : (
                             <div className="overflow-x-auto">
+                                <ServerPagination placement="top" page={page} pageSize={pageSize} total={data.pagination.total} label="movements" onPageChange={setPage} onPageSizeChange={(n) => { setPageSize(n); setPage(1); }} className="border-b border-gray-100 sticky left-0" />
                                 <table className="w-full">
                                     <thead className="bg-gray-50 border-b border-gray-100">
                                         <tr>
@@ -237,14 +253,8 @@ function LedgerInner() {
                                 </table>
                             </div>
                         )}
-                        {data.pagination.pages > 1 && (
-                            <div className="flex items-center justify-between px-5 py-3 border-t border-gray-100 text-xs text-gray-500">
-                                <span>Page {data.pagination.page} of {data.pagination.pages} · {qty(data.pagination.total)} movements</span>
-                                <div className="flex gap-1.5">
-                                    <button type="button" disabled={page <= 1} onClick={() => setPage((p) => p - 1)} className="p-1.5 border border-gray-200 rounded hover:bg-gray-50 disabled:opacity-40 cursor-pointer"><ChevronLeft size={15} /></button>
-                                    <button type="button" disabled={page >= data.pagination.pages} onClick={() => setPage((p) => p + 1)} className="p-1.5 border border-gray-200 rounded hover:bg-gray-50 disabled:opacity-40 cursor-pointer"><ChevronRight size={15} /></button>
-                                </div>
-                            </div>
+                        {data.pagination?.total > 0 && (
+                            <ServerPagination page={page} pageSize={pageSize} total={data.pagination.total} label="movements" onPageChange={setPage} onPageSizeChange={(n) => { setPageSize(n); setPage(1); }} className="border-t border-gray-100 px-5 py-3" hideSize />
                         )}
                     </Card>
                 </>

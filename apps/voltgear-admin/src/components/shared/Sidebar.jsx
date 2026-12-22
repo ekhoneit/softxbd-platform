@@ -51,6 +51,8 @@ import {
   ShoppingBag,
   SlidersHorizontal,
   Undo2,
+  Megaphone,
+  UserCheck,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -75,7 +77,7 @@ const activeSubHref = (subItems = [], pathname = "") => {
 
 // Menu order follows how a store team works day-to-day:
 // sell -> manage catalog -> ship -> market -> storefront -> finance -> admin.
-const NAVIGATION_ITEMS = [
+export const NAVIGATION_ITEMS = [
   // ----- OVERVIEW -----
   { id: "dashboard", name: "Dashboard", href: "/dashboard", icon: LayoutDashboard, section: "Overview", permission: "dashboard.view" },
 
@@ -89,6 +91,8 @@ const NAVIGATION_ITEMS = [
       { name: "Online Orders", href: "/online-order", icon: ShoppingCart, permission: "order.view" },
       { name: "Packaging", href: "/packaging", icon: Boxes, permission: "packaging.view" },
       { name: "Follow-up", href: "/follow-up", icon: PhoneCall, permission: "follow_up.view" },
+      { name: "Agent Performance", href: "/agent-performance", icon: BarChart3, permission: ["follow_up.performance_own", "follow_up.performance_all"] },
+      { name: "Employee Sales", href: "/employee-sales", icon: BadgePercent, permission: "employee_sale.view" },
       { name: "Invoices", href: "/invoice", icon: FileSpreadsheet, permission: "invoice.view" },
     ]
   },
@@ -152,13 +156,26 @@ const NAVIGATION_ITEMS = [
     icon: BaggageClaim,
     section: "Shipping",
     subItems: [
+      { name: "Courier Setup", href: "/courier-setup", icon: Settings, permission: "courier.setup" },
       { name: "SteadFast", href: "/steadfast", icon: Truck, permission: "courier.steadfast" },
       { name: "Pathao", href: "/pathao", icon: Truck, permission: "courier.pathao" },
-      { name: "Fraud Check", href: "/fraud-check-settings", icon: ShieldCheck, permission: "courier.steadfast" },
+      { name: "Fraud Check", href: "/fraud-check-settings", icon: ShieldCheck, permission: ["courier.steadfast", "courier.pathao"] },
     ]
   },
 
   // ----- MARKETING -----
+  {
+    id: "ads-pnl",
+    name: "Ads & Profit",
+    icon: Megaphone,
+    section: "Marketing",
+    subItems: [
+      { name: "Ads Manager", href: "/marketing/ads-manager", icon: BarChart3, permission: ["marketing.ads_manager_view", "marketing.ads_manager_connect"] },
+      { name: "Ad Spend Entry", href: "/marketing/ad-spend", icon: PenLine, permission: ["marketing.ad_spend_create", "marketing.ad_spend_manage"] },
+      { name: "Ads P&L Dashboard", href: "/marketing/pnl", icon: TrendingUp, permission: "marketing.pnl_view" },
+      { name: "Agent Confirmations", href: "/marketing/pnl/confirmations", icon: UserCheck, permission: "marketing.agent_confirmations_view" },
+    ]
+  },
   {
     id: "marketing",
     name: "Promotions",
@@ -187,7 +204,7 @@ const NAVIGATION_ITEMS = [
     section: "Marketing",
     subItems: [
       { name: "Google Analytics", href: "/google-analytics", icon: BarChart3, permission: "analytics.google_view" },
-      { name: "Pixel & GTM", href: "/tracking-settings", icon: Activity, permission: "cms.update" },
+      { name: "Pixel, GTM & GA", href: "/tracking-settings", icon: Activity, permission: ["cms.update", "analytics.ga_connect", "analytics.capi_manage", "marketing.ads_manager_connect"] },
     ]
   },
 
@@ -204,6 +221,8 @@ const NAVIGATION_ITEMS = [
       { name: "Testimonials", href: "/testimonials", icon: UsersRound, permission: "cms.view" },
       { name: "Our Stores", href: "/our-store", icon: Store, permission: "cms.view" },
       { name: "Contact", href: "/contact", icon: Phone, permission: "cms.view" },
+      { name: "Policies", href: "/policies", icon: FileText, permission: "cms.view" },
+      { name: "FAQs", href: "/faqs", icon: MailQuestion, permission: "cms.view" },
       { name: "Enquiries", href: "/enquiry-us", icon: MailQuestion, permission: "enquiry_us.view" },
     ]
   },
@@ -216,14 +235,16 @@ const NAVIGATION_ITEMS = [
     section: "Finance",
     subItems: [
       { name: "Accounting Dashboard", href: "/accounting", icon: LayoutDashboard, permission: "accounting.view" },
-      { name: "Income & Expense", href: "/accounting/transactions", icon: Receipt, permission: "accounting.view" },
-      { name: "Account Heads", href: "/accounting/heads", icon: ListTree, permission: "accounting.view" },
       { name: "Profit & Loss (P&L)", href: "/accounting/profit-and-loss", icon: Scale, permission: "accounting.view" },
+      { name: "Income & Expense", href: "/accounting/transactions", icon: Receipt, permission: "accounting.view" },
+      { name: "Investment & Withdrawal", href: "/accounting/investment", icon: Landmark, permission: "accounting.fund_view" },
+      { name: "Account Heads", href: "/accounting/heads", icon: ListTree, permission: "accounting.view" },
       { name: "Sales & Collection", href: "/accounting/sales-collection", icon: FileSpreadsheet, permission: "accounting.view" },
       { name: "Product-wise Sales", href: "/accounting/product-sales", icon: Package, permission: "accounting.view" },
       { name: "Head-wise Expenses", href: "/accounting/head-wise-expenses", icon: BarChart3, permission: "accounting.view" },
       { name: "Date-wise Report", href: "/accounting/date-wise-report", icon: Calendar, permission: "accounting.view" },
       { name: "Courier-wise Sales", href: "/accounting/courier-report", icon: Truck, permission: "accounting.view" },
+      { name: "Delivery Charge Profit", href: "/accounting/delivery-margin", icon: Truck, permission: "accounting.view" },
     ]
   },
 
@@ -315,7 +336,7 @@ const Sidebar = ({
 
       <aside
         className={`hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex lg:flex-col bg-white border-r border-slate-200 transition-[width] duration-300 ease-in-out
-          ${sidebarCollapsed ? "lg:w-20" : "lg:w-64"}`}
+          ${sidebarCollapsed ? "lg:w-20" : "lg:w-72"}`}
         aria-label="Sidebar navigation"
       >
         <SidebarContent {...contentProps} />
@@ -578,7 +599,7 @@ const NavItem = ({
               >
                 {isSubActive && <span className="absolute -left-[13px] top-1.5 bottom-1.5 w-[2px] rounded-full bg-primary" />}
                 <SubIcon className={`w-[15px] h-[15px] flex-shrink-0 ${isSubActive ? "text-primary" : "text-slate-400"}`} />
-                <span className="truncate">{subItem.name}</span>
+                <span className="leading-snug">{subItem.name}</span>
 
 
               </Link>

@@ -2,15 +2,31 @@
 
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
-import { Activity, Check, Tag, Facebook } from "lucide-react";
+import { Activity, Check, Tag, Facebook, ShieldCheck } from "lucide-react";
 import LoadingSpinner from "@/components/LoadingSpinner/LoadingSpinner";
 import { useStoreSetting, useUpdateStoreSetting } from "@/hooks/useStoreSetting";
+import GaConnectionCard from "@/components/tracking/GaConnectionCard";
+import CapiConnectionCard from "@/components/tracking/CapiConnectionCard";
+import MetaAdsConnectionCard from "@/components/tracking/MetaAdsConnectionCard";
+import { ProtectedRoute } from "@/ProtectedRoute/ProtectedRoute";
+import { usePermission } from "@/context/PermissionProvider";
+
+const PAGE_PERMISSIONS = ["cms.update", "analytics.ga_connect", "analytics.capi_manage", "marketing.ads_manager_connect"];
 
 export default function TrackingSettingsPage() {
+  return (
+    <ProtectedRoute requiredPermission={PAGE_PERMISSIONS}>
+      <TrackingSettings />
+    </ProtectedRoute>
+  );
+}
+
+function TrackingSettings() {
+  const { hasPermission } = usePermission();
   const { settings, isLoading, mutate } = useStoreSetting();
   const { updateSettings } = useUpdateStoreSetting();
 
-  const [formData, setFormData] = useState({ gtmId: "", pixelId: "" });
+  const [formData, setFormData] = useState({ gtmId: "", pixelId: "", facebookDomainVerification: "" });
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -18,6 +34,7 @@ export default function TrackingSettingsPage() {
       setFormData({
         gtmId: settings.gtmId || "",
         pixelId: settings.pixelId || "",
+        facebookDomainVerification: settings.facebookDomainVerification || "",
       });
     }
   }, [settings]);
@@ -35,7 +52,7 @@ export default function TrackingSettingsPage() {
     setSaving(true);
     try {
       // Only tracking fields are sent — backend does a partial update.
-      await updateSettings({ gtmId: formData.gtmId, pixelId: formData.pixelId });
+      await updateSettings({ gtmId: formData.gtmId, pixelId: formData.pixelId, facebookDomainVerification: formData.facebookDomainVerification });
       toast.success("Tracking settings saved!");
       mutate();
     } catch (err) {
@@ -62,12 +79,13 @@ export default function TrackingSettingsPage() {
         <div className="flex items-center gap-2 text-primary text-xs font-semibold uppercase tracking-wider mb-1">
           <Activity size={14} /> Marketing & Tracking
         </div>
-        <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Pixel & Google Tag Manager</h1>
+        <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Pixel, GTM & Google Analytics</h1>
         <p className="text-sm text-slate-500 mt-1">
-          Connect your Meta Pixel and GTM container. Changes go live on the storefront without a redeploy.
+          Connect your Meta Pixel, Conversions API, GTM container and Google Analytics reports. Changes take effect right away, without a redeploy.
         </p>
       </div>
 
+      {hasPermission("cms.update") && (
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="bg-white rounded-lg border border-slate-200 p-5 sm:p-6 space-y-3">
           <div className="flex items-center justify-between gap-3">
@@ -86,6 +104,30 @@ export default function TrackingSettingsPage() {
           />
           <p className="text-xs text-slate-500 leading-relaxed font-hind">
             আপনার ফেসবুক মেটা পিক্সেল আইডিটি (যেমন: <b>1104521979241113</b>) এখানে দিয়ে সেভ করলেই স্বয়ংক্রিয়ভাবে সরাসরি ব্রাউজার ও এক্সটেনশনে ফেসবুক ইভেন্ট ফায়ার হওয়া শুরু করবে।
+          </p>
+        </div>
+
+        <div className="bg-white rounded-lg border border-slate-200 p-5 sm:p-6 space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <label className="flex items-center gap-2 text-sm font-semibold text-slate-800">
+              <ShieldCheck size={16} className="text-primary" /> Facebook Domain Verification
+            </label>
+            <StatusPill active={!!settings?.facebookDomainVerification} />
+          </div>
+          <input
+            type="text"
+            placeholder='<meta name="facebook-domain-verification" content="..." />'
+            value={formData.facebookDomainVerification}
+            onChange={(e) => {
+              // paste the whole meta tag or just the code; only the code is kept
+              const text = e.target.value;
+              const fromTag = /content\s*=\s*["']([^"']*)["']/i.exec(text);
+              setFormData({ ...formData, facebookDomainVerification: (fromTag ? fromTag[1] : text).replace(/[^A-Za-z0-9_-]/g, "") });
+            }}
+            className={inputCls}
+          />
+          <p className="text-xs text-slate-500 leading-relaxed font-hind">
+            Meta Business Settings → Brand Safety → Domains থেকে পাওয়া পুরো meta ট্যাগটি এখানে পেস্ট করে সেভ করুন। কোডটি নিজে থেকে আলাদা হয়ে ওয়েবসাইটে বসে যাবে। ১ মিনিট পর Meta-তে <b>Verify</b> চাপুন।
           </p>
         </div>
 
@@ -118,6 +160,11 @@ export default function TrackingSettingsPage() {
           </button>
         </div>
       </form>
+      )}
+
+      {hasPermission("analytics.capi_manage") && <CapiConnectionCard />}
+      {hasPermission("marketing.ads_manager_connect") && <MetaAdsConnectionCard />}
+      {hasPermission("analytics.ga_connect") && <GaConnectionCard />}
     </div>
   );
 }

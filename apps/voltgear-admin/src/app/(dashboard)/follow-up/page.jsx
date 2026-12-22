@@ -1,15 +1,22 @@
 "use client";
 
 import { FaWhatsapp } from "react-icons/fa";
+import Pagination from "@/components/shared/pagination";
+import { usePagination } from "@/hooks/usePagination";
 import React, { useState, useMemo, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { useFollowUps } from "@/hooks/useFollowUps";
 import { usePermission } from "@/context/PermissionProvider";
 import { ProtectedRoute } from "@/ProtectedRoute/ProtectedRoute";
+import { FOLLOW_UP_BUCKETS } from "@/lib/followUp";
+import { AdvancePaymentFields, AdvanceBadge } from "@/components/shared/AdvancePayment";
+import { advanceSummary, emptyAdvance, round2 } from "@/lib/advance";
+import Link from "next/link";
 import { useStoreSetting } from "@/hooks/useStoreSetting";
 import OrderUpsellPanel from "@/components/modal/OrderModal/OrderUpsellPanel";
 import { FraudBadge, FraudCheckModal, useFraudSummaries, localPhone } from "@/components/shared/FraudCheck";
 import toast from "react-hot-toast";
+import { markTaskOpened } from "@/lib/agentActivity";
 import {
   PhoneCall,
   MessageSquare,
@@ -24,23 +31,18 @@ import {
   Calendar,
   TrendingUp,
   FileSpreadsheet,
+  BarChart3,
 } from "lucide-react";
+import { confirmAction } from "@/lib/confirm";
 
-const BUCKETS = [
-  { id: "ALL", label: "All Follow-ups", badgeClass: "bg-slate-100 text-slate-700 border border-slate-200" },
-  { id: "FAILED_ORDER", label: "Failed Order", badgeClass: "bg-orange-100 text-orange-700 border border-orange-200" },
-  { id: "PENDING_CONFIRMATION", label: "Pending / Unconfirmed", badgeClass: "bg-amber-100 text-amber-800 border border-amber-200" },
-  { id: "CONFIRMED", label: "Confirmed", badgeClass: "bg-emerald-100 text-emerald-700 border border-emerald-200" },
-  { id: "CANCELLED", label: "Cancelled", badgeClass: "bg-red-100 text-red-700 border border-red-200" },
-  { id: "REPEAT_REFILL", label: "Repeat Purchase (30d+)", badgeClass: "bg-indigo-100 text-indigo-700 border border-indigo-200" },
-  { id: "VIP_HIGH_VALUE", label: "VIP / High-Value", badgeClass: "bg-purple-100 text-purple-700 border border-purple-200" },
-];
+const BUCKETS = FOLLOW_UP_BUCKETS;
 
 const EXCEL_BUCKET_COLORS = {
   FAILED_ORDER: { fill: "FFFFEDD5", font: "FF9A3412", label: "Failed Order" },
   PENDING_CONFIRMATION: { fill: "FFFEF3C7", font: "FF92400E", label: "Pending / Unconfirmed" },
   CONFIRMED: { fill: "FFD1FAE5", font: "FF065F46", label: "Confirmed" },
   CANCELLED: { fill: "FFFEE2E2", font: "FF991B1B", label: "Cancelled" },
+  FAKE: { fill: "FFE5E7EB", font: "FF374151", label: "Fake" },
   REPEAT_REFILL: { fill: "FFE0E7FF", font: "FF3730A3", label: "Repeat Purchase (30d+)" },
   VIP_HIGH_VALUE: { fill: "FFF3E8FF", font: "FF6B21A8", label: "VIP / High-Value" },
 };
@@ -95,6 +97,8 @@ function FollowUpContent() {
   const canCancel =
     hasPermission("follow_up.cancel") || hasPermission("follow_up.manage");
   const canExport = hasPermission("follow_up.export_excel");
+  const canMarkFake = hasPermission("follow_up.mark_fake");
+  const canViewPerformance = hasPermission("follow_up.performance_own") || hasPermission("follow_up.performance_all");
   const canSync =
     hasPermission("follow_up.create") || hasPermission("follow_up.manage");
 
@@ -107,6 +111,7 @@ function FollowUpContent() {
     logCall,
     convertOrder,
     cancelOrder,
+    markFake,
     syncFollowUps,
     mutate: mutateFollowUps,
   } = useFollowUps();
@@ -116,7 +121,8 @@ function FollowUpContent() {
 
   // Filters (tab persisted in URL ?tab=... so browser reload keeps the active tab)
   const urlTab = searchParams.get("tab");
-  const validInitialTab = BUCKETS.some((b) => b.id === urlTab) ? urlTab : "ALL";
+  // agents start on the orders that still need a call
+  const validInitialTab = BUCKETS.some((b) => b.id === urlTab) ? urlTab : "PENDING_CONFIRMATION";
   const [activeBucket, setActiveBucket] = useState(validInitialTab);
 
   useEffect(() => {
@@ -149,6 +155,7 @@ function FollowUpContent() {
   const [specialDiscount, setSpecialDiscount] = useState(0);
   const [freeDelivery, setFreeDelivery] = useState(false);
   const [convertAddress, setConvertAddress] = useState("Dhaka, Bangladesh");
+  const [advance, setAdvance] = useState(emptyAdvance());
   const [converting, setConverting] = useState(false);
   const [cancelling, setCancelling] = useState(false);
 
@@ -237,11 +244,14 @@ function FollowUpContent() {
         { header: "Next Follow-up", key: "nextFollowUp", width: 20 },
         { header: "Order Date", key: "orderDate", width: 20 },
         { header: "Notes / Address", key: "notes", width: 32 },
+        { header: "Agent History (oldest first)", key: "agentHistory", width: 80 },
+        { header: "Advance Paid (BDT)", key: "advance", width: 18 },
+        { header: "COD Due (BDT)", key: "codDue", width: 15 },
       ];
       ws.columns = columns;
 
       // Freeze top header row & add auto-filter
-      ws.autoFilter = { from: "A1", to: "Q1" };
+      ws.autoFilter = { from: "A1", to: "T1" };
 
       // Style Header Row (Royal Blue with white bold text)
       const headerRow = ws.getRow(1);
@@ -301,6 +311,14 @@ function FollowUpContent() {
             : "—",
           orderDate: task.orderDate ? new Date(task.orderDate).toLocaleString() : "—",
           notes: task.notes || "—",
+          // every agent who worked on it and what they did: "Name – Result (time) || Name – Result (time)"
+          agentHistory:
+            [...(task.logs || [])]
+              .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt))
+              .map((lg) => `${lg.agentName || "Agent"} – ${lg.disposition} (${new Date(lg.createdAt).toLocaleString("en-GB", { timeZone: "Asia/Dhaka", day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true })})`)
+              .join(" || ") || "—",
+          advance: task.orderPayment ? Number(task.orderPayment.advanceAmount || 0) : 0,
+          codDue: task.orderPayment ? Number(task.orderPayment.dueAmount || 0) : Number(task.totalAmount || 0),
         });
 
         row.height = 22;
@@ -322,7 +340,7 @@ function FollowUpContent() {
           };
 
           // Amount column formatting
-          if (colNumber === 8) {
+          if (colNumber === 8 || colNumber === 19 || colNumber === 20) {
             cell.numFmt = "#,##0";
             cell.font = { bold: true, size: 10, color: { argb: "FF0F172A" } };
             cell.alignment = { vertical: "middle", horizontal: "right" };
@@ -380,6 +398,7 @@ function FollowUpContent() {
       ? task
       : { ...task, assignedAgentName: agentDisplayName };
     setSelectedTask(claimed);
+    markTaskOpened(task.id); // Agent Performance: time from opening to the status change
     setDisposition("Busy - Call Back");
     setCallNote("");
     const defaultNext = new Date(Date.now() + 2 * 60 * 60 * 1000)
@@ -388,6 +407,7 @@ function FollowUpContent() {
     setNextFollowUpAt(defaultNext);
     setSpecialDiscount(0);
     setFreeDelivery(false);
+    setAdvance(emptyAdvance(task.orderPayment));
     setConvertAddress(
       task.notes?.replace(/^Address:\s*/i, "") || "Dhaka, Bangladesh"
     );
@@ -427,8 +447,32 @@ function FollowUpContent() {
     }
   };
 
+  // what the order will cost once confirmed (same sum as the server's convert)
+  const confirmTotals = useMemo(() => {
+    if (!selectedTask) return { total: 0, otherPaid: 0 };
+    const discount = Math.max(0, Number(specialDiscount || 0));
+    const op = selectedTask.orderPayment;
+    if (selectedTask.orderId && op) {
+      const shipping = freeDelivery ? 0 : Number(op.shippingCost ?? 80);
+      return {
+        total: Math.max(0, round2(Number(op.totalAmount || op.grandTotal || 0) + shipping - discount)),
+        otherPaid: Math.max(0, round2(Number(op.paidAmount || 0) - Number(op.advanceAmount || 0))),
+      };
+    }
+    const items = Array.isArray(selectedTask.cartItems) ? selectedTask.cartItems : [];
+    const subtotal =
+      items.reduce((sum, it) => sum + Number(it.price || it.unitPrice || 0) * Number(it.quantity || 1), 0) ||
+      Number(selectedTask.totalAmount || 0);
+    return { total: Math.max(0, round2(subtotal + (freeDelivery ? 0 : 80) - discount)), otherPaid: 0 };
+  }, [selectedTask, specialDiscount, freeDelivery]);
+
   const handleConvertOrder = async () => {
     if (!selectedTask) return;
+    const pay = advanceSummary(confirmTotals.total, advance.amount, confirmTotals.otherPaid);
+    if (pay.tooMuch) {
+      toast.error(`Advance can not be more than ৳${pay.maxAdvance}`);
+      return;
+    }
     setConverting(true);
     // Close drawer immediately for 0ms instant UX
     const targetTask = selectedTask;
@@ -442,6 +486,10 @@ function FollowUpContent() {
           freeDelivery,
           note: callNote,
           address: convertAddress,
+          advanceAmount: pay.advance,
+          advanceMethod: pay.advance > 0 ? advance.method : null,
+          advanceReference: pay.advance > 0 ? advance.reference.trim() : null,
+          confirmTotal: pay.total,
         },
         agentDisplayName
       );
@@ -466,6 +514,23 @@ function FollowUpContent() {
       );
     } catch (err) {
       toast.error(err.message || "Failed to cancel order");
+    } finally {
+      setCancelling(false);
+    }
+  };
+
+  const handleMarkFake = async () => {
+    if (!selectedTask) return;
+    if (!(await confirmAction({ title: "Mark as Fake?", text: `${selectedTask.customerName || "This customer"}'s order will be marked Fake. It leaves the call list and moves to the Fake tab.`, confirmText: "Mark as Fake" }))) return;
+    const targetTask = selectedTask;
+    setCancelling(true);
+    setSelectedTask(null);
+    try {
+      await markFake(targetTask, { note: callNote || "Marked fake by agent during follow-up" }, agentDisplayName);
+      toast.success("Marked as fake — moved to the Fake tab");
+    } catch (err) {
+      toast.error(err.message || "Failed to mark as fake");
+      mutateFollowUps();
     } finally {
       setCancelling(false);
     }
@@ -496,6 +561,7 @@ function FollowUpContent() {
     );
   }, [tasks]);
 
+  const tablePg = usePagination(tasks || []);
   return (
     <div className="space-y-5 pb-12">
       {/* Header matching Online Orders style */}
@@ -515,6 +581,15 @@ function FollowUpContent() {
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             Live Sync
           </span>
+          {canViewPerformance && (
+            <Link
+              href="/agent-performance"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 text-xs font-semibold shadow-2xs transition"
+            >
+              <BarChart3 className="w-3.5 h-3.5 text-primary" />
+              <span>Agent Performance</span>
+            </Link>
+          )}
           {canExport && (
             <button
               onClick={handleExportExcel}
@@ -713,6 +788,7 @@ function FollowUpContent() {
 
       {/* Main Follow-up Table (matching Online Orders / Product table horizontal scroll) */}
       <div className="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+        <Pagination placement="top" currentPage={tablePg.currentPage} totalPages={tablePg.totalPages} onPageChange={tablePg.setCurrentPage} totalRecords={tablePg.totalRecords} indexOfFirstRecord={tablePg.indexOfFirstRecord} indexOfLastRecord={tablePg.indexOfLastRecord} pageSize={tablePg.pageSize} onPageSizeChange={tablePg.setPageSize} label="tasks" className="border-b border-gray-100" />
         <div className="overflow-x-auto relative">
           <table className="w-full min-w-[1050px] text-left text-xs">
             <thead className="bg-gray-50 border-b border-gray-200 text-gray-600 font-semibold uppercase tracking-wider text-[11px]">
@@ -743,7 +819,7 @@ function FollowUpContent() {
                   </td>
                 </tr>
               ) : (
-                tasks.map((task) => {
+                tablePg.currentRecords.map((task) => {
                   const items = Array.isArray(task.cartItems) ? task.cartItems : [];
                   const isOverdue =
                     task.nextFollowUpAt &&
@@ -816,6 +892,7 @@ function FollowUpContent() {
                             </span>
                           )}
                         </div>
+                        {task.orderPayment && <AdvanceBadge order={task.orderPayment} className="mt-1" />}
                         <div className="text-[11px] text-gray-400 mt-0.5 whitespace-nowrap">
                           {task.orderDate
                             ? new Date(task.orderDate).toLocaleString([], {
@@ -897,6 +974,19 @@ function FollowUpContent() {
             </tbody>
           </table>
         </div>
+        <Pagination
+            currentPage={tablePg.currentPage}
+            totalPages={tablePg.totalPages}
+            onPageChange={tablePg.setCurrentPage}
+            totalRecords={tablePg.totalRecords}
+            indexOfFirstRecord={tablePg.indexOfFirstRecord}
+            indexOfLastRecord={tablePg.indexOfLastRecord}
+            pageSize={tablePg.pageSize}
+            onPageSizeChange={tablePg.setPageSize}
+            label="tasks"
+            className="border-t border-gray-100 px-4 py-3"
+            hideSize
+        />
       </div>
 
       {/* Agent Workflow Side Drawer */}
@@ -988,6 +1078,14 @@ function FollowUpContent() {
                     ৳{Number(selectedTask.totalAmount || 0).toLocaleString()}
                   </span>
                 </div>
+                {Number(selectedTask.orderPayment?.advanceAmount || 0) > 0 && (
+                  <div className="flex items-center justify-between text-xs">
+                    <AdvanceBadge order={selectedTask.orderPayment} />
+                    <span className="font-semibold text-rose-600">
+                      Due (COD): ৳{Number(selectedTask.orderPayment.dueAmount || 0).toLocaleString()}
+                    </span>
+                  </div>
+                )}
                 {(Array.isArray(selectedTask.cartItems)
                   ? selectedTask.cartItems
                   : []
@@ -1019,7 +1117,28 @@ function FollowUpContent() {
                   compact
                   onAdded={(order) => {
                     if (order?.grandTotal !== undefined) {
-                      setSelectedTask((cur) => (cur ? { ...cur, totalAmount: Number(order.grandTotal) } : cur));
+                      setSelectedTask((cur) => {
+                        if (!cur) return cur;
+                        // show the order's lines right away, upsold products included
+                        const before = new Map((Array.isArray(cur.cartItems) ? cur.cartItems : []).map((i) => [`${i.productId}:${i.productVariantId || ""}`, i]));
+                        const cartItems = Array.isArray(order.orderItems)
+                          ? order.orderItems.map((it) => {
+                              const old = before.get(`${it.productId}:${it.productVariantId || ""}`) || {};
+                              return { ...old, productId: it.productId, productVariantId: it.productVariantId || null, productName: it.product?.productName || old.productName || "Product", quantity: it.quantity, price: Number(it.unitPrice) || 0 };
+                            })
+                          : cur.cartItems;
+                        const orderPayment = cur.orderPayment
+                          ? {
+                              ...cur.orderPayment,
+                              totalAmount: Number(order.totalAmount ?? cur.orderPayment.totalAmount),
+                              shippingCost: order.shippingCost === undefined || order.shippingCost === null ? cur.orderPayment.shippingCost : Number(order.shippingCost),
+                              grandTotal: Number(order.grandTotal),
+                              paidAmount: Number(order.paidAmount ?? cur.orderPayment.paidAmount),
+                              dueAmount: Number(order.dueAmount ?? cur.orderPayment.dueAmount),
+                            }
+                          : cur.orderPayment;
+                        return { ...cur, totalAmount: Number(order.grandTotal), cartItems, orderPayment };
+                      });
                     }
                     mutateFollowUps?.();
                   }}
@@ -1115,6 +1234,13 @@ function FollowUpContent() {
                           </label>
                         </div>
                       </div>
+                      <AdvancePaymentFields
+                        value={advance}
+                        onChange={setAdvance}
+                        total={confirmTotals.total}
+                        otherPaid={confirmTotals.otherPaid}
+                        disabled={converting}
+                      />
                       {!selectedTask.orderId && (
                         <input
                           type="text"
@@ -1126,7 +1252,7 @@ function FollowUpContent() {
                       )}
                     </>
                   )}
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                     {canConvert && (
                       <button
                         type="button"
@@ -1145,6 +1271,16 @@ function FollowUpContent() {
                         className="py-2.5 px-3 rounded bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
                       >
                         {cancelling ? "Cancelling..." : "Cancel Order"}
+                      </button>
+                    )}
+                    {canMarkFake && selectedTask.bucket !== "FAKE" && (
+                      <button
+                        type="button"
+                        onClick={handleMarkFake}
+                        disabled={converting || cancelling}
+                        className="py-2.5 px-3 rounded bg-gray-700 hover:bg-gray-800 text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
+                      >
+                        Mark as Fake
                       </button>
                     )}
                   </div>

@@ -204,7 +204,8 @@ const BillingDetails = ({
     const cleanPhone = (watchPhoneNumber || "").replace(/\D/g, "");
     if (cleanPhone.length >= 11) {
       const items = (cartItems || []).map((item) => ({
-        productId: item.productId || item.id,
+        productId: item.isBundle ? null : item.productId || item.id,
+        ...(item.isBundle && { bundleId: item.bundleId }),
         productName: item.productName || item.name || item.title || "Product",
         price: parseFloat(item.price || item.unitPrice || 0),
         quantity: parseInt(item.quantity || 1, 10),
@@ -235,7 +236,7 @@ const BillingDetails = ({
         items: items,
       };
 
-      // Send to BizMation failed/abandoned orders API immediately once phone number is filled,
+      // Save the abandoned checkout (Follow-up) as soon as the phone number is filled,
       // and re-send/update if address is also typed (debounced 1.5s)
       const currentAddressSnapshot = fullAddr.trim();
       const shouldTrigger =
@@ -1057,7 +1058,9 @@ const BillingDetails = ({
               </div>
             </div>
 
-            <div>
+            {/* address type only for signed-in customers (it labels their saved address book) */}
+            {effectiveUser && (
+            <div className="md:col-span-2">
               <label className="block mb-1 font-medium text-xs md:text-sm text-gray-900">
                 Address Type
               </label>
@@ -1093,6 +1096,7 @@ const BillingDetails = ({
                 })}
               </div>
             </div>
+            )}
           </div>
 
           <div className="space-y-4 mb-6">

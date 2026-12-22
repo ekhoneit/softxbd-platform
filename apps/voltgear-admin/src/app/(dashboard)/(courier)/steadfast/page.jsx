@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef, Suspense } from "react";
+import { ServerPagination, DEFAULT_PAGE_SIZE } from "@/components/shared/pagination";
 import { useSearchParams } from "next/navigation";
 import { apiClient } from "@/lib/apiClient";
 import toast from "react-hot-toast";
@@ -29,6 +30,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { courierStatusesFor, courierStatusInfo } from "@/lib/courierStatuses";
+import ShipmentDateFilter, { initialShipmentRange } from "@/components/shared/ShipmentDateFilter";
 
 function SteadfastManagementContent() {
     const searchParams = useSearchParams();
@@ -55,10 +57,12 @@ function SteadfastManagementContent() {
     const [statusFilter, setStatusFilter] = useState("all");
     // exact courier status, same list as the courier's own merchant panel
     const [courierStatusFilter, setCourierStatusFilter] = useState("all");
+    const [dateRange, setDateRange] = useState(() => initialShipmentRange("all"));
     const [courierStatusCounts, setCourierStatusCounts] = useState({});
     // only the newest request may update the table (a slow older one must not overwrite a filter)
     const latestRequest = useRef(0);
     const [currentPage, setCurrentPage] = useState(1);
+    const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
     const [pagination, setPagination] = useState({ totalPages: 1, totalItems: 0, limit: 20 });
 
     // Sync search query when URL parameters change
@@ -104,10 +108,12 @@ function SteadfastManagementContent() {
             const params = new URLSearchParams({
                 courier: "STEADFAST",
                 page: currentPage.toString(),
-                limit: "20",
+                limit: String(pageSize),
                 search: searchQuery,
                 status: statusFilter,
-                courierStatus: courierStatusFilter
+                courierStatus: courierStatusFilter,
+                start: dateRange.start || "",
+                end: dateRange.end || ""
             });
 
             const requestId = ++latestRequest.current;
@@ -131,7 +137,7 @@ function SteadfastManagementContent() {
         } finally {
             setLoadingShipments(false);
         }
-    }, [currentPage, searchQuery, statusFilter, courierStatusFilter]);
+    }, [currentPage, pageSize, searchQuery, statusFilter, courierStatusFilter, dateRange.start, dateRange.end]);
 
     useEffect(() => {
         fetchBalance();
@@ -339,10 +345,10 @@ function SteadfastManagementContent() {
                                         Live API Connected
                                     </span>
                                 ) : apiConnected === false ? (
-                                    <span title="Add STEADFAST_API_KEY and STEADFAST_SECRET_KEY to the server .env" className="text-xs font-semibold px-2 py-0.5 bg-amber-50 text-amber-700 border border-amber-200 rounded-md flex items-center gap-1">
+                                    <Link href="/courier-setup" title="Add the Steadfast API Key and Secret Key in Courier Setup" className="text-xs font-semibold px-2 py-0.5 bg-amber-50 text-amber-700 border border-amber-200 rounded-md flex items-center gap-1 hover:bg-amber-100">
                                         <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                                        API Not Configured
-                                    </span>
+                                        API Not Configured · Set up
+                                    </Link>
                                 ) : (
                                     <span className="text-xs font-semibold px-2 py-0.5 bg-slate-50 text-slate-500 border border-slate-200 rounded-md">
                                         Checking…
@@ -419,9 +425,9 @@ function SteadfastManagementContent() {
 
                 {/* Filters and Search Bar */}
                 <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-                    <div className="flex flex-col md:flex-row items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                         {/* Status Filter Tabs */}
-                        <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto">
+                        <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto md:mr-auto">
                             {[
                                 { id: "all", label: "All Steadfast Shipments" },
                                 { id: "InTransit", label: "In Transit" },
@@ -445,8 +451,18 @@ function SteadfastManagementContent() {
                             ))}
                         </div>
 
+                        {/* Booking date */}
+                        <ShipmentDateFilter
+                            value={dateRange}
+                            onChange={(r) => {
+                                setDateRange(r);
+                                setCurrentPage(1);
+                            }}
+                            accent="emerald"
+                        />
+
                         {/* Search Input */}
-                        <div className="relative flex-1 md:w-72 w-full">
+                        <div className="relative w-full md:w-72">
                             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
                             <input
                                 type="text"
@@ -518,6 +534,7 @@ function SteadfastManagementContent() {
 
                 {/* Shipments Table */}
                 <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+                    <ServerPagination placement="top" page={currentPage} pageSize={pageSize} total={pagination.totalItems} label="Steadfast parcels" onPageChange={setCurrentPage} onPageSizeChange={(n) => { setPageSize(n); setCurrentPage(1); }} className="border-b border-gray-100" />
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-sm">
                             <thead>
@@ -735,28 +752,8 @@ function SteadfastManagementContent() {
                     </div>
 
                     {/* Pagination Footer */}
-                    {pagination.totalPages > 1 && (
-                        <div className="p-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
-                            <span>
-                                Page {pagination.currentPage} of {pagination.totalPages} ({pagination.totalItems} total Steadfast parcels)
-                            </span>
-                            <div className="flex items-center gap-2">
-                                <button
-                                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                                    disabled={currentPage <= 1}
-                                    className="p-1.5 border border-slate-200 rounded hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
-                                >
-                                    <ChevronLeft className="w-4 h-4" />
-                                </button>
-                                <button
-                                    onClick={() => setCurrentPage((p) => Math.min(pagination.totalPages, p + 1))}
-                                    disabled={currentPage >= pagination.totalPages}
-                                    className="p-1.5 border border-slate-200 rounded hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
-                                >
-                                    <ChevronRight className="w-4 h-4" />
-                                </button>
-                            </div>
-                        </div>
+                    {pagination.totalItems > 0 && (
+                        <ServerPagination page={currentPage} pageSize={pageSize} total={pagination.totalItems} label="Steadfast parcels" onPageChange={setCurrentPage} onPageSizeChange={(n) => { setPageSize(n); setCurrentPage(1); }} className="border-t border-slate-200 px-4 py-3" hideSize />
                     )}
                 </div>
             </div>

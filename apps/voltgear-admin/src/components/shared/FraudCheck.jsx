@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ShieldCheck, ShieldAlert, ShieldQuestion, Loader2, RefreshCw, X, Flag, Trash2, Truck, Store } from "lucide-react";
@@ -21,10 +21,41 @@ const RISK = {
     medium: { label: "Caution", cls: "bg-amber-50 text-amber-700 border-amber-200", bar: "bg-amber-500", Icon: ShieldAlert },
     high: { label: "Risky", cls: "bg-rose-50 text-rose-700 border-rose-200", bar: "bg-rose-500", Icon: ShieldAlert },
     new: { label: "No record", cls: "bg-sky-50 text-sky-700 border-sky-200", bar: "bg-sky-500", Icon: ShieldQuestion },
+    unchecked: { label: "Could not check", cls: "bg-slate-50 text-slate-700 border-slate-300", bar: "bg-slate-400", Icon: ShieldQuestion },
 };
 export const riskInfo = (risk) => RISK[risk] || RISK.new;
 
+/**
+ * Colour by delivery success: below 50% red, 50-75% yellow, 75-90% light green, 90-100% green.
+ * Numbers this store reported as fake stay red whatever their rate.
+ */
+const TONES = [
+    { min: 90, label: "Trusted", cls: "bg-emerald-50 text-emerald-700 border-emerald-300", bar: "bg-emerald-600", Icon: ShieldCheck },
+    { min: 75, label: "Good", cls: "bg-lime-50 text-lime-700 border-lime-300", bar: "bg-lime-500", Icon: ShieldCheck },
+    { min: 50, label: "Caution", cls: "bg-amber-50 text-amber-700 border-amber-300", bar: "bg-amber-500", Icon: ShieldAlert },
+    { min: -1, label: "Risky", cls: "bg-rose-50 text-rose-700 border-rose-300", bar: "bg-rose-500", Icon: ShieldAlert },
+];
+const hasRatio = (s) => s?.ratio != null && (s.total > 0 || s.approx);
+/** Badge / verdict look for a summary: the rate's colour band, else the risk state */
+export const summaryLook = (s) => {
+    if (s?.reports > 0) return { ...RISK.high, label: "Reported" };
+    if (hasRatio(s)) return TONES.find((t) => Number(s.ratio) >= t.min);
+    return riskInfo(s?.risk);
+};
+const pct = (r) => `${Math.round(Number(r))}%`;
+
 const fmtRatio = (r) => (r == null ? "—" : `${Number.isInteger(r) ? r : r.toFixed(1)}%`);
+const fmtCount = (n) => (n == null ? "—" : n);
+// "no_response" -> "no response"
+const categoryLabel = (k) => String(k).replace(/_/g, " ");
+/** Parcels figure: the count, or the courier's range ("50+") when it shows only a percentage */
+const parcelsLabel = (s) => {
+    if (s.risk === "unchecked") return "—";
+    if (s.total > 0 && s.volume) return `${s.total} + ${s.volume}`;
+    if (s.total > 0) return String(s.total);
+    if (s.volume) return s.volume;
+    return s.approx ? "—" : "0";
+};
 const timeAgo = (d) => {
     if (!d) return "";
     const m = Math.round((Date.now() - new Date(d).getTime()) / 60000);
@@ -55,7 +86,13 @@ export function useFraudSummaries(phones, { checkMissing = true } = {}) {
             .then((res) => {
                 if (!alive) return;
                 const data = res?.data || {};
-                setMap((m) => ({ ...m, ...(data.summaries || {}) }));
+                const waiting = Object.fromEntries((data.pending || []).map((p) => [p, { checking: true }]));
+                setMap((m) => {
+                    const next = { ...m };
+                    // "Checking…" only where nothing real is shown yet
+                    for (const p of Object.keys(waiting)) if (!next[p] || next[p].checking) next[p] = waiting[p];
+                    return { ...next, ...(data.summaries || {}) };
+                });
                 // poll while the server is still checking numbers in the background
                 if ((data.pending || []).length && rounds++ < 30) timer = setTimeout(() => load(false), 6000);
             })
@@ -74,6 +111,18 @@ export function useFraudSummaries(phones, { checkMissing = true } = {}) {
 export function FraudBadge({ phone, summary, onClick }) {
     if (!localPhone(phone)) return null;
     const open = (e) => { e.stopPropagation(); onClick?.(); };
+    if (summary?.checking) {
+        return (
+            <button
+                type="button"
+                onClick={open}
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-slate-200 bg-slate-50 text-slate-500 text-[11px] font-semibold cursor-pointer"
+                title="Checking this number with the couriers… Click to check now."
+            >
+                <Loader2 size={12} className="animate-spin" /> Checking…
+            </button>
+        );
+    }
     if (!summary) {
         return (
             <button
@@ -86,16 +135,22 @@ export function FraudBadge({ phone, summary, onClick }) {
             </button>
         );
     }
-    const r = riskInfo(summary.risk);
+    const r = summaryLook(summary);
+    const rated = hasRatio(summary);
+    const title = summary.risk === "unchecked"
+        ? `Could not check: ${summary.error || "no courier answered"}. Click to try again.`
+        : rated
+            ? `${r.label}: ${fmtRatio(summary.ratio)} delivered · ${parcelsLabel(summary)} parcels${summary.approx ? "" : ` (${summary.delivered} delivered, ${summary.cancelled} cancelled)`}${summary.merchantReports ? ` · reported by ${summary.merchantReports} merchant(s)` : ""}${summary.reports ? ` · reported ${summary.reports}x here` : ""}. Click for details.`
+            : `${r.label}. Click for details.`;
     return (
         <button
             type="button"
             onClick={open}
             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold cursor-pointer hover:brightness-95 ${r.cls}`}
-            title={`${r.label}: ${summary.delivered} delivered, ${summary.cancelled} cancelled across couriers${summary.reports ? ` · reported ${summary.reports}x` : ""}. Click for details.`}
+            title={title}
         >
             <r.Icon size={12} />
-            {summary.total > 0 ? `${fmtRatio(summary.ratio)} · ${summary.total} parcels` : r.label}
+            {rated ? `${pct(summary.ratio)} Delivery` : r.label}
             {summary.reports > 0 && <Flag size={11} className="ml-0.5" />}
         </button>
     );
@@ -172,7 +227,7 @@ export function FraudCheckDetails({ phone, orderId, onResult }) {
     if (!data) return null;
 
     const s = data.summary;
-    const r = riskInfo(s.risk);
+    const r = summaryLook(s);
     const couriers = data.couriers || [];
     const anyConfigured = couriers.some((c) => c.status !== "not_configured");
 
@@ -194,12 +249,15 @@ export function FraudCheckDetails({ phone, orderId, onResult }) {
                     </div>
                 </div>
                 <div className="grid grid-cols-3 gap-2 mt-3 text-center">
-                    <div className="bg-white/70 rounded-md py-1.5"><p className="font-bold text-sm text-gray-900">{s.total}</p><p className="text-gray-500">Parcels</p></div>
-                    <div className="bg-white/70 rounded-md py-1.5"><p className="font-bold text-sm text-emerald-700">{s.delivered}</p><p className="text-gray-500">Delivered</p></div>
-                    <div className="bg-white/70 rounded-md py-1.5"><p className="font-bold text-sm text-rose-700">{s.cancelled}</p><p className="text-gray-500">Cancelled</p></div>
+                    <div className="bg-white/70 rounded-md py-1.5"><p className="font-bold text-sm text-gray-900">{parcelsLabel(s)}</p><p className="text-gray-500">Parcels</p></div>
+                    <div className="bg-white/70 rounded-md py-1.5"><p className="font-bold text-sm text-emerald-700">{(s.approx && !s.total) || s.risk === "unchecked" ? "—" : s.delivered}</p><p className="text-gray-500">Delivered</p></div>
+                    <div className="bg-white/70 rounded-md py-1.5"><p className="font-bold text-sm text-rose-700">{(s.approx && !s.total) || s.risk === "unchecked" ? "—" : s.cancelled}</p><p className="text-gray-500">Cancelled</p></div>
                 </div>
+                {s.approx && <p className="mt-2 opacity-80">Steadfast shows only the percentage and a parcel range for this number; exact counts appear while your store books parcels regularly.</p>}
+                {s.merchantReports > 0 && <p className="mt-2 font-semibold">Reported {s.merchantReports}× by other merchants on the courier.</p>}
                 {s.source === "store" && <p className="mt-2 opacity-80">No courier has a record yet; showing this store&apos;s own orders.</p>}
                 {s.risk === "new" && <p className="mt-2 opacity-80">No parcel history found for this number. Call to confirm before shipping.</p>}
+                {s.risk === "unchecked" && <p className="mt-2 opacity-80">The couriers could not be checked right now, so this number&apos;s history is unknown. The reason is under Courier history below.</p>}
             </div>
 
             {/* Per courier */}
@@ -216,9 +274,9 @@ export function FraudCheckDetails({ phone, orderId, onResult }) {
                 </div>
                 {!anyConfigured ? (
                     <p className="p-3 text-gray-500">
-                        No courier is connected yet.{" "}
-                        <Link href="/fraud-check-settings" className="text-indigo-600 font-semibold hover:underline">Connect Steadfast, Pathao or another courier</Link>{" "}
-                        with your merchant login to see this number&apos;s delivery history.
+                        No courier is set up yet.{" "}
+                        <Link href="/courier-setup" className="text-indigo-600 font-semibold hover:underline">Add the Steadfast or Pathao API keys in Courier Setup</Link>{" "}
+                        to see this number&apos;s delivery history.
                     </p>
                 ) : (
                     <table className="w-full">
@@ -233,18 +291,19 @@ export function FraudCheckDetails({ phone, orderId, onResult }) {
                         </thead>
                         <tbody>
                             {couriers.map((c) => (
-                                <tr key={c.key} className="border-b border-gray-50 last:border-0">
+                                <Fragment key={c.key}>
+                                <tr className="border-b border-gray-50 last:border-0">
                                     <td className="px-3 py-2 font-semibold text-gray-800">{c.name}</td>
                                     {c.status === "ok" ? (
                                         <>
-                                            <td className="text-right px-2 font-mono">{c.total}</td>
-                                            <td className="text-right px-2 font-mono text-emerald-700">{c.delivered}</td>
-                                            <td className="text-right px-2 font-mono text-rose-700">{c.cancelled}</td>
+                                            <td className="text-right px-2 font-mono" title={c.total == null ? "The courier shows only the percentage and a range for this number" : undefined}>{c.total == null ? (c.volume || "—") : c.total}</td>
+                                            <td className="text-right px-2 font-mono text-emerald-700">{fmtCount(c.delivered)}</td>
+                                            <td className="text-right px-2 font-mono text-rose-700">{fmtCount(c.cancelled)}</td>
                                             <td className="px-3">
-                                                {c.total > 0 ? (
+                                                {c.ratio != null ? (
                                                     <div className="flex items-center gap-2">
                                                         <div className="flex-1 h-1.5 rounded-full bg-gray-100 overflow-hidden">
-                                                            <div className={`h-full ${riskInfo(c.ratio >= 80 ? "low" : c.ratio >= 50 ? "medium" : "high").bar}`} style={{ width: `${c.ratio}%` }} />
+                                                            <div className={`h-full ${TONES.find((t) => Number(c.ratio) >= t.min).bar}`} style={{ width: `${c.ratio}%` }} />
                                                         </div>
                                                         <span className="font-semibold w-11 text-right">{fmtRatio(c.ratio)}</span>
                                                     </div>
@@ -257,6 +316,20 @@ export function FraudCheckDetails({ phone, orderId, onResult }) {
                                         </td>
                                     )}
                                 </tr>
+                                {c.status === "ok" && c.reports > 0 && (
+                                    <tr className="border-b border-gray-50 last:border-0 bg-rose-50/50">
+                                        <td colSpan={5} className="px-3 py-1.5 text-rose-700">
+                                            <Flag size={11} className="inline mr-1" />
+                                            Reported {c.reports}× by other merchants
+                                            {Object.keys(c.categories || {}).length > 0 && (
+                                                <span className="text-rose-600/80">
+                                                    {" "}· {Object.entries(c.categories).map(([k, n]) => `${categoryLabel(k)} ×${n}`).join(", ")}
+                                                </span>
+                                            )}
+                                        </td>
+                                    </tr>
+                                )}
+                                </Fragment>
                             ))}
                         </tbody>
                     </table>

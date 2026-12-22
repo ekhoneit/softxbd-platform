@@ -1,5 +1,7 @@
 "use client";
 
+import PartialPendingAlert from "@/components/shared/PartialPendingAlert";
+import { AdvanceBadge } from "@/components/shared/AdvancePayment";
 import { Lock } from "lucide-react";
 import PageSkeleton from "@/components/shared/PageSkeleton";
 import { useState, useMemo, useCallback, useEffect, useRef, Suspense } from "react";
@@ -16,6 +18,7 @@ import { apiClient } from "@/lib/apiClient";
 import OrderAddDrawer from "@/components/modal/OrderModal/OrderAddDrawer";
 import { useRouter, useSearchParams } from "next/navigation";
 import OrderManageModal from "@/components/modal/OrderModal/OrderManageModal";
+import { markOrderOpened } from "@/lib/agentActivity";
 import CreatePaymentModal from "@/components/modal/OrderModal/CreatePaymentModal";
 import DispatchModal from "@/components/modal/CourierModal/DispatchModal";
 import OrderDetailDrawer from "@/components/modal/OrderModal/OrderDetailDrawer";
@@ -325,6 +328,7 @@ const Order = () => {
     const [drawerTab, setDrawerTab] = useState("overview");
 
     const handleOpenDrawer = (order, tab = "overview") => {
+        markOrderOpened(order?.id, "DETAILS");
         setDrawerOrder(order);
         setDrawerTab(tab);
         setIsDrawerOpen(true);
@@ -889,6 +893,7 @@ const Order = () => {
     };
 
     const openManageModal = (order) => {
+        markOrderOpened(order?.id, "MANAGE");
         setSelectedOrder(order);
         manageModal.open();
         setOpenDropdown(null);
@@ -996,6 +1001,8 @@ const Order = () => {
 
     /** Pagination hook client-side */
     const {
+        pageSize,
+        setPageSize,
         currentRecords,
         currentPage: paginatedPage,
         setCurrentPage: setPaginatedPage,
@@ -1106,12 +1113,11 @@ const Order = () => {
         try {
             setIsExporting(true);
 
-            // Fetch all orders for export (no pagination)
-            const response = await apiClient(`/api/order?limit=10000`);
-            const exportData = response?.orders || [];
+            // Every order that matches the filters on screen (all pages, not only the visible rows)
+            const exportData = filteredOrders;
 
             if (exportData.length === 0) {
-                toast.error("No orders available to export");
+                toast.error("No orders match the current filters");
                 setIsExporting(false);
                 return;
             }
@@ -1137,6 +1143,7 @@ const Order = () => {
                     'Payment Method': order.paymentMethod || '',
                     'Grand Total': order.grandTotal ? `৳${order.grandTotal}` : '',
                     'Paid Amount': order.paidAmount ? `৳${order.paidAmount}` : '',
+                    'Advance Paid': parseFloat(order.advanceAmount || 0) > 0 ? `৳${order.advanceAmount}${order.advanceMethod ? ` (${order.advanceMethod}${order.advanceReference ? ` ${order.advanceReference}` : ''})` : ''}` : '',
                     'Due Amount': order.dueAmount ? `৳${order.dueAmount}` : '',
                     'Shipping Address': getFullShippingAddress(order),
                     'Order Items': orderItems,
@@ -1387,6 +1394,7 @@ const Order = () => {
     return (
         <ProtectedRoute>
             <div className="space-y-6 text-gray-900 w-full max-w-full min-w-0">
+                <PartialPendingAlert />
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4">
                     <div>
                         <h1 className="text-xl sm:text-2xl font-bold font-philosopher">
@@ -1486,7 +1494,7 @@ const Order = () => {
                                                 <Tag size={16} className="text-amber-600 shrink-0" />
                                                 <div>
                                                     <p className="font-semibold text-gray-900 text-xs">Shipping Labels</p>
-                                                    <p className="text-[10px] text-gray-500">105×148mm labels with COD & QR</p>
+                                                    <p className="text-[10px] text-gray-500">3×4 inch labels with items, COD & QR</p>
                                                 </div>
                                             </button>
                                             <button
@@ -1843,7 +1851,7 @@ const Order = () => {
                                     {/* Order Count & Reset Action - 3 cols */}
                                     <div className="lg:col-span-3 flex items-center justify-between sm:justify-end gap-3 min-h-[38px] pt-1 sm:pt-0">
                                         <div className="text-xs text-gray-500 font-medium whitespace-nowrap">
-                                            Showing <strong className="text-gray-800">{displayTotalItems > 0 ? displayIndexOfFirstRecord + 1 : 0}-{Math.min(displayIndexOfLastRecord, displayTotalItems)}</strong> of <strong className="text-gray-800">{displayTotalItems}</strong>
+                                            Showing <strong className="text-gray-800">{displayTotalItems > 0 ? displayIndexOfFirstRecord : 0}-{displayIndexOfLastRecord}</strong> of <strong className="text-gray-800">{displayTotalItems}</strong>
                                         </div>
                                         <button
                                             onClick={resetFilters}
@@ -2045,6 +2053,7 @@ const Order = () => {
                     )}
 
                     {/* Desktop Table View */}
+                    <Pagination placement="top" pageSize={pageSize} onPageSizeChange={(n) => { setPageSize(n); setCurrentPage(1); }} currentPage={currentPage} totalPages={displayTotalPages} onPageChange={setCurrentPage} totalRecords={displayTotalItems} indexOfFirstRecord={displayIndexOfFirstRecord} indexOfLastRecord={displayIndexOfLastRecord} className="border-b border-gray-100" />
                     <div className="hidden lg:block overflow-x-auto border border-gray-200 rounded-xl bg-white shadow-xs">
                         <table className="w-full min-w-[1300px]">
                             <thead className="bg-neutral-50 border-b border-gray-200 text-gray-700 sticky top-0 z-20 shadow-xs">
@@ -2300,6 +2309,11 @@ const Order = () => {
                                                             <span className="text-gray-500 font-medium">Paid:</span>
                                                             <span className="font-semibold text-green-600">{item.paidAmount ? `৳${item.paidAmount}` : "৳0"}</span>
                                                         </div>
+                                                        {parseFloat(item.advanceAmount || 0) > 0 && (
+                                                            <div className="flex justify-end">
+                                                                <AdvanceBadge order={item} />
+                                                            </div>
+                                                        )}
                                                         {parseFloat(item.dueAmount || 0) > 0 && (
                                                             <div className="flex items-center justify-between text-xs">
                                                                 <span className="text-gray-500 font-medium">Due:</span>
@@ -2667,8 +2681,10 @@ const Order = () => {
                     </div>
 
                     {/* Pagination */}
-                    {displayTotalPages > 1 && (
+                    {displayTotalItems > 0 && (
                         <Pagination
+                            pageSize={pageSize}
+                            onPageSizeChange={(n) => { setPageSize(n); setCurrentPage(1); }}
                             currentPage={currentPage}
                             totalPages={displayTotalPages}
                             onPageChange={setCurrentPage}
@@ -2676,6 +2692,7 @@ const Order = () => {
                             indexOfFirstRecord={displayIndexOfFirstRecord}
                             indexOfLastRecord={displayIndexOfLastRecord}
                             className="border border-gray-100 px-5 py-3 rounded-lg"
+                            hideSize
                         />
                     )}
                 </div>

@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import { fetchAllPages } from "@/lib/fetchAllPages";
+import { ServerPagination, DEFAULT_PAGE_SIZE } from "@/components/shared/pagination";
 import {
     Package,
     Search,
@@ -22,6 +24,7 @@ export default function ProductWiseSalesPage() {
     const [sortBy, setSortBy] = useState("revenue");
     const [order, setOrder] = useState("desc");
     const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
     const [filter, setFilter] = useState({
         period: "this_month",
         startDate: "",
@@ -30,14 +33,14 @@ export default function ProductWiseSalesPage() {
 
     const queryParams = useMemo(() => ({
         page,
-        limit: 20,
+        limit: pageSize,
         sortBy,
         order,
         search: search || undefined,
         period: filter.period || undefined,
         startDate: filter.startDate || undefined,
         endDate: filter.endDate || undefined,
-    }), [page, sortBy, order, search, filter]);
+    }), [page, pageSize, sortBy, order, search, filter]);
 
     const { products, summary, pagination, isLoading } = useProductSalesReport(queryParams);
 
@@ -80,7 +83,7 @@ export default function ProductWiseSalesPage() {
                     </p>
                 </div>
 
-                <ExportButtons data={products} fileName="product-wise-sales-report" columns={exportColumns} />
+                <ExportButtons data={products} getData={() => fetchAllPages("/api/accounting/reports/product-wise-sales", { ...queryParams }, (j) => ({ items: j?.data?.products, pages: j?.data?.pagination?.totalPages }))} fileName="product-wise-sales-report" columns={exportColumns} />
             </div>
 
             {/* Filter */}
@@ -200,6 +203,7 @@ export default function ProductWiseSalesPage() {
 
             {/* Table */}
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                <ServerPagination placement="top" page={page} pageSize={pageSize} total={pagination.totalItems} label="products" onPageChange={setPage} onPageSizeChange={(n) => { setPageSize(n); setPage(1); }} className="border-b border-gray-100" />
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
@@ -275,30 +279,8 @@ export default function ProductWiseSalesPage() {
                 </div>
 
                 {/* Pagination */}
-                {pagination.totalPages > 1 && (
-                    <div className="flex items-center justify-between px-4 py-3 border-t border-gray-200 text-xs text-gray-500 bg-gray-50/50">
-                        <span>
-                            Page {pagination.currentPage} of {pagination.totalPages} ({pagination.totalItems} products)
-                        </span>
-                        <div className="flex items-center gap-1">
-                            <button
-                                type="button"
-                                disabled={pagination.currentPage <= 1}
-                                onClick={() => setPage((p) => Math.max(1, p - 1))}
-                                className="p-1.5 rounded border border-gray-300 hover:bg-white disabled:opacity-40 transition-colors cursor-pointer"
-                            >
-                                <ChevronLeft size={16} />
-                            </button>
-                            <button
-                                type="button"
-                                disabled={pagination.currentPage >= pagination.totalPages}
-                                onClick={() => setPage((p) => p + 1)}
-                                className="p-1.5 rounded border border-gray-300 hover:bg-white disabled:opacity-40 transition-colors cursor-pointer"
-                            >
-                                <ChevronRight size={16} />
-                            </button>
-                        </div>
-                    </div>
+                {pagination.totalItems > 0 && (
+                    <ServerPagination page={page} pageSize={pageSize} total={pagination.totalItems} label="products" onPageChange={setPage} onPageSizeChange={(n) => { setPageSize(n); setPage(1); }} className="border-t border-gray-200 px-4 py-3" hideSize />
                 )}
             </div>
         </div>

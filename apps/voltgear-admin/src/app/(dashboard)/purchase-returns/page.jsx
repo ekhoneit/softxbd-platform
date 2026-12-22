@@ -1,6 +1,8 @@
 "use client";
 
 import { Fragment, useState } from "react";
+import Pagination from "@/components/shared/pagination";
+import { usePagination } from "@/hooks/usePagination";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { Undo2, Plus, Trash2, Boxes, Receipt, ChevronDown, ChevronRight } from "lucide-react";
@@ -11,6 +13,7 @@ import ExportButtons from "@/components/accounting/ExportButtons";
 import { usePurchaseReturns, usePurchases, useSuppliers, money, qty, fmtDate, rangeLabel } from "@/lib/inventory";
 import { InventoryNavTabs, PageHeader, StatCard, Card, DateRangePicker, initialRange, LoadingBlock, EmptyState, Modal, btn, input, label, th, td } from "@/components/inventory/InventoryUI";
 import { PurchaseReturnModal } from "@/components/inventory/PurchaseModals";
+import { confirmAction } from "@/lib/confirm";
 
 function ChoosePurchaseModal({ open, onClose, onChoose, suppliers }) {
     const [supplierId, setSupplierId] = useState("all");
@@ -63,7 +66,7 @@ export default function PurchaseReturnsPage() {
     const { returns, totals, isLoading, mutate } = usePurchaseReturns({ start: range.start, end: range.end, supplierId });
 
     const remove = async (r) => {
-        if (!confirm(`Delete return ${r.returnNo}? ${qty(r.quantity)} unit(s) will be put back into stock and ${money(r.totalAmount)} added back to what you owe ${r.supplier?.name}.`)) return;
+        if (!(await confirmAction({ title: `Delete return ${r.returnNo}?`, text: `${qty(r.quantity)} unit(s) will be put back into stock and ${money(r.totalAmount)} added back to what you owe ${r.supplier?.name}.`, confirmText: "Delete" }))) return;
         try {
             const res = await apiClient(`/api/inventory/purchase-returns/${r.id}`, { method: "DELETE" });
             toast.success(res.message);
@@ -78,6 +81,7 @@ export default function PurchaseReturnsPage() {
         Product: `${i.productName}${i.variantLabel ? ` (${i.variantLabel})` : ""}`, Qty: i.quantity, "Unit Cost": i.unitCost, Amount: i.lineTotal,
     })));
 
+    const tablePg = usePagination(returns || []);
     return (
         <ProtectedRoute requiredPermission={["purchase.view", "manage_stock.view"]}>
             <div className="pb-12 text-gray-800">
@@ -115,6 +119,8 @@ export default function PurchaseReturnsPage() {
                     {isLoading ? <LoadingBlock /> : returns.length === 0 ? (
                         <EmptyState icon={Undo2} title="No purchase returns" text="Return damaged, expired or wrong items to the supplier from a received purchase." />
                     ) : (
+                        <>
+                        <Pagination placement="top" currentPage={tablePg.currentPage} totalPages={tablePg.totalPages} onPageChange={tablePg.setCurrentPage} totalRecords={tablePg.totalRecords} indexOfFirstRecord={tablePg.indexOfFirstRecord} indexOfLastRecord={tablePg.indexOfLastRecord} pageSize={tablePg.pageSize} onPageSizeChange={tablePg.setPageSize} label="returns" className="border-b border-gray-100" />
                         <div className="overflow-x-auto">
                             <table className="w-full">
                                 <thead className="bg-gray-50 border-b border-gray-100">
@@ -131,7 +137,7 @@ export default function PurchaseReturnsPage() {
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-gray-100">
-                                    {returns.map((r) => (
+                                    {tablePg.currentRecords.map((r) => (
                                         <Fragment key={r.id}>
                                             <tr className="hover:bg-gray-50/70 cursor-pointer" onClick={() => setExpanded((e) => ({ ...e, [r.id]: !e[r.id] }))}>
                                                 <td className={`${td} w-8 text-gray-400`}>{expanded[r.id] ? <ChevronDown size={15} /> : <ChevronRight size={15} />}</td>
@@ -177,6 +183,20 @@ export default function PurchaseReturnsPage() {
                                 </tfoot>
                             </table>
                         </div>
+                        <Pagination
+                            currentPage={tablePg.currentPage}
+                            totalPages={tablePg.totalPages}
+                            onPageChange={tablePg.setCurrentPage}
+                            totalRecords={tablePg.totalRecords}
+                            indexOfFirstRecord={tablePg.indexOfFirstRecord}
+                            indexOfLastRecord={tablePg.indexOfLastRecord}
+                            pageSize={tablePg.pageSize}
+                            onPageSizeChange={tablePg.setPageSize}
+                            label="returns"
+                            className="border-t border-gray-100 px-4 py-3"
+                            hideSize
+                        />
+                        </>
                     )}
                 </Card>
 

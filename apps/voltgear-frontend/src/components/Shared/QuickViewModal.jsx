@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import { CampaignPanel, liveCampaign } from "@/components/Deals/CampaignBits";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
@@ -23,6 +24,7 @@ import {
   getColorName,
   isHexColor,
   formatVariantTypeString,
+  productStock,
 } from "@/lib/variantHelpers";
 
 export default function QuickViewModal({ product, isOpen, onClose }) {
@@ -137,7 +139,7 @@ export default function QuickViewModal({ product, isOpen, onClose }) {
   const trackQuantity = Boolean(product.trackQuantity);
   const availableQuantity = isVariantProduct
     ? (selectedVariant?.quantity ?? 0)
-    : product.quantity || 0;
+    : productStock(product) || 0;
 
   const isExplicitOutOfStock =
     String(product.stockStatus || "").toUpperCase() === "OUT_OF_STOCK";
@@ -311,6 +313,10 @@ export default function QuickViewModal({ product, isOpen, onClose }) {
                   </>
                 )}
               </div>
+
+              {liveCampaign(product) && (
+                <CampaignPanel campaign={liveCampaign(product)} saving={(selectedVariant?.pricing || product.pricing)?.campaignDiscount || 0} />
+              )}
 
               {/* Stock Badge */}
               <div className="flex items-center gap-2">

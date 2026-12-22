@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Pagination from "@/components/shared/pagination";
+import { usePagination } from "@/hooks/usePagination";
 import toast from "react-hot-toast";
 import { SlidersHorizontal, Plus, Minus, Trash2, Loader2, TrendingDown, TrendingUp, Scale, PackageX, ClipboardList, PieChart } from "lucide-react";
 import { ProtectedRoute } from "@/ProtectedRoute/ProtectedRoute";
@@ -12,6 +14,7 @@ import {
     InventoryNavTabs, PageHeader, StatCard, Card, DateRangePicker, initialRange, LoadingBlock, EmptyState, Modal, ProductUnitPicker, UnitThumb, Pill,
     btn, input, label, th, td,
 } from "@/components/inventory/InventoryUI";
+import { confirmAction } from "@/lib/confirm";
 
 const DEFAULT_REASONS = {
     ADDITION: ["Stock Count Correction", "Found Stock", "Customer Return (manual)", "Gift / Free Stock Received", "Other"],
@@ -43,7 +46,7 @@ function CreateAdjustmentModal({ open, onClose, onSaved, reasons }) {
         const bad = lines.find((l) => !(parseInt(l.quantity, 10) >= 1));
         if (bad) return toast.error(`Enter a quantity for ${bad.productName}`);
         const goesNegative = lines.find((l) => l.type === "SUBTRACTION" && l.stock - parseInt(l.quantity, 10) < 0);
-        if (goesNegative && !confirm(`${goesNegative.productName} will go below zero (${l2(goesNegative)}). Save anyway?`)) return;
+        if (goesNegative && !(await confirmAction({ title: "Stock will go below zero", text: `${goesNegative.productName} will go below zero (${l2(goesNegative)}). Save anyway?`, confirmText: "Save anyway" }))) return;
         setSaving(true);
         try {
             const res = await apiClient("/api/inventory/adjustments", {
@@ -263,7 +266,7 @@ export default function StockAdjustmentPage() {
     const reasonOptions = useMemo(() => (type === "all" ? [...new Set([...reasons.SUBTRACTION, ...reasons.ADDITION])] : reasons[type]), [type, reasons]);
 
     const remove = async (a) => {
-        if (!confirm(`Delete ${a.adjustmentNo}? The stock change will be reversed.`)) return;
+        if (!(await confirmAction({ title: `Delete ${a.adjustmentNo}?`, text: "The stock change will be reversed.", confirmText: "Delete" }))) return;
         try {
             const res = await apiClient(`/api/inventory/adjustments/${a.id}`, { method: "DELETE" });
             toast.success(res.message);
@@ -279,6 +282,7 @@ export default function StockAdjustmentPage() {
         Qty: i.quantity, "Unit Cost": i.unitCost, Value: i.lineValue, "Added By": a.createdBy || "", Note: a.note || "",
     })));
 
+    const tablePg = usePagination(adjustments || []);
     return (
         <ProtectedRoute requiredPermission={["stock_adjustment.view", "manage_stock.view"]}>
             <div className="pb-12 text-gray-800">
@@ -339,6 +343,8 @@ export default function StockAdjustmentPage() {
                             {isLoading ? <LoadingBlock /> : adjustments.length === 0 ? (
                                 <EmptyState icon={SlidersHorizontal} title="No adjustments in this period" text="Use an adjustment for damaged, expired or lost items, or after a stock count." action={canManage && <button type="button" onClick={() => setCreateOpen(true)} className={btn.primary}><Plus size={15} /> Create Adjustment</button>} />
                             ) : (
+                                <>
+                                <Pagination placement="top" currentPage={tablePg.currentPage} totalPages={tablePg.totalPages} onPageChange={tablePg.setCurrentPage} totalRecords={tablePg.totalRecords} indexOfFirstRecord={tablePg.indexOfFirstRecord} indexOfLastRecord={tablePg.indexOfLastRecord} pageSize={tablePg.pageSize} onPageSizeChange={tablePg.setPageSize} label="adjustments" className="border-b border-gray-100" />
                                 <div className="overflow-x-auto">
                                     <table className="w-full">
                                         <thead className="bg-gray-50 border-b border-gray-100">
@@ -353,7 +359,7 @@ export default function StockAdjustmentPage() {
                                             </tr>
                                         </thead>
                                         <tbody className="divide-y divide-gray-100">
-                                            {adjustments.map((a) => (
+                                            {tablePg.currentRecords.map((a) => (
                                                 <tr key={a.id} className="hover:bg-gray-50/70 align-top">
                                                     <td className={`${td} font-mono text-xs font-semibold`}>{a.adjustmentNo}</td>
                                                     <td className={`${td} whitespace-nowrap`}>{fmtDate(a.date)}</td>
@@ -383,6 +389,20 @@ export default function StockAdjustmentPage() {
                                         </tbody>
                                     </table>
                                 </div>
+                                <Pagination
+                                    currentPage={tablePg.currentPage}
+                                    totalPages={tablePg.totalPages}
+                                    onPageChange={tablePg.setCurrentPage}
+                                    totalRecords={tablePg.totalRecords}
+                                    indexOfFirstRecord={tablePg.indexOfFirstRecord}
+                                    indexOfLastRecord={tablePg.indexOfLastRecord}
+                                    pageSize={tablePg.pageSize}
+                                    onPageSizeChange={tablePg.setPageSize}
+                                    label="adjustments"
+                                    className="border-t border-gray-100 px-4 py-3"
+                                    hideSize
+                                />
+                                </>
                             )}
                         </Card>
                     </>

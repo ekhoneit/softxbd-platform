@@ -764,6 +764,29 @@ export async function handleDemoApi(rawUrl, options = {}) {
     }
   }
 
+  // ---- FAQs, policies, live deals, checkout price check (storefront pages added from the main store)
+  const DEMO_FAQS = [
+    { id: 1, question: "ডেলিভারি কতদিনে পাব?", answer: "ঢাকার ভেতরে ১-২ দিন, ঢাকার বাইরে ২-৪ দিন।", category: "ডেলিভারি" },
+    { id: 2, question: "প্রোডাক্ট কি অরিজিনাল?", answer: "সব প্রোডাক্ট অফিসিয়াল ওয়ারেন্টিসহ ১০০% অরিজিনাল।", category: "প্রোডাক্ট" },
+    { id: 3, question: "ক্যাশ অন ডেলিভারি আছে?", answer: "হ্যাঁ, সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।", category: "পেমেন্ট" },
+  ];
+  const DEMO_POLICIES = [
+    { slug: "terms", title: "Terms & Conditions", content: "<p>অর্ডার করার মাধ্যমে আপনি আমাদের শর্তাবলিতে সম্মত হচ্ছেন।</p>" },
+    { slug: "privacy-policy", title: "Privacy Policy", content: "<p>আপনার তথ্য শুধু অর্ডার ডেলিভারির কাজে ব্যবহার করা হয়।</p>" },
+    { slug: "return-policy", title: "Return & Refund Policy", content: "<p>ডেলিভারিম্যানের সামনে প্রোডাক্ট চেক করে নিন। ত্রুটি থাকলে ৭ দিনের মধ্যে রিটার্ন করা যাবে।</p>" },
+    { slug: "shipping-policy", title: "Shipping Policy", content: "<p>ঢাকার ভেতরে ১-২ দিন, ঢাকার বাইরে ২-৪ দিনে ডেলিভারি।</p>" },
+  ].map((x) => ({ ...x, updatedAt: "2026-12-01T00:00:00.000Z" }));
+  if (pathname === "/api/faqs" && method === "GET") return { success: true, data: DEMO_FAQS };
+  if (pathname === "/api/policies" && method === "GET") {
+    return { success: true, data: DEMO_POLICIES.map(({ slug, title, updatedAt }) => ({ slug, title, updatedAt })) };
+  }
+  if (pathname.startsWith("/api/policies/") && method === "GET") {
+    const pol = DEMO_POLICIES.find((x) => x.slug === pathname.split("/").pop());
+    return pol ? { success: true, data: pol } : { success: false, data: null, message: "Policy not found" };
+  }
+  if (pathname.startsWith("/api/discount-campaign/live")) return { success: true, data: [], types: [], campaigns: [] };
+  if (pathname === "/api/order/quote" && method === "POST") return { success: true, items: [] };
+
   const arrayResources = [
     ["/api/main-categories", "mainCategories"],
     ["/api/categories", "categories"],

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Pagination from "@/components/shared/pagination";
+import { usePagination } from "@/hooks/usePagination";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import toast from "react-hot-toast";
@@ -12,6 +14,7 @@ import ExportButtons from "@/components/accounting/ExportButtons";
 import { useSupplierStatement, money, fmtDate, rangeLabel } from "@/lib/inventory";
 import { InventoryNavTabs, PageHeader, StatCard, Card, DateRangePicker, initialRange, LoadingBlock, EmptyState, Pill, btn, th, td } from "@/components/inventory/InventoryUI";
 import { SupplierFormModal, SupplierPaymentModal } from "@/components/inventory/SupplierModals";
+import { confirmAction } from "@/lib/confirm";
 
 const KIND = {
     purchase: { label: "Purchase", cls: "bg-blue-50 text-blue-700", icon: ShoppingBag },
@@ -32,7 +35,7 @@ export default function SupplierStatementPage() {
     const s = data?.supplier;
 
     const deletePayment = async (e) => {
-        if (!confirm(`Delete payment ${e.no} of ${money(e.debit)}?`)) return;
+        if (!(await confirmAction({ title: "Delete payment?", text: `Payment ${e.no} of ${money(e.debit)} will be deleted.`, confirmText: "Delete" }))) return;
         try {
             const res = await apiClient(`/api/inventory/supplier-payments/${e.id}`, { method: "DELETE" });
             toast.success(res.message);
@@ -47,6 +50,7 @@ export default function SupplierStatementPage() {
         "Purchase (+)": e.credit || "", "Paid / Returned (-)": e.debit || "", Balance: e.balance,
     }));
 
+    const tablePg = usePagination(data?.entries || []);
     return (
         <ProtectedRoute requiredPermission={["supplier.view", "manage_stock.view"]}>
             <div className="pb-12 text-gray-800">
@@ -86,6 +90,7 @@ export default function SupplierStatementPage() {
                             subtitle="Purchases add to what you owe; payments and returns reduce it"
                             actions={<DateRangePicker value={range} onChange={setRange} className="w-64" />}
                         >
+                            <Pagination placement="top" currentPage={tablePg.currentPage} totalPages={tablePg.totalPages} onPageChange={tablePg.setCurrentPage} totalRecords={tablePg.totalRecords} indexOfFirstRecord={tablePg.indexOfFirstRecord} indexOfLastRecord={tablePg.indexOfLastRecord} pageSize={tablePg.pageSize} onPageSizeChange={tablePg.setPageSize} label="entries" className="border-b border-gray-100" />
                             <div className="overflow-x-auto">
                                 <table className="w-full">
                                     <thead className="bg-gray-50 border-b border-gray-100">
@@ -110,7 +115,7 @@ export default function SupplierStatementPage() {
                                         {data.entries.length === 0 && (
                                             <tr><td colSpan={8}><EmptyState title="No purchases or payments in this period" /></td></tr>
                                         )}
-                                        {data.entries.map((e) => {
+                                        {tablePg.currentRecords.map((e) => {
                                             const k = KIND[e.kind];
                                             return (
                                                 <tr key={`${e.kind}-${e.id}`} className="hover:bg-gray-50/70">
@@ -143,6 +148,19 @@ export default function SupplierStatementPage() {
                                     </tfoot>
                                 </table>
                             </div>
+                            <Pagination
+                                currentPage={tablePg.currentPage}
+                                totalPages={tablePg.totalPages}
+                                onPageChange={tablePg.setCurrentPage}
+                                totalRecords={tablePg.totalRecords}
+                                indexOfFirstRecord={tablePg.indexOfFirstRecord}
+                                indexOfLastRecord={tablePg.indexOfLastRecord}
+                                pageSize={tablePg.pageSize}
+                                onPageSizeChange={tablePg.setPageSize}
+                                label="entries"
+                                className="border-t border-gray-100 px-4 py-3"
+                                hideSize
+                            />
                         </Card>
 
                         <SupplierPaymentModal open={payOpen} onClose={() => setPayOpen(false)} suppliers={[s]} supplierId={s.id} onSaved={() => mutate()} />

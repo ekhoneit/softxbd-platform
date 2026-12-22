@@ -38,6 +38,8 @@ const UnitPage = () => {
 
     /** Pagination Hook */
     const {
+        pageSize,
+        setPageSize,
         currentRecords,
         currentPage,
         setCurrentPage,
@@ -151,6 +153,7 @@ const UnitPage = () => {
                 </div>
 
                 {/* Table */}
+                <Pagination placement="top" pageSize={pageSize} onPageSizeChange={setPageSize} currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} totalRecords={totalRecords} indexOfFirstRecord={indexOfFirstRecord} indexOfLastRecord={indexOfLastRecord} className="border-b border-gray-100" />
                 <div className="overflow-x-auto border border-gray-200 rounded-lg bg-white shadow-sm">
                     <table className="w-full">
                         <thead className="bg-amber-50">
@@ -230,8 +233,10 @@ const UnitPage = () => {
                     </table>
                 </div>
 
-                {totalPages > 1 && (
+                {totalRecords > 0 && (
                     <Pagination
+                            pageSize={pageSize}
+                            onPageSizeChange={setPageSize}
                         currentPage={currentPage}
                         totalPages={totalPages}
                         onPageChange={setCurrentPage}
@@ -239,6 +244,7 @@ const UnitPage = () => {
                         indexOfFirstRecord={indexOfFirstRecord}
                         indexOfLastRecord={indexOfLastRecord}
                         className="border border-gray-100 px-5 py-3 rounded-lg"
+                        hideSize
                     />
                 )}
             </div>

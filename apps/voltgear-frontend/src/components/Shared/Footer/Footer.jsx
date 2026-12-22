@@ -48,6 +48,34 @@ export default async function Footer() {
     storeSettings = settingsRes?.data || settingsRes || null;
   } catch (_) {}
 
+  // policies written in admin (Online Store → Policies); only those with text are linked
+  let policies = [];
+  try {
+    const r = await apiClient("/api/policies", { next: { revalidate: 60, tags: ["policies"] } });
+    policies = Array.isArray(r?.data) ? r.data : [];
+  } catch (_) {}
+
+  // one link per campaign type that is running now (Flash Deals, Deals Today, ...)
+  let campaignTypes = [];
+  try {
+    const r = await apiClient("/api/discount-campaign/live", { next: { revalidate: 60, tags: ["campaigns"] } });
+    campaignTypes = Array.isArray(r?.types) ? r.types : [];
+  } catch (_) {}
+
+  // pages that show only when admin has added something to them
+  const has = async (url, pick) => {
+    try {
+      return pick(await apiClient(url, { next: { revalidate: 60 } }));
+    } catch (_) {
+      return false;
+    }
+  };
+  const [hasCombos, hasFaqs, hasStores] = await Promise.all([
+    has("/api/bundle-product?live=1&limit=1", (r) => Array.isArray(r?.data) && r.data.length > 0),
+    has("/api/faqs", (r) => Array.isArray(r?.data) && r.data.length > 0),
+    has("/api/our-store", (r) => (Array.isArray(r) ? r : r?.data || []).length > 0),
+  ]);
+
   const {
     address = "Banani, Dhaka 1213, Bangladesh",
     phone_number = "+880 1700-998877",
@@ -85,26 +113,22 @@ export default async function Footer() {
 
   const footerLinks = {
     shopping: [
-      { label: "New Arrivals", href: "/new-arrival" },
-      { label: "Flash Deals", href: "/discount-campaigns" },
-      { label: "Combo Packs", href: "/bundle-products" },
+      { label: "New Arrivals", href: "/product?sort=newest" },
+      ...campaignTypes.map((t) => ({ label: t.label, href: `/deals/${t.slug}` })),
+      ...(hasCombos ? [{ label: "Combo Packs", href: "/bundle-products" }] : []),
       { label: "All Products", href: "/product" },
       { label: "Wishlist", href: "/wishlist" },
     ],
     customerCare: [
       { label: "Track Your Order", href: "/track-order" },
-      { label: "Help & FAQs", href: "/faqs" },
-      { label: "Find Store Locations", href: "/find-store" },
-      { label: "Corporate Enquiries", href: "/corporate-enquiries" },
+      ...(hasFaqs ? [{ label: "Help & FAQs", href: "/faqs" }] : []),
+      ...(hasStores ? [{ label: "Find Store Locations", href: "/find-store" }] : []),
+      { label: "Corporate Enquiries", href: "/contact-us" },
       { label: "Contact Us", href: "/contact-us" },
     ],
-    policies: [
-      { label: "Terms & Conditions", href: "/terms" },
-      { label: "Privacy Policy", href: "/privacy-policy" },
-      { label: "Return & Refund Policy", href: "/return-policy" },
-      { label: "Shipping Policy", href: "/shipping-policy" },
-    ],
+    policies: policies.map((p) => ({ label: p.title, href: `/${p.slug}` })),
   };
+  const SHORT = { terms: "Terms", "privacy-policy": "Privacy", "return-policy": "Return Policy", "shipping-policy": "Shipping" };
 
   const socialLinks = [
     {
@@ -248,6 +272,7 @@ export default async function Footer() {
           </div>
 
           {/* Column 3: Policies & Legal */}
+          {footerLinks.policies.length > 0 && (
           <div>
             <h4 className="text-[11px] font-semibold text-[#F8FAFC] tracking-[0.22em] uppercase pb-3.5 mb-4 border-b border-[#2563EB]/20">
               Policies & Legal
@@ -269,6 +294,7 @@ export default async function Footer() {
               ))}
             </ul>
           </div>
+          )}
 
           {/* Column 4: Contact Info */}
           <div>
@@ -306,31 +332,21 @@ export default async function Footer() {
       </div>
 
       {/* 4. BOTTOM COPYRIGHT BAR */}
-      <div className="border-t border-[#2563EB]/20 py-6 bg-[#090E1A]">
+      <div className="border-t border-[#2563EB]/20 py-6 bg-[#181212]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#94A3B8]">
           <p>© {new Date().getFullYear()} VoltGear BD. All Rights Reserved.</p>
-          <div className="flex items-center gap-5 text-[11px] uppercase tracking-wider text-[#94A3B8]">
-            <Link
-              href="/terms"
-              className="hover:text-[#F8FAFC] transition-colors"
-            >
-              Terms
-            </Link>
-            <span>•</span>
-            <Link
-              href="/privacy-policy"
-              className="hover:text-[#F8FAFC] transition-colors"
-            >
-              Privacy
-            </Link>
-            <span>•</span>
-            <Link
-              href="/return-policy"
-              className="hover:text-[#F8FAFC] transition-colors"
-            >
-              Return Policy
-            </Link>
-          </div>
+          {policies.length > 0 && (
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-wider text-[#94A3B8]">
+              {policies.map((p, i) => (
+                <span key={p.slug} className="flex items-center gap-5">
+                  {i > 0 && <span>•</span>}
+                  <Link href={`/${p.slug}`} className="hover:text-[#F8FAFC] transition-colors">
+                    {SHORT[p.slug] || p.title}
+                  </Link>
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </footer>

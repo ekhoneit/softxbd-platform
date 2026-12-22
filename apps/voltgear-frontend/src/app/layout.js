@@ -5,18 +5,21 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
+import { cloudinaryLoader } from "@/lib/imageLoader";
 import { Toaster } from "react-hot-toast";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
+  preload: false, // fallback font: loads only if used, does not compete with the banner
 });
 
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+  preload: false,
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -29,11 +32,12 @@ const hindSiliguri = Hind_Siliguri({
   variable: "--font-hind-siliguri",
   subsets: ["bengali", "latin"],
   weight: ["300", "400", "500", "600", "700"],
+  preload: false, // Bangla text: loads when a page uses it
 });
 
 import Script from "next/script";
-import PageTracker from "@/components/Analytics/PageTracker";
 import DemoBootstrap from "@/lib/DemoBootstrap";
+import PageTracker from "@/components/Analytics/PageTracker";
 import { CartDrawerProvider } from "@/context/CartDrawerContext";
 import FloatingCart from "@/components/Cart/FloatingCart";
 // import AiAssistantWidget from "@/components/AiAssistant/AiAssistantWidget";
@@ -42,7 +46,6 @@ import PromotionalPopup from "@/components/Shared/PromotionalPopup";
 import ThemeColorInjector from "@/components/Shared/ThemeColorInjector";
 import ScrollToTop from "@/components/Shared/ScrollToTop";
 
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-NHMQHJNC";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://demogear.ekhoneit.com";
@@ -131,16 +134,20 @@ export async function generateMetadata() {
       images: ["/voltgear-logo.svg"],
     },
     icons: {
-      icon: faviconUrl,
-      shortcut: faviconUrl,
-      apple: faviconUrl,
+      // Cloudinary favicons are resized (the uploaded file can be 300KB+)
+      icon: cloudinaryLoader({ src: faviconUrl, width: 64 }),
+      shortcut: cloudinaryLoader({ src: faviconUrl, width: 64 }),
+      apple: cloudinaryLoader({ src: faviconUrl, width: 180 }),
     },
   };
 }
 
 export default async function RootLayout({ children }) {
-  let dynamicGtmId = GTM_ID;
-  let dynamicPixelId = process.env.NEXT_PUBLIC_FACEBOOK_PIXEL_ID || "";
+  // Tracking IDs come only from the admin panel (Pixel, GTM & GA page); nothing is hardcoded
+  let dynamicGtmId = "";
+  let dynamicPixelId = "";
+  let capiEnabled = false;
+  let facebookDomainVerification = "";
   try {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
     const res = await fetch(`${apiUrl}/api/store-settings`, {
@@ -148,11 +155,13 @@ export default async function RootLayout({ children }) {
     });
     if (res.ok) {
       const data = await res.json();
-      if (data?.data?.gtmId?.trim()) {
-        dynamicGtmId = data.data.gtmId.trim();
-      }
-      if (data?.data?.pixelId?.trim()) {
-        dynamicPixelId = data.data.pixelId.trim();
+      const gtm = String(data?.data?.gtmId || "").trim().toUpperCase();
+      if (/^GTM-[A-Z0-9]+$/.test(gtm)) dynamicGtmId = gtm;
+      const pixel = String(data?.data?.pixelId || "").trim();
+      if (/^\d{6,20}$/.test(pixel)) dynamicPixelId = pixel;
+      capiEnabled = data?.data?.capiEnabled === true;
+      if (data?.data?.facebookDomainVerification?.trim()) {
+        facebookDomainVerification = data.data.facebookDomainVerification.trim();
       }
     }
   } catch (_) {}
@@ -186,31 +195,28 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
+        {facebookDomainVerification ? (
+          <meta name="facebook-domain-verification" content={facebookDomainVerification} />
+        ) : null}
+        {/* Fonts are self-hosted by next/font; product/banner photos come from Cloudinary */}
+        <link rel="preconnect" href="https://res.cloudinary.com" />
       </head>
       <body
         className={`${plusJakartaSans.variable} ${inter.variable} ${manrope.variable} ${hindSiliguri.variable} antialiased min-h-screen flex flex-col bg-white text-slate-800`}
       >
-        <Script
-          id="google-tag-manager"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        {dynamicGtmId ? (
+          <Script
+            id="google-tag-manager"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','${dynamicGtmId}');`,
-          }}
-        />
+            }}
+          />
+        ) : null}
         <script
           id="ld-json"
           type="application/ld+json"
@@ -218,15 +224,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             __html: JSON.stringify(organizationSchema),
           }}
         />
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${dynamicGtmId}`}
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
-        {/* Dynamic Meta Pixel - Configured via Admin Branding Settings */}
+        {dynamicGtmId ? (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${dynamicGtmId}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+            />
+          </noscript>
+        ) : null}
+        {/* Meta Pixel: only when a Pixel ID is saved on the admin Pixel, GTM & GA page */}
         {dynamicPixelId ? (
           <>
             <Script
@@ -254,6 +262,10 @@ fbq('init', '${dynamicPixelId}');`,
               />
             </noscript>
           </>
+        ) : null}
+        {/* Meta Conversions API on: browser events are also sent to our server (same event_id, so Meta counts them once) */}
+        {dynamicPixelId && capiEnabled ? (
+          <Script id="meta-capi-flag" strategy="beforeInteractive">{`window.__META_CAPI__=true;`}</Script>
         ) : null}
         <DemoBootstrap />
         <PageTracker />

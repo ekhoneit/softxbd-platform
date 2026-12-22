@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import { fetchAllPages } from "@/lib/fetchAllPages";
+import { ServerPagination, DEFAULT_PAGE_SIZE } from "@/components/shared/pagination";
 import {
     FileSpreadsheet,
     Search,
@@ -24,6 +26,7 @@ export default function SalesCollectionPage() {
     const [startDate, setStartDate] = useState("");
     const [endDate, setEndDate] = useState("");
     const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
 
     const {
         orders,
@@ -32,7 +35,7 @@ export default function SalesCollectionPage() {
         isLoading: loading
     } = useSalesCollectionReport({
         page,
-        limit: 20,
+        limit: pageSize,
         search,
         paymentStatus,
         orderStatus,
@@ -61,6 +64,7 @@ export default function SalesCollectionPage() {
         { key: "courier", label: "Courier", accessor: (row) => row.shipment?.courier || "Direct" },
         { key: "trackingCode", label: "Tracking Code", accessor: (row) => row.shipment?.trackingCode || "—" },
         { key: "grandTotal", label: "Sales Value (৳)" },
+        { key: "advanceAmount", label: "Advance (৳)", accessor: (row) => parseFloat(row.advanceAmount || 0) },
         { key: "paidAmount", label: "Collected (৳)" },
         { key: "dueAmount", label: "Due (৳)" },
         { key: "paymentStatus", label: "Payment Status" },
@@ -83,7 +87,7 @@ export default function SalesCollectionPage() {
                     </p>
                 </div>
 
-                <ExportButtons data={orders} fileName="sales-and-collection" columns={exportColumns} />
+                <ExportButtons data={orders} getData={() => fetchAllPages("/api/accounting/reports/sales-collection", { search, paymentStatus, orderStatus, courier, startDate, endDate }, (j) => ({ items: j?.data?.orders, pages: j?.data?.pagination?.totalPages }))} fileName="sales-and-collection" columns={exportColumns} />
             </div>
 
             {/* Summary Cards */}
@@ -114,6 +118,11 @@ export default function SalesCollectionPage() {
                         <p className="text-xs text-emerald-600 font-medium mt-0.5">
                             Recovery Rate: {summary.totalSales > 0 ? ((summary.totalCollected / summary.totalSales) * 100).toFixed(1) : 0}%
                         </p>
+                        {Number(summary.totalAdvance || 0) > 0 && (
+                            <p className="text-[11px] text-slate-500 mt-0.5">
+                                Advance ৳{Number(summary.totalAdvance).toLocaleString()} · Courier ৳{Number(summary.totalCourierCollected || 0).toLocaleString()}
+                            </p>
+                        )}
                     </div>
                     <div className="p-3 bg-emerald-50 text-emerald-600 rounded-lg">
                         <TrendingUp size={24} />
@@ -251,6 +260,7 @@ export default function SalesCollectionPage() {
 
             {/* Table */}
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                <ServerPagination placement="top" page={page} pageSize={pageSize} total={pagination.totalItems} label="orders" onPageChange={setPage} onPageSizeChange={(n) => { setPageSize(n); setPage(1); }} className="border-b border-gray-100" />
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
@@ -342,6 +352,11 @@ export default function SalesCollectionPage() {
                                         </td>
                                         <td className="py-3 px-4 text-right font-bold text-emerald-600">
                                             ৳{parseFloat(o.paidAmount || 0).toLocaleString()}
+                                            {parseFloat(o.advanceAmount || 0) > 0 && (
+                                                <span className="block text-[10px] font-semibold text-sky-600">
+                                                    incl. advance ৳{parseFloat(o.advanceAmount).toLocaleString()}
+                                                </span>
+                                            )}
                                         </td>
                                         <td className="py-3 px-4 text-right font-bold text-amber-600">
                                             ৳{parseFloat(o.dueAmount || 0).toLocaleString()}
@@ -354,30 +369,8 @@ export default function SalesCollectionPage() {
                 </div>
 
                 {/* Pagination */}
-                {pagination.totalPages > 1 && (
-                    <div className="flex items-center justify-between px-4 py-3 border-t border-gray-200 text-xs text-gray-500 bg-gray-50/50">
-                        <span>
-                            Page {pagination.currentPage} of {pagination.totalPages} ({pagination.totalItems} orders)
-                        </span>
-                        <div className="flex items-center gap-1">
-                            <button
-                                type="button"
-                                disabled={pagination.currentPage <= 1}
-                                onClick={() => setPage((p) => Math.max(1, p - 1))}
-                                className="p-1.5 rounded border border-gray-300 hover:bg-white disabled:opacity-40 transition-colors cursor-pointer"
-                            >
-                                <ChevronLeft size={16} />
-                            </button>
-                            <button
-                                type="button"
-                                disabled={pagination.currentPage >= pagination.totalPages}
-                                onClick={() => setPage((p) => p + 1)}
-                                className="p-1.5 rounded border border-gray-300 hover:bg-white disabled:opacity-40 transition-colors cursor-pointer"
-                            >
-                                <ChevronRight size={16} />
-                            </button>
-                        </div>
-                    </div>
+                {pagination.totalItems > 0 && (
+                    <ServerPagination page={page} pageSize={pageSize} total={pagination.totalItems} label="orders" onPageChange={setPage} onPageSizeChange={(n) => { setPageSize(n); setPage(1); }} className="border-t border-gray-200 px-4 py-3" hideSize />
                 )}
             </div>
         </div>

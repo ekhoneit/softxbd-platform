@@ -4,6 +4,7 @@
 import Container from "@/components/Shared/Container";
 import Link from "next/link";
 import { useState, useEffect, useCallback, useRef } from "react";
+import { apiClient } from "@/lib/apiClient";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { IoIosArrowForward } from "react-icons/io";
@@ -23,8 +24,10 @@ import {
   trackBeginCheckout, 
   trackAddShippingInfo, 
   trackAddPaymentInfo, 
-  trackPurchase 
+  trackPurchase,
+  getMetaTracking
 } from "@/utils/dataLayer";
+import { getStoreContact } from "@/lib/storeContact";
 
 // Standalone safe helper to guarantee variant label formatting never throws ReferenceError
 function safeVariantDisplayLabel(v) {
@@ -181,6 +184,46 @@ export default function CheckoutClient({ initialContact = null }) {
     }
     setIsLoaded(true);
   }, [cartLoading, cart, getBuyNowItem, isDirectBuyNow]);
+
+  // Prices in the cart were saved when the item was added. Ask the server what each line costs now
+  // (product discount + live campaign), the same way the order will be charged.
+  const quoteKey = checkoutItems
+    .filter((i) => !i.isBundle)
+    .map((i) => `${i.productId || i.id}:${i.variantId || i.productVariantId || ""}:${i.quantity || 1}`)
+    .join("|");
+  useEffect(() => {
+    if (!quoteKey) return;
+    let gone = false;
+    const lines = checkoutItems.filter((i) => !i.isBundle);
+    apiClient("/api/order/quote", {
+      method: "POST",
+      cache: "no-store",
+      body: JSON.stringify({
+        items: lines.map((i) => ({ productId: i.productId || i.id, productVariantId: i.variantId || i.productVariantId || null, quantity: i.quantity || 1 })),
+      }),
+    })
+      .then((r) => {
+        if (gone || !Array.isArray(r?.items)) return;
+        const find = (i) =>
+          r.items.find((q) => String(q.productId) === String(i.productId || i.id) && String(q.productVariantId || "") === String(i.variantId || i.productVariantId || ""));
+        setCheckoutItems((prev) => {
+          let changed = false;
+          const next = prev.map((i) => {
+            if (i.isBundle) return i;
+            const q = find(i);
+            if (!q || (parseFloat(i.price) === q.unitPrice && parseFloat(i.originalPrice || i.price) === q.regularPrice)) return i;
+            changed = true;
+            return { ...i, price: q.unitPrice, originalPrice: q.regularPrice, discountAmount: Math.max(0, q.regularPrice - q.unitPrice) };
+          });
+          return changed ? next : prev;
+        });
+      })
+      .catch(() => {});
+    return () => {
+      gone = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quoteKey]);
 
   const getCheckoutTotal = useCallback(() => {
     return checkoutItems.reduce((total, item) => {
@@ -388,7 +431,25 @@ export default function CheckoutClient({ initialContact = null }) {
         subtotalAfterDiscount + totalVAT + shippingCost - couponDiscountAmount;
       grandTotal = Math.max(0, grandTotal);
 
-      const apiItems = items.map((item) => {
+      // combo packs go to the order as bundles (the server adds their products itself)
+      const apiBundles = items.filter((item) => item.isBundle).map((item) => {
+        const quantity = parseInt(item.quantity || 1);
+        const unitPrice = parseFloat(item.price || 0);
+        const originalPrice = parseFloat(item.originalPrice || unitPrice);
+        return {
+          bundleId: parseInt(item.bundleId),
+          name: item.productName || item.name,
+          quantity,
+          unitPrice,
+          price: unitPrice,
+          originalPrice,
+          discount: Math.max(0, originalPrice - unitPrice) * quantity,
+          tax: 0,
+          lineTotal: unitPrice * quantity,
+        };
+      });
+
+      const apiItems = items.filter((item) => !item.isBundle).map((item) => {
         const productId = parseInt(item.productId || item.id);
         const quantity = parseInt(item.quantity || 1);
         const originalPrice = parseFloat(item.originalPrice || item.price || 0);
@@ -510,11 +571,14 @@ export default function CheckoutClient({ initialContact = null }) {
         note: `${data.note || ""}${activeBumpItem ? ` [Order Bump: ${bumpConfig.product.productName}${selectedBumpVariant ? ` (${safeVariantDisplayLabel(selectedBumpVariant)})` : ""}]` : ""}`.trim(),
         status: "Pending",
         items: apiItems,
+        bundleItems: apiBundles,
         orderType: isBuyNow ? "buy_now" : "cart",
         couponCode: appliedCoupon?.code || null,
         couponDiscount: couponDiscountAmount || 0,
         customerEmail: data.email || null,
         userAgent: typeof window !== "undefined" ? window.navigator?.userAgent : null,
+        // Meta Conversions API: lets the server send this Purchase (deduplicated with the Pixel)
+        metaTracking: getMetaTracking(),
       };
 
       const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000").replace(
@@ -542,6 +606,10 @@ export default function CheckoutClient({ initialContact = null }) {
             displayMsg = `আপনি ইতিমধ্যে একটি অর্ডার${response.orderNumber ? ` (নম্বর: #${response.orderNumber})` : ''} সম্পন্ন করেছেন যা বর্তমানে প্রসেসিং রয়েছে।`;
           }
 
+          const contact = await getStoreContact();
+          const contactBlock = contact.phone
+            ? `<a href="${contact.phoneHref}" class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 border-emerald-200 bg-emerald-50 text-emerald-800 font-bold text-sm sm:text-base no-underline" style="text-decoration:none;">📞 যোগাযোগ করুন: ${contact.phone}</a>`
+            : "";
           const trackUrl = response.orderNumber
             ? `/track-order?orderId=${encodeURIComponent(response.orderNumber)}`
             : `/track-order`;
@@ -582,6 +650,7 @@ export default function CheckoutClient({ initialContact = null }) {
                 <p class="text-xs sm:text-sm text-slate-500 leading-normal text-center pt-1">
                   আপনার অর্ডারে কোনো তথ্য সংশোধন বা প্রশ্ন থাকলে অনুগ্রহ করে আমাদের কাস্টমার সাপোর্ট হেল্পলাইনে যোগাযোগ করুন।
                 </p>
+                ${contactBlock}
               </div>
             `,
             showCancelButton: true,
@@ -643,6 +712,17 @@ export default function CheckoutClient({ initialContact = null }) {
       if (typeof window !== "undefined") {
         try {
           localStorage.setItem("last_order", JSON.stringify(orderData));
+          // what the customer typed, for the thank-you page on this device only
+          sessionStorage.setItem(
+            "last_checkout",
+            JSON.stringify({
+              orderNumber: orderData.orderNumber,
+              recipientName: data.recipientName || "",
+              phoneNumber: data.phoneNumber || "",
+              address: data.address || "",
+              placedAt: new Date().toISOString(),
+            })
+          );
           sessionStorage.setItem("last_order", JSON.stringify(orderData));
 
           const existingOrders = JSON.parse(
@@ -659,15 +739,8 @@ export default function CheckoutClient({ initialContact = null }) {
         clearCart();
       }
 
-      Swal.fire({
-        icon: "success",
-        title: "Order Placed Successfully!",
-        html: `<p class="text-sm text-gray-600">Your Order <b>#${orderData.orderNumber || orderData.id}</b> has been received. Our team will contact you shortly.</p>`,
-        confirmButtonText: "Continue Shopping",
-        confirmButtonColor: "#2563EB",
-      }).then(() => {
-        router.push("/");
-      });
+      // thank-you page with the full order (status, items, help contacts)
+      router.replace(`/thank-you?order=${encodeURIComponent(orderData.orderNumber || orderData.id)}`);
     } catch (error) {
       console.error("Checkout error:", error);
       toast.error(error.message || "Failed to place order");

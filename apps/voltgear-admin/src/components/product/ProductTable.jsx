@@ -1,10 +1,13 @@
 "use client";
 
 import { useState, useMemo, useCallback, useEffect } from "react";
-import { Search, Edit, Trash2, Plus, RotateCcw, Eye, Package, Loader2, TrendingUp, Sparkles, X, Barcode } from "lucide-react";
+import { Search, Edit, Trash2, Plus, RotateCcw, Eye, Package, Loader2, TrendingUp, Sparkles, X, Barcode, Layers } from "lucide-react";
+
+// productType is saved as single | variant | combo
+const typeLabel = (t) => (t === "variant" ? "Variant" : t === "combo" ? "Combo" : "Single");
 import { toast } from "react-hot-toast";
 import Swal from "sweetalert2";
-import Pagination from "../shared/pagination";
+import Pagination, { DEFAULT_PAGE_SIZE } from "../shared/pagination";
 import { useModal } from "@/hooks/useModal";
 import { apiClient } from "@/lib/apiClient";
 import { useProducts, useDashboardSummary, useCollections } from "@/lib/dataFetch";
@@ -32,6 +35,7 @@ const ProductTable = () => {
     const [visibilityFilter, setVisibilityFilter] = useState("all");
     const [isTogglingVisibility, setIsTogglingVisibility] = useState(null);
     const [currentPage, setCurrentPage] = useState(1);
+    const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
     const [selectedItem, setSelectedItem] = useState(null);
     const [selectedBarcodeProduct, setSelectedBarcodeProduct] = useState(null);
     const [selectedDetailProduct, setSelectedDetailProduct] = useState(null);
@@ -59,6 +63,14 @@ const ProductTable = () => {
         visibility: visibilityFilter,
     }), [mainCategoryFilter, categoryFilter, subCategoryFilter, brandFilter, productTypeFilter, collectionFilter, visibilityFilter]);
 
+    // Export: every product that matches the search and filters on screen (all pages)
+    const exportQuery = () => {
+        const sp = new URLSearchParams({ limit: "10000" });
+        if (searchTerm) sp.set("search", searchTerm);
+        Object.entries(filters).forEach(([k, v]) => { if (v && v !== "all") sp.set(k, v); });
+        return sp.toString();
+    };
+
     // Updated hook with pagination parameters
     const {
         data: productData = [],
@@ -67,7 +79,7 @@ const ProductTable = () => {
         mutate
     } = useProducts(
         currentPage,
-        RECORDS_PER_PAGE,
+        pageSize,
         searchTerm,
         filters
     );
@@ -405,7 +417,7 @@ const ProductTable = () => {
             setIsExportingExcel(true);
 
             // Fetch all products for export
-            const response = await apiClient(`/api/products?limit=10000`);
+            const response = await apiClient(`/api/products?${exportQuery()}`);
             const exportData = response?.products || [];
 
             if (exportData.length === 0) {
@@ -422,7 +434,7 @@ const ProductTable = () => {
                     'SL No': index + 1,
                     'SKU': product.sku || '',
                     'Product Name': product.productName || '',
-                    'Product Type': isVariant ? 'Variant' : 'Single',
+                    'Product Type': typeLabel(product.productType),
                     'Main Category': product.subCategory?.category?.mainCategory?.name || '',
                     'Category': product.subCategory?.category?.name || '',
                     'Sub Category': product.subCategory?.name || '',
@@ -469,7 +481,7 @@ const ProductTable = () => {
             setIsExportingPDF(true);
 
             // Fetch all products for export
-            const response = await apiClient(`/api/products?limit=10000`);
+            const response = await apiClient(`/api/products?${exportQuery()}`);
             const exportData = response?.products || [];
 
             if (exportData.length === 0) {
@@ -514,7 +526,7 @@ const ProductTable = () => {
                     index + 1,
                     product.sku || '',
                     product.productName || '',
-                    isVariant ? 'Variant' : 'Single',
+                    typeLabel(product.productType),
                     categoryHierarchy || '-',
                     product.brand?.name || '',
                     getProductPrice(product).toString(),
@@ -766,6 +778,7 @@ const ProductTable = () => {
                             <option value="all">All Types</option>
                             <option value="single">Single Products</option>
                             <option value="variant">Variant Products</option>
+                            <option value="combo">Combo Products</option>
                         </select>
 
                         {/* Collection Filter */}
@@ -822,7 +835,7 @@ const ProductTable = () => {
                         )}
                         {productTypeFilter !== "all" && (
                             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200">
-                                Type: {productTypeFilter === "single" ? "Single" : "Variant"}
+                                Type: {typeLabel(productTypeFilter)}
                                 <button
                                     onClick={() => handleProductTypeFilter("all")}
                                     className="hover:bg-slate-200 hover:text-slate-900 text-slate-400 rounded-full w-4 h-4 inline-flex items-center justify-center transition-colors cursor-pointer"
@@ -909,6 +922,7 @@ const ProductTable = () => {
 
                 {/* Table */}
                 <div className="border border-gray-200 rounded-lg bg-white shadow-sm overflow-hidden">
+                    <Pagination placement="top" pageSize={pageSize} onPageSizeChange={(n) => { setPageSize(n); setCurrentPage(1); }} currentPage={pagination.currentPage} totalPages={pagination.totalPages} onPageChange={setCurrentPage} totalRecords={pagination.totalItems} indexOfFirstRecord={indexOfFirstRecord} indexOfLastRecord={indexOfLastRecord} className="border-b border-gray-100" />
                     <div className="overflow-x-auto relative">
                         <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-white to-transparent pointer-events-none z-10 lg:hidden"></div>
 
@@ -1009,13 +1023,10 @@ const ProductTable = () => {
                                                                 {product.sku}
                                                             </span>
                                                         )}
-                                                        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium w-fit ${isVariant ? "bg-purple-100 text-purple-800" : "bg-gray-100 text-gray-800"}`}>
-                                                            {isVariant ? (
-                                                                <>
-                                                                    <Package size={10} className="mr-1" />
-                                                                    Variant
-                                                                </>
-                                                            ) : "Single"}
+                                                        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium w-fit ${isVariant ? "bg-purple-100 text-purple-800" : product.productType === "combo" ? "bg-amber-100 text-amber-800" : "bg-gray-100 text-gray-800"}`}>
+                                                            {isVariant && <Package size={10} className="mr-1" />}
+                                                            {product.productType === "combo" && <Layers size={10} className="mr-1" />}
+                                                            {typeLabel(product.productType)}
                                                         </span>
                                                     </div>
                                                 </td>
@@ -1301,8 +1312,10 @@ const ProductTable = () => {
                 </div>
 
                 {/* Pagination */}
-                {pagination?.totalPages > 1 && (
+                {pagination?.totalItems > 0 && (
                     <Pagination
+                        pageSize={pageSize}
+                        onPageSizeChange={(n) => { setPageSize(n); setCurrentPage(1); }}
                         currentPage={pagination.currentPage}
                         totalPages={pagination.totalPages}
                         onPageChange={setCurrentPage}
@@ -1310,6 +1323,7 @@ const ProductTable = () => {
                         indexOfFirstRecord={indexOfFirstRecord}
                         indexOfLastRecord={indexOfLastRecord}
                         className="border border-gray-200 px-6 py-4 rounded-lg bg-white"
+                        hideSize
                     />
                 )}
             </div>

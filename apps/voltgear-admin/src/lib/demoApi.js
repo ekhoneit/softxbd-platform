@@ -1,6 +1,7 @@
 import demoSeed from "./demoSeed.json";
 import { enrichDemoSeed, handleDemoExtras } from "./demoExtras";
 import { handleDemoInventory } from "./demoInventory";
+import { handleDemoGlowFeatures } from "./demoGlowFeatures";
 
 // v4: packaging / courier pipeline / returns / follow-ups / full account heads
 export const DEMO_STORAGE_KEY = "voltgear_demo_db_v4";
@@ -413,6 +414,9 @@ export async function handleDemoApi(rawUrl, options = {}) {
   if (apiAt > 0) pathname = pathname.slice(apiAt);
 
   const db = getDemoDb();
+
+  const gfRes = handleDemoGlowFeatures({ pathname, method, body, searchParams, db, save: saveDemoDb });
+  if (gfRes !== undefined) return gfRes;
 
   const invRes = handleDemoInventory({ pathname, method, body, searchParams, db, save: saveDemoDb });
   if (invRes !== undefined) return invRes;
