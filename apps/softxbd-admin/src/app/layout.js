@@ -6,7 +6,7 @@ export const metadata = {
   title: { default: "EkhoneIT Admin", template: "%s | EkhoneIT Admin" },
   description: "Manage ekhoneit.com",
   robots: { index: false, follow: false },
-  icons: { icon: "/softx-favicon.png" },
+  icons: { icon: [{ url: "/ekhoneit-favicon.ico", sizes: "any" }, { url: "/ekhoneit-favicon.png", type: "image/png" }], apple: "/ekhoneit-apple-icon.png" },
 };
 
 // Apply the saved / system theme before the first paint (no flash)

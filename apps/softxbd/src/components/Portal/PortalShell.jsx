@@ -30,7 +30,7 @@ export default function PortalShell({ user, children }) {
       <header className="sticky top-0 z-40 bg-page/90 backdrop-blur border-b border-line">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-8 h-16 flex items-center gap-4">
           <Link href="/" className="shrink-0" aria-label="ekhoneit.com">
-            <Logo className="text-[22px]" />
+            <Logo className="h-10" priority />
           </Link>
           <span className="hidden sm:inline text-[14px] text-muted border-l border-line pl-4">ক্লায়েন্ট পোর্টাল</span>
           <div className="ml-auto flex items-center gap-2">

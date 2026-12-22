@@ -54,9 +54,7 @@ function SidebarContent({ user, counts, onNavigate }) {
   return (
     <div className="flex h-full flex-col bg-sidebar text-white">
       <div className="h-16 px-5 flex items-center gap-3 border-b border-sidebar-line">
-        <span className="flex h-9 w-9 items-center justify-center rounded-md bg-white">
-          <Image src="/softx-favicon.png" alt="" width={22} height={22} className="h-[22px] w-[22px] object-contain" />
-        </span>
+        <Image src="/ekhoneit-icon.png" alt="" width={36} height={36} priority className="h-9 w-9 object-contain" />
         <div className="leading-tight">
           <p className="text-[15px] font-semibold">EkhoneIT</p>
           <p className="text-[11px] uppercase tracking-[0.16em] text-white/45">Admin console</p>

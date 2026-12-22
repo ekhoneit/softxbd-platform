@@ -477,7 +477,7 @@ export default async function SoftXHomePage() {
         <div className={`${WRAP} py-10 grid gap-8 md:grid-cols-[1.2fr_1fr_auto] md:items-start`}>
           <div>
             <Link href="/" className="inline-block" aria-label="EkhoneIT">
-              <Logo className="text-[22px]" />
+              <Logo className="h-12" />
             </Link>
             {site.footerNote && <p className="mt-3 text-[15px] text-muted max-w-sm leading-relaxed">{site.footerNote}</p>}
           </div>

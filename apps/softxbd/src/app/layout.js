@@ -10,11 +10,14 @@ export async function generateMetadata() {
     title: site.seoTitle,
     description: site.seoDescription,
     metadataBase: new URL(`https://${site.domain || "ekhoneit.com"}`),
-    openGraph: { title: site.seoTitle, description: site.seoDescription, locale: "bn_BD", type: "website" },
+    openGraph: { title: site.seoTitle, description: site.seoDescription, locale: "bn_BD", type: "website", images: [{ url: "/ekhoneit-logo.png", width: 960, height: 326, alt: "EkhoneIT" }] },
     icons: {
-      icon: [{ url: "/softx-favicon.png?v=3", type: "image/png" }],
-      shortcut: "/softx-favicon.png?v=3",
-      apple: "/softx-favicon.png?v=3",
+      icon: [
+        { url: "/ekhoneit-favicon.ico", sizes: "any" },
+        { url: "/ekhoneit-favicon.png", type: "image/png", sizes: "96x96" },
+      ],
+      shortcut: "/ekhoneit-favicon.ico",
+      apple: "/ekhoneit-apple-icon.png",
     },
   };
 }

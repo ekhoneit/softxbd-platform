@@ -28,9 +28,7 @@ export default async function LoginPage({ searchParams }) {
           }}
         />
         <div className="relative flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-md bg-white">
-            <Image src="/softx-favicon.png" alt="" width={24} height={24} className="h-6 w-6 object-contain" />
-          </span>
+          <Image src="/ekhoneit-icon.png" alt="" width={40} height={40} priority className="h-10 w-10 object-contain" />
           <div className="leading-tight">
             <p className="text-[16px] font-semibold">EkhoneIT</p>
             <p className="text-[11px] uppercase tracking-[0.18em] text-white/45">Admin console</p>
@@ -70,7 +68,7 @@ export default async function LoginPage({ searchParams }) {
         <div className="flex-1 flex items-center justify-center px-5 pb-16">
           <div className="w-full max-w-[380px]">
             <div className="lg:hidden mb-8 flex items-center gap-3">
-              <Image src="/softx-favicon.png" alt="" width={32} height={32} className="h-8 w-8 object-contain" />
+              <Image src="/ekhoneit-icon.png" alt="" width={32} height={32} className="h-8 w-8 object-contain" />
               <p className="text-[16px] font-semibold text-ink">EkhoneIT Admin</p>
             </div>
             <h2 className="text-[26px] font-semibold text-ink">Sign in</h2>

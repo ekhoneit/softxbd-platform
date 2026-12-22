@@ -22,21 +22,21 @@ export default function SoftXNavbar({ storefrontUrl, adminUrl }) {
     <header className="sticky top-0 z-50 bg-page/90 backdrop-blur border-b border-line">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
         <Link href="/" className="flex items-center shrink-0" aria-label="EkhoneIT">
-          <Logo className="text-[24px]" />
+          <Logo className="h-11" priority />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="মূল মেনু">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6" aria-label="মূল মেনু">
           {NAV.map((item) => (
-            <a key={item.href} href={item.href} className="text-[15px] text-muted hover:text-ink transition-colors whitespace-nowrap">
+            <a key={item.href} href={item.href} className="text-[14px] xl:text-[15px] text-muted hover:text-ink transition-colors whitespace-nowrap">
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-2.5 xl:gap-3 shrink-0">
           <ThemeToggle />
-          <Link href="/portal" className="inline-flex items-center gap-1.5 h-10 px-3 rounded-[4px] border border-line text-[15px] font-medium text-ink hover:border-ink/30 transition-colors">
-            <UserRound size={16} /> লগইন
+          <Link href="/portal" aria-label="লগইন" className="inline-flex items-center gap-1.5 h-10 px-2.5 xl:px-3 rounded-[4px] border border-line text-[15px] font-medium text-ink hover:border-ink/30 transition-colors whitespace-nowrap">
+            <UserRound size={16} /> <span className="hidden xl:inline">লগইন</span>
           </Link>
           {adminUrl && (
             <a href={adminUrl} target="_blank" rel="noopener noreferrer" className="hidden xl:inline text-[15px] font-medium text-ink hover:text-brand transition-colors px-1 whitespace-nowrap">
@@ -48,7 +48,7 @@ export default function SoftXNavbar({ storefrontUrl, adminUrl }) {
               href={storefrontUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-[4px] bg-brand hover:bg-brand-dark text-white text-[15px] font-medium transition-colors"
+              className="inline-flex items-center gap-1.5 h-10 px-3.5 xl:px-4 rounded-[4px] bg-brand hover:bg-brand-dark text-white text-[15px] font-medium transition-colors whitespace-nowrap"
             >
               লাইভ স্টোর <ArrowUpRight size={16} />
             </a>

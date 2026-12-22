@@ -9,7 +9,7 @@ export default function AuthLayout({ title, subtitle, children }) {
     <div className="sx-site min-h-screen grid lg:grid-cols-[1fr_1.1fr] bg-page text-ink">
       <aside className="relative hidden lg:flex flex-col justify-between bg-deep text-white p-12 overflow-hidden">
         <div aria-hidden="true" className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "44px 44px", maskImage: "radial-gradient(ellipse at 30% 40%, black 15%, transparent 70%)", WebkitMaskImage: "radial-gradient(ellipse at 30% 40%, black 15%, transparent 70%)" }} />
-        <Link href="/" className="relative inline-flex"><Logo className="text-[24px]" onDark /></Link>
+        <Link href="/" className="relative inline-flex"><Logo className="h-12" onDark priority /></Link>
         <div className="relative max-w-md">
           <p className="text-[14px] font-medium text-accent">ক্লায়েন্ট পোর্টাল</p>
           <h2 className="mt-3 text-[34px] leading-[1.3] font-semibold">আপনার অর্ডার, পেমেন্ট আর সাপোর্ট, সব এক জায়গায়।</h2>
@@ -23,7 +23,7 @@ export default function AuthLayout({ title, subtitle, children }) {
       </aside>
       <section className="flex flex-col">
         <div className="flex items-center justify-between p-5">
-          <Link href="/" className="lg:hidden"><Logo className="text-[22px]" /></Link>
+          <Link href="/" className="lg:hidden"><Logo className="h-10" /></Link>
           <span className="hidden lg:block" />
           <ThemeToggle />
         </div>

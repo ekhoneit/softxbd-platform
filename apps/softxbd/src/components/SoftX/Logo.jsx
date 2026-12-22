@@ -1,9 +1,17 @@
-// Company wordmark. Swap for an image here once the EkhoneIT logo file is ready.
-export default function Logo({ className = "", onDark = false }) {
+import Image from "next/image";
+
+// EkhoneIT logo. Light pages use the dark-text logo; dark mode (and onDark) the white-text one.
+// Set the size with a height class, e.g. className="h-10".
+const SIZE = { width: 960, height: 326 };
+
+export default function Logo({ className = "h-10", onDark = false, priority = false }) {
+  if (onDark) {
+    return <Image src="/ekhoneit-logo-dark.png" alt="EkhoneIT" {...SIZE} priority={priority} className={`w-auto ${className}`} />;
+  }
   return (
-    <span className={`inline-flex items-baseline font-sans font-bold tracking-[-0.02em] leading-none text-[24px] ${className}`}>
-      <span className={onDark ? "text-white" : "text-ink"}>Ekhone</span>
-      <span className="text-brand">IT</span>
+    <span className="inline-flex shrink-0">
+      <Image src="/ekhoneit-logo.png" alt="EkhoneIT" {...SIZE} priority={priority} className={`w-auto dark:hidden ${className}`} />
+      <Image src="/ekhoneit-logo-dark.png" alt="" aria-hidden="true" {...SIZE} priority={priority} className={`w-auto hidden dark:block ${className}`} />
     </span>
   );
 }
