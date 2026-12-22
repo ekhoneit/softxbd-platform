@@ -409,11 +409,11 @@ export async function handleDemoApi(rawUrl, options = {}) {
   const db = getDemoDb();
 
   if (pathname === "/api/admin-auth/login" && method === "POST") {
-    const email = body.email || "admin@softx.bd";
+    const email = body.email || "admin@ekhoneit.com";
     const user = {
       id: "demo-admin-1",
       email,
-      name: "SoftXBD Admin",
+      name: "EkhoneIT Admin",
       status: "ACTIVE",
       role: { id: db.roles?.[0]?.id || "system_admin", name: "system_admin" },
       permissions: (db.permissions || []).map((p) => p.slug || p.name || p),
@@ -429,7 +429,7 @@ export async function handleDemoApi(rawUrl, options = {}) {
     };
   }
   if (pathname === "/api/admin-auth/refresh-token" && method === "POST") {
-    const token = makeDemoJwt({ sub: "demo-admin-1", email: "admin@softx.bd", role: "system_admin" }, 30 * 60);
+    const token = makeDemoJwt({ sub: "demo-admin-1", email: "admin@ekhoneit.com", role: "system_admin" }, 30 * 60);
     return {
       success: true,
       data: {
@@ -440,8 +440,8 @@ export async function handleDemoApi(rawUrl, options = {}) {
   if (pathname === "/api/admin-auth/me") {
     const adminUser = {
       id: "demo-admin-1",
-      email: "admin@softx.bd",
-      name: "SoftXBD Admin",
+      email: "admin@ekhoneit.com",
+      name: "EkhoneIT Admin",
       status: "ACTIVE",
       role: { id: db.roles?.[0]?.id || "system_admin", name: "system_admin" },
       permissions: (db.permissions || []).map((p) => p.slug || p.name || p),
@@ -917,7 +917,7 @@ export async function handleDemoApi(rawUrl, options = {}) {
         customerId: body.customerId || 1,
         customerName: body.customerName || body.recipientName || "Demo Customer",
         customerPhone: body.customerPhone || body.phone || "01700000000",
-        customerEmail: body.customerEmail || body.email || "guest@softx.bd",
+        customerEmail: body.customerEmail || body.email || "guest@ekhoneit.com",
         shippingAddress: body.shippingAddress || body.address || "Dhaka, Bangladesh",
         city: body.city || "Dhaka",
         district: body.district || "Dhaka",
@@ -1351,8 +1351,8 @@ export async function handleDemoApi(rawUrl, options = {}) {
     return [
       {
         id: "demo-admin-1",
-        name: "SoftXBD Admin",
-        email: "admin@softx.bd",
+        name: "EkhoneIT Admin",
+        email: "admin@ekhoneit.com",
         status: "ACTIVE",
         role: { id: db.roles?.[0]?.id || "system_admin", name: "system_admin" },
         createdAt: "2026-09-01T10:00:00.000Z",
@@ -1362,8 +1362,8 @@ export async function handleDemoApi(rawUrl, options = {}) {
   if (pathname === "/api/admin-user/profile") {
     const profile = {
       id: "demo-admin-1",
-      name: "SoftXBD Admin",
-      email: "admin@softx.bd",
+      name: "EkhoneIT Admin",
+      email: "admin@ekhoneit.com",
       status: "ACTIVE",
       role: { id: db.roles?.[0]?.id || "system_admin", name: "system_admin" },
       permissions: (db.permissions || []).map((p) => p.slug || p.name || p),

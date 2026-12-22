@@ -50,7 +50,7 @@ export default function DemoCheckoutPage() {
     const order = placeDemoOrder(slug, {
       customerName: customerName.trim(),
       phone: phone.trim(),
-      email: email.trim() || "customer@softx.bd",
+      email: email.trim() || "customer@ekhoneit.com",
       address: address.trim(),
       area,
       paymentMethod,

@@ -51,7 +51,7 @@ export default async function Footer() {
   const {
     address = "Banani, Dhaka 1213, Bangladesh",
     phone_number = "+880 1700-998877",
-    primary_email = "admin@softx.bd",
+    primary_email = "admin@ekhoneit.com",
     description = "VoltGear BD is your premier destination for 100% authentic flagship audio, laptops, smartwatches, and pro tech accessories in Bangladesh.",
     facebook,
     instagram,

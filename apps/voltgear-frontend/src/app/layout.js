@@ -45,7 +45,7 @@ import ScrollToTop from "@/components/Shared/ScrollToTop";
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-NHMQHJNC";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://demogear.softx.bd";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://demogear.ekhoneit.com";
 
 export async function generateMetadata() {
   let faviconUrl = "/voltgear-logo.svg";
@@ -75,7 +75,7 @@ export async function generateMetadata() {
     keywords: [
       "voltgear bd",
       "voltgear bd",
-      "demogear.softx.bd",
+      "demogear.ekhoneit.com",
       "voltgear bd online shop",
       "gadgets in bangladesh",
       "electronics shop bangladesh",
@@ -178,7 +178,7 @@ export default async function RootLayout({ children }) {
         name: "VoltGear BD",
         url: SITE_URL,
         logo: `${SITE_URL}/voltgear-logo.svg`,
-        sameAs: ["https://www.facebook.com/softxbd"],
+        sameAs: ["https://www.facebook.com/ekhoneit"],
       },
     ],
   };

@@ -497,7 +497,7 @@ export default function DemoAdminExtraViews({ slug, tab, data, onOpenInvoice }) 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-6 text-xs text-slate-600">
       <Settings className="inline mr-2 text-blue-600" size={16} />
-      Module ready in SoftXBD Admin Demo.
+      Module ready in EkhoneIT Admin Demo.
     </div>
   );
 }

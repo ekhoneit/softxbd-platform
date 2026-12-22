@@ -1,7 +1,7 @@
 import { apiClient } from "@/lib/apiClient";
 
 export default async function sitemap() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://demogear.softx.bd';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://demogear.ekhoneit.com';
 
   const staticPages = [
     {

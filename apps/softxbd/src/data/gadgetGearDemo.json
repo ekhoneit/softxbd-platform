@@ -6,7 +6,7 @@
     "primaryColor": "#2563EB",
     "secondaryColor": "#0F172A",
     "phone": "+880 1700-998877",
-    "email": "support@voltgear.softx.bd",
+    "email": "support@voltgear.ekhoneit.com",
     "address": "House 42, Road 11, Banani, Dhaka 1213",
     "insideDhakaCharge": 70,
     "outsideDhakaCharge": 130
@@ -552,14 +552,14 @@
     { "id": 2, "name": "order_manager", "permissions": 34, "users": 2 }
   ],
   "adminUsers": [
-    { "id": 1, "name": "SoftXBD Demo Admin", "email": "admin@softx.bd", "role": "system_admin", "status": "Active" }
+    { "id": 1, "name": "EkhoneIT Demo Admin", "email": "admin@ekhoneit.com", "role": "system_admin", "status": "Active" }
   ],
   "courierConfig": {
     "steadfast": { "apiKey": "DEMO-SF-KEY-9821", "secretKey": "DEMO-SF-SECRET", "enabled": true },
     "pathao": { "clientId": "DEMO-PT-4410", "storeId": "VG-DHAKA-01", "enabled": true }
   },
   "analytics": {
-    "gaMeasurementId": "G-SOFTXBD990",
+    "gaMeasurementId": "G-EKHONEIT990",
     "metaPixelId": "1479601514236892"
   },
   "duplicateOrderSettings": {

@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { isAuthenticated, login } from "@/lib/auth-helpers";
 
 /**
- * Read-only preview support for the SoftXBD homepage.
+ * Read-only preview support for the EkhoneIT homepage.
  *
  * When this admin is opened inside an iframe with `?preview=1`, it signs in
  * with the public demo account and opens the dashboard. The parent page blocks
@@ -14,13 +14,13 @@ import { isAuthenticated, login } from "@/lib/auth-helpers";
 
 const PREVIEW_FLAG = "softx_preview";
 const DEMO_EMAIL =
-  process.env.NEXT_PUBLIC_PREVIEW_LOGIN_EMAIL || "admin@softx.bd";
+  process.env.NEXT_PUBLIC_PREVIEW_LOGIN_EMAIL || "admin@ekhoneit.com";
 const DEMO_PASSWORD =
-  process.env.NEXT_PUBLIC_PREVIEW_LOGIN_PASSWORD || "softx1234";
+  process.env.NEXT_PUBLIC_PREVIEW_LOGIN_PASSWORD || "ekhoneit1234";
 
-// Only the SoftXBD site (and local dev) may drive the preview.
+// Only the EkhoneIT site (and local dev) may drive the preview.
 const ALLOWED_PARENT =
-  /^https?:\/\/(localhost(:\d+)?|127\.0\.0\.1(:\d+)?|([a-z0-9-]+\.)*softx\.bd)$/i;
+  /^https?:\/\/(localhost(:\d+)?|127\.0\.0\.1(:\d+)?|([a-z0-9-]+\.)*(ekhoneit\.com|softx\.bd))$/i;
 
 function inFrame() {
   try {

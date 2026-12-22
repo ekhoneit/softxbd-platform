@@ -454,7 +454,7 @@ export function handleDemoExtras({ pathname, method, body, searchParams, db, sav
         const task = db.followUps.find((t) => Number(t.id) === Number(fu[1]));
         if (!task) return { success: false, __status: 409, message: "Follow-up task not found" };
         const nowIso = new Date().toISOString();
-        const agent = body.agentName || task.assignedAgentName || "SoftXBD Admin";
+        const agent = body.agentName || task.assignedAgentName || "EkhoneIT Admin";
         const order = db.orders.find((o) => Number(o.id) === Number(task.orderId));
         if (fu[2] === "claim") {
             task.assignedAgentName = task.assignedAgentName || agent;
@@ -586,7 +586,7 @@ export function handleDemoExtras({ pathname, method, body, searchParams, db, sav
         order.shippingCost = order.deliveryCharge = newShip;
         order.grandTotal = num(order.grandTotal || order.totalAmount) + added + (newShip - oldShip);
         order.dueAmount = Math.max(0, order.grandTotal - num(order.paidAmount));
-        const agent = "SoftXBD Admin";
+        const agent = "EkhoneIT Admin";
         const noteLine = `[Upsell by ${agent}] +৳${added}: ${lines.map((l) => `${l.product.productName} × ${l.qty}`).join(", ")}`;
         order.note = order.note ? `${order.note}\n${noteLine}` : noteLine;
         order.updatedAt = new Date().toISOString();

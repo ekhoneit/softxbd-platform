@@ -99,7 +99,7 @@ function applyStock(db, deltas, ctx, at = nowIso()) {
         target.quantity = before + d.delta;
         inv.movements.push({
             id: nextId(inv.movements), productId: u.productId, productVariantId: u.productVariantId, quantity: d.delta, balanceAfter: target.quantity,
-            type: ctx.type, refType: ctx.refType || null, refId: ctx.refId || null, refLabel: ctx.refLabel || null, note: ctx.note || null, createdBy: ctx.by || "SoftXBD Admin", createdAt: at,
+            type: ctx.type, refType: ctx.refType || null, refId: ctx.refId || null, refLabel: ctx.refLabel || null, note: ctx.note || null, createdBy: ctx.by || "EkhoneIT Admin", createdAt: at,
         });
     }
 }
@@ -113,7 +113,7 @@ function syncLedger(db) {
     for (const u of unitsOf(db)) {
         const diff = u.quantity - (sums.get(unitKey(u.productId, u.productVariantId)) || 0);
         if (diff !== 0) {
-            inv.movements.push({ id: nextId(inv.movements), productId: u.productId, productVariantId: u.productVariantId, quantity: diff, balanceAfter: u.quantity, type: diff < 0 ? "SALE" : "MANUAL_EDIT", refLabel: diff < 0 ? "Demo order" : "Stock edited (Manage Stock)", createdBy: "SoftXBD Admin", createdAt: nowIso() });
+            inv.movements.push({ id: nextId(inv.movements), productId: u.productId, productVariantId: u.productVariantId, quantity: diff, balanceAfter: u.quantity, type: diff < 0 ? "SALE" : "MANUAL_EDIT", refLabel: diff < 0 ? "Demo order" : "Stock edited (Manage Stock)", createdBy: "EkhoneIT Admin", createdAt: nowIso() });
             changed = true;
         }
     }
@@ -192,28 +192,28 @@ function seedInventory(db) {
             const items = x.lines.map(([p, q], i) => ({ id: id * 100 + i, productId: p.id, productVariantId: null, productName: p.productName, variantLabel: null, sku: p.sku, quantity: q, unitCost: r2(num(p.costPrice) * 0.97), lineTotal: r2(q * r2(num(p.costPrice) * 0.97)), returnedQty: 0 }));
             const subtotal = r2(items.reduce((s, i) => s + i.lineTotal, 0));
             const grandTotal = r2(subtotal + (x.otherCost || 0) - (x.discount || 0));
-            const pur = { id, purchaseNo: nextNo(inv, "PUR"), supplierId: x.supplierId, date: ev.at, invoiceNo: x.invoiceNo, status: x.status, receivedAt: x.status === "RECEIVED" ? ev.at : null, subtotal, otherCost: x.otherCost || 0, discount: x.discount || 0, grandTotal, updateCost: true, note: null, createdBy: "SoftXBD Admin", createdAt: ev.at, items };
+            const pur = { id, purchaseNo: nextNo(inv, "PUR"), supplierId: x.supplierId, date: ev.at, invoiceNo: x.invoiceNo, status: x.status, receivedAt: x.status === "RECEIVED" ? ev.at : null, subtotal, otherCost: x.otherCost || 0, discount: x.discount || 0, grandTotal, updateCost: true, note: null, createdBy: "EkhoneIT Admin", createdAt: ev.at, items };
             inv.purchases.push(pur);
             x.ref = pur;
-            if (x.status === "RECEIVED") applyStock(db, items.map((i) => ({ productId: i.productId, delta: i.quantity, cost: r2(i.unitCost * (grandTotal / subtotal)) })), { type: "PURCHASE", refType: "purchase", refId: id, refLabel: `Purchase ${pur.purchaseNo}`, by: "SoftXBD Admin" }, ev.at);
+            if (x.status === "RECEIVED") applyStock(db, items.map((i) => ({ productId: i.productId, delta: i.quantity, cost: r2(i.unitCost * (grandTotal / subtotal)) })), { type: "PURCHASE", refType: "purchase", refId: id, refLabel: `Purchase ${pur.purchaseNo}`, by: "EkhoneIT Admin" }, ev.at);
             const paid = x.paid === "full" ? grandTotal : x.paid || 0;
-            if (paid) inv.payments.push({ id: nextId(inv.payments), paymentNo: nextNo(inv, "SPY"), supplierId: x.supplierId, purchaseId: id, date: ev.at, amount: paid, method: x.method || "Cash", reference: null, note: `Paid with ${pur.purchaseNo}`, createdBy: "SoftXBD Admin" });
+            if (paid) inv.payments.push({ id: nextId(inv.payments), paymentNo: nextNo(inv, "SPY"), supplierId: x.supplierId, purchaseId: id, date: ev.at, amount: paid, method: x.method || "Cash", reference: null, note: `Paid with ${pur.purchaseNo}`, createdBy: "EkhoneIT Admin" });
         } else if (x.kind === "return") {
             const pur = plan[x.purchaseIndex].ref;
             const pi = pur.items[x.line];
             pi.returnedQty += x.qty;
             const id = nextId(inv.returns);
-            const r = { id, returnNo: nextNo(inv, "PRT"), supplierId: pur.supplierId, purchaseId: pur.id, date: ev.at, totalAmount: r2(x.qty * pi.unitCost), reason: x.reason, note: null, createdBy: "SoftXBD Admin", items: [{ id: id * 100, purchaseItemId: pi.id, productId: pi.productId, productVariantId: null, productName: pi.productName, variantLabel: null, sku: pi.sku, quantity: x.qty, unitCost: pi.unitCost, lineTotal: r2(x.qty * pi.unitCost) }] };
+            const r = { id, returnNo: nextNo(inv, "PRT"), supplierId: pur.supplierId, purchaseId: pur.id, date: ev.at, totalAmount: r2(x.qty * pi.unitCost), reason: x.reason, note: null, createdBy: "EkhoneIT Admin", items: [{ id: id * 100, purchaseItemId: pi.id, productId: pi.productId, productVariantId: null, productName: pi.productName, variantLabel: null, sku: pi.sku, quantity: x.qty, unitCost: pi.unitCost, lineTotal: r2(x.qty * pi.unitCost) }] };
             inv.returns.push(r);
             applyStock(db, [{ productId: pi.productId, delta: -x.qty }], { type: "PURCHASE_RETURN", refType: "purchase_return", refId: id, refLabel: `Return ${r.returnNo} (${pur.purchaseNo})` }, ev.at);
         } else if (x.kind === "adjust") {
             const id = nextId(inv.adjustments);
             const items = x.items.map(([p, type, reason, q], i) => ({ id: id * 100 + i, productId: p.id, productVariantId: null, productName: p.productName, variantLabel: null, sku: p.sku, type, reason, quantity: q, unitCost: num(p.costPrice), lineValue: r2(q * num(p.costPrice)) }));
-            const a = { id, adjustmentNo: nextNo(inv, "ADJ"), date: ev.at, note: x.note, createdBy: "SoftXBD Admin", items };
+            const a = { id, adjustmentNo: nextNo(inv, "ADJ"), date: ev.at, note: x.note, createdBy: "EkhoneIT Admin", items };
             inv.adjustments.push(a);
             applyStock(db, items.map((i) => ({ productId: i.productId, delta: i.type === "ADDITION" ? i.quantity : -i.quantity })), { type: "ADJUSTMENT", refType: "adjustment", refId: id, refLabel: `Adjustment ${a.adjustmentNo}` }, ev.at);
         } else if (x.kind === "payment") {
-            inv.payments.push({ id: nextId(inv.payments), paymentNo: nextNo(inv, "SPY"), supplierId: x.supplierId, purchaseId: null, date: ev.at, amount: x.amount, method: x.method, reference: null, note: "Monthly settlement", createdBy: "SoftXBD Admin" });
+            inv.payments.push({ id: nextId(inv.payments), paymentNo: nextNo(inv, "SPY"), supplierId: x.supplierId, purchaseId: null, date: ev.at, amount: x.amount, method: x.method, reference: null, note: "Monthly settlement", createdBy: "EkhoneIT Admin" });
         }
     }
 }
@@ -469,10 +469,10 @@ export function handleDemoInventory({ pathname, method, body, searchParams: sp, 
                 if (grandTotal < 0) fail("Discount is more than the bill");
                 if (paid > grandTotal) fail("Paid amount is more than the bill");
                 const status = body.status === "ORDERED" ? "ORDERED" : "RECEIVED";
-                const p = { id: newId, purchaseNo: nextNo(inv, "PUR"), supplierId: Number(body.supplierId), date: docDate(body.date), invoiceNo: body.invoiceNo || null, status, receivedAt: status === "RECEIVED" ? nowIso() : null, subtotal, otherCost, discount, grandTotal, updateCost: body.updateCost !== false, note: body.note || null, createdBy: "SoftXBD Admin", createdAt: nowIso(), items };
+                const p = { id: newId, purchaseNo: nextNo(inv, "PUR"), supplierId: Number(body.supplierId), date: docDate(body.date), invoiceNo: body.invoiceNo || null, status, receivedAt: status === "RECEIVED" ? nowIso() : null, subtotal, otherCost, discount, grandTotal, updateCost: body.updateCost !== false, note: body.note || null, createdBy: "EkhoneIT Admin", createdAt: nowIso(), items };
                 inv.purchases.push(p);
                 if (status === "RECEIVED") applyStock(db, items.map((i) => ({ productId: i.productId, productVariantId: i.productVariantId, delta: i.quantity, cost: p.updateCost ? r2(i.unitCost * (subtotal ? grandTotal / subtotal : 1)) : undefined })), { type: "PURCHASE", refType: "purchase", refId: p.id, refLabel: `Purchase ${p.purchaseNo}` });
-                if (paid) inv.payments.push({ id: nextId(inv.payments), paymentNo: nextNo(inv, "SPY"), supplierId: p.supplierId, purchaseId: p.id, date: p.date, amount: paid, method: body.paymentMethod || "Cash", reference: null, note: `Paid with ${p.purchaseNo}`, createdBy: "SoftXBD Admin" });
+                if (paid) inv.payments.push({ id: nextId(inv.payments), paymentNo: nextNo(inv, "SPY"), supplierId: p.supplierId, purchaseId: p.id, date: p.date, amount: paid, method: body.paymentMethod || "Cash", reference: null, note: `Paid with ${p.purchaseNo}`, createdBy: "EkhoneIT Admin" });
                 return done(status === "RECEIVED" ? "Purchase saved and stock received" : "Purchase order saved", shapePurchase(inv, p));
             }
             const search = (sp.get("search") || "").toLowerCase();
@@ -507,7 +507,7 @@ export function handleDemoInventory({ pathname, method, body, searchParams: sp, 
                     const due = shapePurchase(inv, p).due;
                     if (amount > due) fail(`Amount is more than the due of ${p.purchaseNo} (৳${due})`);
                 }
-                const pay = { id: nextId(inv.payments), paymentNo: nextNo(inv, "SPY"), supplierId: Number(body.supplierId), purchaseId: body.purchaseId ? Number(body.purchaseId) : null, date: docDate(body.date), amount, method: body.method || "Cash", reference: body.reference || null, note: body.note || null, createdBy: "SoftXBD Admin" };
+                const pay = { id: nextId(inv.payments), paymentNo: nextNo(inv, "SPY"), supplierId: Number(body.supplierId), purchaseId: body.purchaseId ? Number(body.purchaseId) : null, date: docDate(body.date), amount, method: body.method || "Cash", reference: body.reference || null, note: body.note || null, createdBy: "EkhoneIT Admin" };
                 inv.payments.push(pay);
                 return done("Payment recorded", pay);
             }
@@ -537,7 +537,7 @@ export function handleDemoInventory({ pathname, method, body, searchParams: sp, 
                     return { pi, q, c };
                 });
                 const id = nextId(inv.returns);
-                const r = { id, returnNo: nextNo(inv, "PRT"), supplierId: pur.supplierId, purchaseId: pur.id, date: docDate(body.date), totalAmount: r2(items.reduce((s, i) => s + i.q * i.c, 0)), reason: body.reason || null, note: body.note || null, createdBy: "SoftXBD Admin", items: items.map((i, k) => ({ id: id * 100 + k, purchaseItemId: i.pi.id, productId: i.pi.productId, productVariantId: i.pi.productVariantId, productName: i.pi.productName, variantLabel: i.pi.variantLabel, sku: i.pi.sku, quantity: i.q, unitCost: i.c, lineTotal: r2(i.q * i.c) })) };
+                const r = { id, returnNo: nextNo(inv, "PRT"), supplierId: pur.supplierId, purchaseId: pur.id, date: docDate(body.date), totalAmount: r2(items.reduce((s, i) => s + i.q * i.c, 0)), reason: body.reason || null, note: body.note || null, createdBy: "EkhoneIT Admin", items: items.map((i, k) => ({ id: id * 100 + k, purchaseItemId: i.pi.id, productId: i.pi.productId, productVariantId: i.pi.productVariantId, productName: i.pi.productName, variantLabel: i.pi.variantLabel, sku: i.pi.sku, quantity: i.q, unitCost: i.c, lineTotal: r2(i.q * i.c) })) };
                 items.forEach((i) => (i.pi.returnedQty += i.q));
                 inv.returns.push(r);
                 applyStock(db, r.items.map((i) => ({ productId: i.productId, productVariantId: i.productVariantId, delta: -i.quantity })), { type: "PURCHASE_RETURN", refType: "purchase_return", refId: id, refLabel: `Return ${r.returnNo} (${pur.purchaseNo})` });
@@ -567,7 +567,7 @@ export function handleDemoInventory({ pathname, method, body, searchParams: sp, 
                     if (!q || q < 1) fail(`Line ${k + 1}: quantity must be at least 1`);
                     return { id: id * 100 + k, productId: l.productId, productVariantId: l.productVariantId, productName: l.productName, variantLabel: l.variantLabel, sku: l.sku, type: l.type === "ADDITION" ? "ADDITION" : "SUBTRACTION", reason: l.reason || "Other", quantity: q, unitCost: r2(l.costPrice), lineValue: r2(q * l.costPrice) };
                 });
-                const a = { id, adjustmentNo: nextNo(inv, "ADJ"), date: docDate(body.date), note: body.note || null, createdBy: "SoftXBD Admin", items };
+                const a = { id, adjustmentNo: nextNo(inv, "ADJ"), date: docDate(body.date), note: body.note || null, createdBy: "EkhoneIT Admin", items };
                 inv.adjustments.push(a);
                 applyStock(db, items.map((i) => ({ productId: i.productId, productVariantId: i.productVariantId, delta: i.type === "ADDITION" ? i.quantity : -i.quantity })), { type: "ADJUSTMENT", refType: "adjustment", refId: id, refLabel: `Adjustment ${a.adjustmentNo}${items.length === 1 ? ` · ${items[0].reason}` : ""}` });
                 return done("Stock adjusted", shapeAdj(a));

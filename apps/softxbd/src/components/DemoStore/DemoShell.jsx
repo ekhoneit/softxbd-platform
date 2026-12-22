@@ -121,7 +121,7 @@ export default function DemoShell({ slug = "gadget-gear", children }) {
   const storeSettings = data?.storeSettings || {
     siteTitle: "VoltGear BD",
     phone: "+880 1700-998877",
-    email: "support@voltgear.softx.bd",
+    email: "support@voltgear.ekhoneit.com",
     address: "Banani, Dhaka 1213",
   };
   const categories = (data?.categories || []).filter((c) => c.status !== false);
@@ -155,12 +155,12 @@ export default function DemoShell({ slug = "gadget-gear", children }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900">
-      {/* 0. SOFTXBD SANDBOX CONTROL BAR */}
+      {/* 0. EKHONEIT SANDBOX CONTROL BAR */}
       <div className="bg-slate-950 text-slate-200 text-[11px] sm:text-xs py-1.5 px-4 border-b border-slate-800">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-bold">
-              SOFTXBD SANDBOX
+              EKHONEIT SANDBOX
             </span>
             <span className="text-slate-300 hidden sm:inline">
               Isolated browser <code className="font-mono text-blue-300">localStorage</code> demo —
@@ -187,7 +187,7 @@ export default function DemoShell({ slug = "gadget-gear", children }) {
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-300 font-semibold"
             >
               <ArrowLeft size={12} />
-              <span>SoftXBD</span>
+              <span>EkhoneIT</span>
             </Link>
           </div>
         </div>
@@ -610,7 +610,7 @@ export default function DemoShell({ slug = "gadget-gear", children }) {
             <p>
               Built & Powered by{" "}
               <Link href="/" className="text-blue-400 font-bold hover:underline">
-                SoftXBD (softx.bd)
+                EkhoneIT (ekhoneit.com)
               </Link>
             </p>
           </div>

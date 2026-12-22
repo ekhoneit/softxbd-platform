@@ -65,7 +65,7 @@ export default function ProfitAndLossPage() {
         name: "VoltGear BD",
         address: "Jigatola, Dhaka, Bangladesh",
         phone: "+880 1700000000",
-        email: "admin@softx.bd",
+        email: "admin@ekhoneit.com",
     };
 
     const exportRows = [

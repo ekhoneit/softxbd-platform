@@ -255,8 +255,8 @@
       "brandName": "VoltGear BD",
       "category": "ইলেকট্রনিক্স ও টেক",
       "description": "কালেকশন, কার্ট আর COD চেকআউটসহ ইলেকট্রনিক্স স্টোর, সাথে পুরো অ্যাডমিন প্যানেল: অর্ডার, প্যাকেজিং, কুরিয়ার বুকিং, ফলো-আপ কল আর হিসাব।",
-      "storefrontUrl": "https://demogear.softx.bd",
-      "adminUrl": "https://demogear-admin.softx.bd",
+      "storefrontUrl": "https://demogear.ekhoneit.com",
+      "adminUrl": "https://demogear-admin.ekhoneit.com",
       "thumbnail": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
       "highlights": [
         "স্টোরফ্রন্ট আর অ্যাডমিন প্যানেল",
@@ -264,8 +264,8 @@
         "প্যাকেজিং আর ফলো-আপ কল লিস্ট",
         "ইনভয়েস, স্টক আর লাভ-ক্ষতি"
       ],
-      "loginEmail": "admin@softx.bd",
-      "loginPassword": "softx1234",
+      "loginEmail": "admin@ekhoneit.com",
+      "loginPassword": "ekhoneit1234",
       "status": "live"
     },
     {
@@ -381,7 +381,7 @@
       "name": "VoltGear BD",
       "client": "EkhoneIT ডেমো",
       "category": "ইলেকট্রনিক্স ও টেক",
-      "url": "https://demogear.softx.bd",
+      "url": "https://demogear.ekhoneit.com",
       "image": "https://res.cloudinary.com/ec9wdbgm/image/upload/v1796283389/softxbd/works/npfvcvckic5x2fksgeer.jpg",
       "description": "ল্যাপটপ, ইয়ারবাড আর স্মার্ট গ্যাজেটের ডেমো স্টোর, পুরো অ্যাডমিন প্যানেলসহ। যে কেউ চালিয়ে দেখতে পারেন।",
       "tags": [

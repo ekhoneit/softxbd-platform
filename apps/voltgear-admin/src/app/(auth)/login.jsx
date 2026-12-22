@@ -34,8 +34,8 @@ const Login = () => {
   };
 
   const fillDemoCredentials = () => {
-    setValue("email", "admin@softx.bd");
-    setValue("password", "softx1234");
+    setValue("email", "admin@ekhoneit.com");
+    setValue("password", "ekhoneit1234");
     toast.success("Demo credentials filled!");
   };
 
@@ -186,11 +186,11 @@ const Login = () => {
           <div className="space-y-1.5 text-xs">
             <div className="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-blue-100">
               <span className="text-slate-500">
-                Email: <code className="font-mono font-semibold text-slate-800">admin@softx.bd</code>
+                Email: <code className="font-mono font-semibold text-slate-800">admin@ekhoneit.com</code>
               </span>
               <button
                 type="button"
-                onClick={() => copyText("admin@softx.bd", "Email")}
+                onClick={() => copyText("admin@ekhoneit.com", "Email")}
                 className="p-1 text-blue-600 hover:bg-blue-50 rounded cursor-pointer"
                 title="Copy email"
               >
@@ -199,11 +199,11 @@ const Login = () => {
             </div>
             <div className="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-blue-100">
               <span className="text-slate-500">
-                Pass: <code className="font-mono font-semibold text-slate-800">softx1234</code>
+                Pass: <code className="font-mono font-semibold text-slate-800">ekhoneit1234</code>
               </span>
               <button
                 type="button"
-                onClick={() => copyText("softx1234", "Password")}
+                onClick={() => copyText("ekhoneit1234", "Password")}
                 className="p-1 text-blue-600 hover:bg-blue-50 rounded cursor-pointer"
                 title="Copy password"
               >

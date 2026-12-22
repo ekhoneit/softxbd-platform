@@ -1,9 +1,9 @@
 {
   "company": {
-    "name": "SoftXBD",
-    "domain": "softx.bd",
+    "name": "EkhoneIT",
+    "domain": "ekhoneit.com",
     "tagline": "Enterprise E-Commerce Platforms Built for Scale",
-    "email": "hello@softx.bd",
+    "email": "hello@ekhoneit.com",
     "phone": "+880 1700-000000",
     "location": "Banani, Dhaka, Bangladesh"
   },
@@ -26,8 +26,8 @@
         "Invoices, stock and profit & loss"
       ],
       "demoCredentials": {
-        "email": "admin@softx.bd",
-        "password": "softx1234"
+        "email": "admin@ekhoneit.com",
+        "password": "ekhoneit1234"
       }
     },
     {

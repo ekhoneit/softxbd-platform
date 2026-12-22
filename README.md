@@ -3,8 +3,8 @@
 ## Apps
 - `apps/softxbd` — EkhoneIT Agency Landing & Demo Hub (`https://ekhoneit.com`), content from the admin app
 - `apps/softxbd-admin` — Admin panel + API for ekhoneit.com (`https://admin.ekhoneit.com`), Better Auth, Postgres schema `softxbd`
-- `apps/voltgear-frontend` — VoltGear BD E-Commerce Storefront Demo (`https://demogear.softx.bd`)
-- `apps/voltgear-admin` — VoltGear BD Admin ERP Demo (`https://demogear-admin.softx.bd`)
+- `apps/voltgear-frontend` — VoltGear BD E-Commerce Storefront Demo (`https://demogear.ekhoneit.com`)
+- `apps/voltgear-admin` — VoltGear BD Admin ERP Demo (`https://demogear-admin.ekhoneit.com`)
 
 ## Dokploy Deployment
 Create 3 Applications from this repository:

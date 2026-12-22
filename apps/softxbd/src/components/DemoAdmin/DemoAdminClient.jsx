@@ -121,8 +121,8 @@ const ORDER_STATUS_BADGES = {
 
 export default function DemoAdminClient({ slug = "gadget-gear" }) {
   const [authed, setAuthed] = useState(false);
-  const [loginEmail, setLoginEmail] = useState("admin@softx.bd");
-  const [loginPassword, setLoginPassword] = useState("softx1234");
+  const [loginEmail, setLoginEmail] = useState("admin@ekhoneit.com");
+  const [loginPassword, setLoginPassword] = useState("ekhoneit1234");
   const [tab, setTab] = useState("dashboard");
   const [data, setData] = useState(null);
 
@@ -189,12 +189,12 @@ export default function DemoAdminClient({ slug = "gadget-gear" }) {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    if (loginEmail.trim() === "admin@softx.bd" && loginPassword === "softx1234") {
+    if (loginEmail.trim() === "admin@ekhoneit.com" && loginPassword === "ekhoneit1234") {
       setAuthed(true);
       window.sessionStorage.setItem(`softx_admin_auth_${slug}`, "true");
-      toast.success("Logged into SoftXBD Admin Demo!");
+      toast.success("Logged into EkhoneIT Admin Demo!");
     } else {
-      toast.error("Invalid demo credentials. Use admin@softx.bd / softx1234");
+      toast.error("Invalid demo credentials. Use admin@ekhoneit.com / ekhoneit1234");
     }
   };
 
@@ -312,12 +312,12 @@ export default function DemoAdminClient({ slug = "gadget-gear" }) {
                 <ShieldCheck size={20} />
               </div>
               <div>
-                <h1 className="text-lg font-extrabold text-slate-900">SoftXBD Admin Demo</h1>
+                <h1 className="text-lg font-extrabold text-slate-900">EkhoneIT Admin Demo</h1>
                 <p className="text-xs text-slate-500">VoltGear BD • Glow-Parity ERP</p>
               </div>
             </div>
             <Link href="/" className="text-xs font-bold text-blue-600 hover:underline">
-              Back to SoftXBD
+              Back to EkhoneIT
             </Link>
           </div>
 
@@ -325,8 +325,8 @@ export default function DemoAdminClient({ slug = "gadget-gear" }) {
             <KeyRound size={16} className="text-blue-600 shrink-0 mt-0.5" />
             <div>
               <p className="font-bold">Pre-filled Demo Credentials:</p>
-              <p className="font-mono mt-0.5">Email: admin@softx.bd</p>
-              <p className="font-mono">Pass: softx1234</p>
+              <p className="font-mono mt-0.5">Email: admin@ekhoneit.com</p>
+              <p className="font-mono">Pass: ekhoneit1234</p>
             </div>
           </div>
 
@@ -667,7 +667,7 @@ export default function DemoAdminClient({ slug = "gadget-gear" }) {
               <div className="w-full max-w-4xl">
                 <Marquee pauseOnHover speed={55} gradient gradientColor="white" gradientWidth={40}>
                   <span className="text-xs font-semibold text-blue-700 whitespace-nowrap mr-12">
-                    ⚡ Notice: Updates made from this SoftXBD Admin Panel reflect immediately on the live Frontend Demo via your browser&apos;s localStorage.
+                    ⚡ Notice: Updates made from this EkhoneIT Admin Panel reflect immediately on the live Frontend Demo via your browser&apos;s localStorage.
                   </span>
                 </Marquee>
               </div>
@@ -688,14 +688,14 @@ export default function DemoAdminClient({ slug = "gadget-gear" }) {
               {userMenuOpen && (
                 <div className="absolute right-0 mt-2 w-56 rounded-xl shadow-2xl bg-white border border-gray-200 z-50 overflow-hidden">
                   <div className="px-4 py-3 bg-slate-50 border-b border-gray-200">
-                    <p className="font-bold text-gray-900 text-xs">SoftXBD Demo Admin</p>
-                    <p className="text-[11px] text-gray-500">admin@softx.bd</p>
+                    <p className="font-bold text-gray-900 text-xs">EkhoneIT Demo Admin</p>
+                    <p className="text-[11px] text-gray-500">admin@ekhoneit.com</p>
                   </div>
                   <Link
                     href="/"
                     className="block px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                   >
-                    Back to SoftXBD Home
+                    Back to EkhoneIT Home
                   </Link>
                   <button
                     onClick={handleLogout}
